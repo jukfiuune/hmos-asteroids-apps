@@ -1,3 +1,13 @@
+From 864854216d4a0b02b1c6147fcc94531771588188 Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 12:00:59 +0200
+Subject: [PATCH] petrelgram-06-forum-views
+
+---
+ .../main/ets/pages/chat/ForumTopicsPage.ets   | 208 +++++++-------
+ .../ets/pages/chatlist/ForumSplitView.ets     | 261 +++++++++++-------
+ 2 files changed, 271 insertions(+), 198 deletions(-)
+
 diff --git a/entry/src/main/ets/pages/chat/ForumTopicsPage.ets b/entry/src/main/ets/pages/chat/ForumTopicsPage.ets
 index 24434acf..2d5a98d9 100644
 --- a/entry/src/main/ets/pages/chat/ForumTopicsPage.ets
@@ -685,3 +695,6 @@ index 8cc45d27..0d8cbf26 100644
 +    });
    }
  }
+-- 
+2.56.1
+

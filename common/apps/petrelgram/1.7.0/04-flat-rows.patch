@@ -1,3 +1,16 @@
+From 5f3ee7a8629d13d08b3003450ff3852bbf8fa2a9 Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 12:00:59 +0200
+Subject: [PATCH] petrelgram-04-flat-rows
+
+---
+ entry/src/main/ets/pages/chatlist/ChatRow.ets   | 17 ++++++++++++++---
+ .../src/main/ets/pages/main/ContactRowView.ets  |  3 ++-
+ entry/src/main/ets/pages/main/MainScreen.ets    |  8 +++++---
+ entry/src/main/ets/store/AppSettings.ets        |  4 ++++
+ entry/src/main/ets/util/localWallpaper.ets      |  7 +++++++
+ 5 files changed, 32 insertions(+), 7 deletions(-)
+
 diff --git a/entry/src/main/ets/pages/chatlist/ChatRow.ets b/entry/src/main/ets/pages/chatlist/ChatRow.ets
 index dae79ea5..55409331 100644
 --- a/entry/src/main/ets/pages/chatlist/ChatRow.ets
@@ -127,3 +140,6 @@ index 3deeafa0..1e6f5839 100644
  // 分栏时是否用「整窗一张壁纸」代替每个会话自己的壁纸。默认开。
  export const KEY_SPLIT_UNIFIED_BG: string = 'splitUnifiedBg';
  
+-- 
+2.56.1
+

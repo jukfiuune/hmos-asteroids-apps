@@ -43,13 +43,16 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   build) still builds with `1.5.9`. Patches: 01 title hidden, 02 thumbnail LRU and paused pulse timers during flings,
   03 an upstream diagnostic off (1.5.9 also a per-frame row probe, removed upstream in 1.7.0), 04 flat rows as in
   Messages (1.7.0's home list is upstream's flat shared panel and its contacts list too; ours keeps the archive flat
-  and the system pressed highlight), 05 Messages' icons (`symbol-usage.py`; on 1.7.0 also its new back, send, attach
+  and the system pressed highlight), 05 Messages' icons and a filled accent send button (`symbol-usage.py`; on 1.7.0 also its new back, send, attach
   and play icons), 06 forum views in system style, 07 instant tab switches, 08 (1.7.0) English for the 15 edge-blur
   settings upstream left untranslated, 09 Music Center off by default (no always-on player button in the dock;
   the user's choice, 2026-12-20). 10 system colours (the app palette's page, card, text, divider,
   accent and pressed colours point at the system's `$ohos:color:` tokens; chat bubbles and status colours stay), 11 no
   bottom edge blur by default (system apps blur only under the title bar). 12 plain chat list and contacts (their
-  shared panel takes the page colour, as in Messages; cards stay on Settings and option pages). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
+  shared panel takes the page colour, as in Messages; cards stay on Settings and option pages). 13 the chat list's ⋯ menu drawn like the chat page's (icon rows, opened
+  from the button with promptAction.openMenu), 14 glass controls no longer drift with the finger while held. 10 also
+  maps the bubbles (outgoing in the system accent with white text) and ~200 hard-coded blues, reds, greens, orange and
+  grey in the code to system colours (spots that need a string, e.g. web pages and colour maths, keep their hex). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
   `petrelgram-<version>-clean<numbers>-signed.hap` beside the full-patch `petrelgram-signed.hap`; the user's clean
   trial (2026-12-20) is 1.7.0 with 08 only. 1.7.0 needs ijkplayer 2.0.14-pg.14, which isn't published: the script builds
   its ArkTS side from the fork (fef466e0 plus upstream's pg.14 patch) and takes its native libraries (ijkplayer,

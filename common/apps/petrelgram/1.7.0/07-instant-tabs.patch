@@ -1,3 +1,12 @@
+From 22f229a725c349f016af7b7105703e68ba951bea Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 12:00:59 +0200
+Subject: [PATCH] petrelgram-07-instant-tabs
+
+---
+ entry/src/main/ets/pages/main/MainScreen.ets | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
 diff --git a/entry/src/main/ets/pages/main/MainScreen.ets b/entry/src/main/ets/pages/main/MainScreen.ets
 index 22402d15..34d92c61 100644
 --- a/entry/src/main/ets/pages/main/MainScreen.ets
@@ -21,3 +30,6 @@ index 22402d15..34d92c61 100644
          .onTabBarClick((index: number): void => {
            navigationHaptics.play('dock');
            this.select(logicalTabIndex(index, this.showContactsTab));
+-- 
+2.56.1
+

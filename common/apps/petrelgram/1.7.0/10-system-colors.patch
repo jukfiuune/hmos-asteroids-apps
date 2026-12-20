@@ -1,18 +1,1944 @@
-From 4c83cf495c87e142d39d54d017b0d6a4a9fce48a Mon Sep 17 00:00:00 2001
+From 25cb659dd1d1c5d2bbe627d45ae47f3671049a7d Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 18:36:33 +0200
 Subject: [PATCH] petrelgram-10-system-colors
 
 ---
- .../main/resources/base/element/color.json    | 22 +++++++++----------
- .../main/resources/dark/element/color.json    | 22 +++++++++----------
- 2 files changed, 22 insertions(+), 22 deletions(-)
+ .../src/main/ets/pages/chat/ActionMenuRow.ets |  4 +-
+ .../main/ets/pages/chat/ChatActionBarView.ets |  2 +-
+ .../main/ets/pages/chat/ChatComposerInput.ets |  2 +-
+ entry/src/main/ets/pages/chat/ChatHeader.ets  |  2 +-
+ .../chat/ChatMessageActionCoordinator.ets     | 16 ++---
+ .../main/ets/pages/chat/ChatOverlayState.ets  |  2 +-
+ entry/src/main/ets/pages/chat/ChatPage.ets    | 10 ++--
+ .../main/ets/pages/chat/ChatTimelineHost.ets  |  2 +-
+ .../ets/pages/chat/ChecklistComposeSheet.ets  |  2 +-
+ .../src/main/ets/pages/chat/ContactBubble.ets |  2 +-
+ .../main/ets/pages/chat/DrawnBubbleMenu.ets   |  2 +-
+ .../ets/pages/chat/DrawnChecklistMessage.ets  |  2 +-
+ .../ets/pages/chat/DrawnContactLayout.ets     |  2 +-
+ .../pages/chat/DrawnLocationDecorations.ets   |  6 +-
+ .../main/ets/pages/chat/DrawnPollLayout.ets   |  2 +-
+ entry/src/main/ets/pages/chat/FileBubble.ets  |  2 +-
+ .../ets/pages/chat/LiveStreamViewerPage.ets   |  2 +-
+ .../ets/pages/chat/LiveTopCardController.ets  |  2 +-
+ .../main/ets/pages/chat/LocationBubble.ets    |  2 +-
+ .../ets/pages/chat/MediaViewerOverlay.ets     |  8 +--
+ .../ets/pages/chat/MessageBubbleShell.ets     |  2 +-
+ .../main/ets/pages/chat/MessageListState.ets  |  2 +-
+ entry/src/main/ets/pages/chat/MusicBubble.ets |  2 +-
+ .../main/ets/pages/chat/PinnedListSheet.ets   |  6 +-
+ entry/src/main/ets/pages/chat/PollBubble.ets  |  6 +-
+ .../main/ets/pages/chat/PollComposeSheet.ets  |  4 +-
+ .../main/ets/pages/chat/ScheduledSheet.ets    |  2 +-
+ .../main/ets/pages/chat/SelectionHeader.ets   |  2 +-
+ .../main/ets/pages/chat/TopicManageFlow.ets   |  4 +-
+ .../ets/pages/chat/VideoNoteRecorderView.ets  |  6 +-
+ entry/src/main/ets/pages/chat/VoiceBubble.ets |  4 +-
+ .../main/ets/pages/chatlist/AvatarView.ets    |  8 +--
+ .../main/ets/pages/chatlist/ChatListPage.ets  |  2 +-
+ entry/src/main/ets/pages/chatlist/ChatRow.ets | 10 ++--
+ .../main/ets/pages/chatlist/MainTabBody.ets   |  2 +-
+ .../pages/chatlist/SessionExpiredBanner.ets   |  2 +-
+ .../ets/pages/chatlist/TopGlassAction.ets     |  2 +-
+ .../main/ets/pages/common/ChecklistDialog.ets |  2 +-
+ .../ets/pages/common/ColorPickerSheet.ets     |  2 +-
+ .../ets/pages/common/SteppedCapsuleSlider.ets |  2 +-
+ entry/src/main/ets/pages/login/CodePage.ets   |  4 +-
+ .../src/main/ets/pages/login/PasswordPage.ets |  4 +-
+ .../main/ets/pages/login/PhoneNumberPage.ets  |  4 +-
+ .../src/main/ets/pages/login/QrLoginPage.ets  |  4 +-
+ .../src/main/ets/pages/login/RegisterPage.ets |  4 +-
+ .../main/ets/pages/main/AccountEditPage.ets   | 20 +++----
+ .../ets/pages/main/ActiveSessionsPage.ets     |  6 +-
+ .../main/ets/pages/main/BlockedUsersPage.ets  |  2 +-
+ .../main/ets/pages/main/ContactRowView.ets    |  2 +-
+ .../src/main/ets/pages/main/ContactsPage.ets  | 10 ++--
+ .../main/ets/pages/main/DataStoragePage.ets   |  6 +-
+ .../main/ets/pages/main/FolderEditPage.ets    |  4 +-
+ .../main/ets/pages/main/GroupAdminPage.ets    | 16 ++---
+ entry/src/main/ets/pages/main/MainScreen.ets  |  2 +-
+ .../main/ets/pages/main/MessageFilterPage.ets |  4 +-
+ .../src/main/ets/pages/main/MyProfilePage.ets | 32 +++++-----
+ .../main/ets/pages/main/NetworkUsagePage.ets  |  2 +-
+ .../src/main/ets/pages/main/NewGroupPage.ets  | 10 ++--
+ .../pages/main/NotificationSettingsPage.ets   |  8 +--
+ entry/src/main/ets/pages/main/ProxyPage.ets   |  2 +-
+ .../src/main/ets/pages/main/SettingsPage.ets  | 12 ++--
+ .../main/ets/pages/main/StickerSetsPage.ets   |  2 +-
+ .../main/ets/pages/main/StorageUsagePage.ets  |  2 +-
+ entry/src/main/ets/pages/main/WebPushPage.ets | 12 ++--
+ .../ets/pages/profile/ChatProfilePage.ets     | 22 +++----
+ .../ets/pages/profile/MemberPromotePage.ets   |  2 +-
+ .../ets/pages/profile/MemberRestrictPage.ets  |  2 +-
+ .../ets/pages/profile/ProfileMoreMenu.ets     |  2 +-
+ .../main/ets/pages/profile/ProfilePage.ets    |  2 +-
+ .../ets/pages/search/GlobalSearchPage.ets     | 16 ++---
+ entry/src/main/ets/pages/web/MiniAppPage.ets  |  8 +--
+ .../main/ets/services/ProfileStoryActions.ets | 10 ++--
+ entry/src/main/ets/util/locationActions.ets   |  4 +-
+ entry/src/main/ets/util/openTelegramLink.ets  |  6 +-
+ entry/src/main/ets/util/theme.ets             |  8 +--
+ entry/src/main/ets/util/webBrowserNav.ets     |  4 +-
+ .../main/resources/base/element/color.json    | 58 ++++++++++---------
+ .../main/resources/dark/element/color.json    | 58 ++++++++++---------
+ 78 files changed, 265 insertions(+), 257 deletions(-)
 
+diff --git a/entry/src/main/ets/pages/chat/ActionMenuRow.ets b/entry/src/main/ets/pages/chat/ActionMenuRow.ets
+index eda43630..bfd517e3 100644
+--- a/entry/src/main/ets/pages/chat/ActionMenuRow.ets
++++ b/entry/src/main/ets/pages/chat/ActionMenuRow.ets
+@@ -23,8 +23,8 @@ function actionMenuRowPressedStyle() {
+ @Builder
+ export function actionMenuRow(icon: string, label: string, danger: boolean, onTap: () => void) {
+   Row({ space: 14 }) {
+-    SymbolGlyph($r(icon)).fontSize(19).fontColor([danger ? '#FF3B30' : COLOR_BUBBLE_TEXT]);
+-    Text(label).fontSize(16).fontColor(danger ? '#FF3B30' : COLOR_BUBBLE_TEXT).layoutWeight(1);
++    SymbolGlyph($r(icon)).fontSize(19).fontColor([danger ? $r('sys.color.warning') : COLOR_BUBBLE_TEXT]);
++    Text(label).fontSize(16).fontColor(danger ? $r('sys.color.warning') : COLOR_BUBBLE_TEXT).layoutWeight(1);
+   }
+   .width('100%').padding({ left: 16, right: 16, top: 11, bottom: 11 })
+   .alignItems(VerticalAlign.Center)
+diff --git a/entry/src/main/ets/pages/chat/ChatActionBarView.ets b/entry/src/main/ets/pages/chat/ChatActionBarView.ets
+index e6aa25bb..ead5a300 100644
+--- a/entry/src/main/ets/pages/chat/ChatActionBarView.ets
++++ b/entry/src/main/ets/pages/chat/ChatActionBarView.ets
+@@ -6,7 +6,7 @@ import { KEY_POWER_SMOOTH_TRANSITIONS, powerAnimationDuration } from '../../stor
+ 
+ // 按钮胶囊的高度。整行 CHAT_TOP_BANNER_ROW_HEIGHT（54），上下各留一点空。
+ const PILL_HEIGHT: number = 36;
+-const DESTRUCTIVE_TEXT: string = '#E5484D';
++const DESTRUCTIVE_TEXT: ResourceColor = $r('sys.color.warning');
+ 
+ // 与 actionMenuRow / 菜单行同一套按压反馈。
+ @Styles
+diff --git a/entry/src/main/ets/pages/chat/ChatComposerInput.ets b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
+index 78c58e2f..8f7ae5ba 100644
+--- a/entry/src/main/ets/pages/chat/ChatComposerInput.ets
++++ b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
+@@ -775,7 +775,7 @@ export struct ChatComposerInput {
+         Row({ space: 6 }) {
+           if (this.recording.isRecording) {
+             Row({ space: 7 }) {
+-              Circle({ width: 8, height: 8 }).fill(this.recording.readyToSend ? COLOR_TEXT_SECONDARY : '#FF3B30');
++              Circle({ width: 8, height: 8 }).fill(this.recording.readyToSend ? COLOR_TEXT_SECONDARY : $r('sys.color.warning'));
+               Text(this.recording.secondsLabel()).fontSize(15).fontColor(COLOR_TEXT_PRIMARY);
+               Text(this.recording.readyToSend ? $r('app.string.mm_voice_messages') : $r('app.string.cp_recording')).fontSize(13).fontColor(COLOR_TEXT_SECONDARY);
+             }.layoutWeight(1).alignItems(VerticalAlign.Center);
+diff --git a/entry/src/main/ets/pages/chat/ChatHeader.ets b/entry/src/main/ets/pages/chat/ChatHeader.ets
+index 2c8cf0f1..2d7a1f8c 100644
+--- a/entry/src/main/ets/pages/chat/ChatHeader.ets
++++ b/entry/src/main/ets/pages/chat/ChatHeader.ets
+@@ -529,7 +529,7 @@ export struct ChatHeader {
+         } else {
+           Text(this.header.subtitleTextOf())
+             .fontSize(12)
+-            .fontColor(this.header.state === 'error' ? '#E64646' : this.fgSecondary())
++            .fontColor(this.header.state === 'error' ? $r('sys.color.warning') : this.fgSecondary())
+             .maxLines(1)
+             .textOverflow({ overflow: TextOverflow.Ellipsis })
+             .margin({ top: 1 });
+diff --git a/entry/src/main/ets/pages/chat/ChatMessageActionCoordinator.ets b/entry/src/main/ets/pages/chat/ChatMessageActionCoordinator.ets
+index 74af6e23..0345e548 100644
+--- a/entry/src/main/ets/pages/chat/ChatMessageActionCoordinator.ets
++++ b/entry/src/main/ets/pages/chat/ChatMessageActionCoordinator.ets
+@@ -186,8 +186,8 @@ export class ChatMessageActionCoordinator {
+     const options: promptAction.ShowDialogOptions = {
+       title: $r('app.string.mb_stop_poll'), message: $r('app.string.cp_stop_poll_body'),
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: $r('app.string.cp_stop'), color: '#E5484D' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: $r('app.string.cp_stop'), color: $r('sys.color.warning') }
+       ]
+     };
+     const epoch: number = this.sessionEpoch;
+@@ -238,7 +238,7 @@ export class ChatMessageActionCoordinator {
+       this.actions.dialog({
+         title: $r('app.string.cp_voters'),
+         message: lines.length > 0 ? lines.join('\n\n') : $r('app.string.cp_no_public_votes'),
+-        buttons: [{ text: $r('app.string.close'), color: '#3390EC' }]
++        buttons: [{ text: $r('app.string.close'), color: $r('sys.color.brand') }]
+       }).catch((): void => {});
+     }).catch((): void => {});
+   }
+@@ -294,8 +294,8 @@ export class ChatMessageActionCoordinator {
+     this.actions.actionMenu({
+       title: url.length > 60 ? url.substring(0, 57) + '…' : url,
+       buttons: [
+-        { text: $r('app.string.lk_open'), color: '#3390EC' },
+-        { text: $r('app.string.mb_copy_url'), color: '#3390EC' }
++        { text: $r('app.string.lk_open'), color: $r('sys.color.brand') },
++        { text: $r('app.string.mb_copy_url'), color: $r('sys.color.brand') }
+       ]
+     }).then((result: promptAction.ActionMenuSuccessResponse): void => {
+       if (result.index === 0) {
+@@ -471,7 +471,7 @@ export class ChatMessageActionCoordinator {
+       if ((answer['show_alert'] as boolean | undefined) ?? false) {
+         this.actions.dialog({
+           title: $r('app.string.cp_notice'), message: text,
+-          buttons: [{ text: $r('app.string.cp_got_it'), color: '#3390EC' }]
++          buttons: [{ text: $r('app.string.cp_got_it'), color: $r('sys.color.brand') }]
+         });
+       } else {
+         this.actions.toast({ message: text, duration: 1800 });
+@@ -526,8 +526,8 @@ export class ChatMessageActionCoordinator {
+       this.actions.dialog({
+         title: $r('app.string.cp_unlock_paid'), message: str('cp_pay_stars_body', formStars),
+         buttons: [
+-          { text: $r('app.string.cancel'), color: '#8E8E93' },
+-          { text: str('cp_pay_stars_button', formStars), color: '#3390EC' }
++          { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++          { text: str('cp_pay_stars_button', formStars), color: $r('sys.color.brand') }
+         ]
+       }).then((result): void => {
+         if (!this.isCurrent(epoch, chatId, client)) { return; }
+diff --git a/entry/src/main/ets/pages/chat/ChatOverlayState.ets b/entry/src/main/ets/pages/chat/ChatOverlayState.ets
+index 6623578d..89e053a8 100644
+--- a/entry/src/main/ets/pages/chat/ChatOverlayState.ets
++++ b/entry/src/main/ets/pages/chat/ChatOverlayState.ets
+@@ -305,7 +305,7 @@ export class ChatOverlayState {
+       showDialog({
+         title: str('cp_reaction_total', reactionDisplayLabel(reactionKey), total),
+         message: names.length > 0 ? names.join('\n') : $r('app.string.cp_no_details'),
+-        buttons: [{ text: $r('app.string.close'), color: '#3390EC' }]
++        buttons: [{ text: $r('app.string.close'), color: $r('sys.color.brand') }]
+       }).catch((): void => {});
+     }).catch((e: TdError): void => {
+       logE(`ChatOverlayState.showReactors failed: ${e.message}`);
+diff --git a/entry/src/main/ets/pages/chat/ChatPage.ets b/entry/src/main/ets/pages/chat/ChatPage.ets
+index 2975574d..04ec0ed5 100644
+--- a/entry/src/main/ets/pages/chat/ChatPage.ets
++++ b/entry/src/main/ets/pages/chat/ChatPage.ets
+@@ -5820,7 +5820,7 @@ export struct ChatPage {
+           });
+         Divider().color($r('app.color.divider')).strokeWidth(0.6).margin({ left: 14, right: 14 });
+         this.avatarMenuRow($r('sys.symbol.nosign'), str('mf_avatar_block_user'),
+-          '#E53935', '#E53935', (): void => {
++          $r('sys.color.warning'), $r('sys.color.warning'), (): void => {
+             const uid: number = this.avatarMenuUserId;
+             const name: string = this.avatarMenuName;
+             this.dismissAvatarMenu();
+@@ -6011,7 +6011,7 @@ export struct ChatPage {
+       },
+       secondaryButton: {
+         value: str(choice.labelKey),
+-        fontColor: '#FF3B30',
++        fontColor: $r('sys.color.warning'),
+         action: (): void => {
+           const req: TdRequest = { '@type': 'deleteChatHistory' };
+           req['chat_id'] = this.chatId;
+@@ -6040,7 +6040,7 @@ export struct ChatPage {
+       },
+       secondaryButton: {
+         value: deleted ? $r('app.string.ca_delete_chat') : $r('app.string.cp_leave'),
+-        fontColor: '#FF3B30',
++        fontColor: $r('sys.color.warning'),
+         action: (): void => {
+           const result = deleted ? leaveOrDeleteChat(chatId, 'private', true, false) :
+             leaveChatFully(chatId).then((): boolean => true);
+@@ -7281,7 +7281,7 @@ export struct ChatPage {
+     this.getUIContext().getPromptAction().showActionMenu({
+       title: $r('app.string.cp_auto_delete_title'),
+       buttons: labels.map((text: string): promptAction.Button =>
+-        ({ text, color: '#3390EC' } as promptAction.Button)) as
++        ({ text, color: $r('sys.color.brand') } as promptAction.Button)) as
+         [promptAction.Button, promptAction.Button?, promptAction.Button?,
+           promptAction.Button?, promptAction.Button?, promptAction.Button?]
+     }).then((chosen): void => {
+@@ -7306,7 +7306,7 @@ export struct ChatPage {
+     this.getUIContext().getPromptAction().showActionMenu({
+       title: $r('app.string.cp_send_options'),
+       buttons: labels.map((text: string): promptAction.Button =>
+-        ({ text, color: '#3390EC' } as promptAction.Button)) as
++        ({ text, color: $r('sys.color.brand') } as promptAction.Button)) as
+         [promptAction.Button, promptAction.Button?, promptAction.Button?,
+           promptAction.Button?, promptAction.Button?, promptAction.Button?]
+     }).then((chosen): void => {
+diff --git a/entry/src/main/ets/pages/chat/ChatTimelineHost.ets b/entry/src/main/ets/pages/chat/ChatTimelineHost.ets
+index 134d4b60..31d91979 100644
+--- a/entry/src/main/ets/pages/chat/ChatTimelineHost.ets
++++ b/entry/src/main/ets/pages/chat/ChatTimelineHost.ets
+@@ -309,7 +309,7 @@ export struct ChatTimelineHost {
+                 } else {
+                   Row()
+                     .width(20).height(20).borderRadius(10)
+-                    .border({ width: 1.5, color: '#8E8E93' });
++                    .border({ width: 1.5, color: $r('sys.color.font_secondary') });
+                 }
+               }
+             }
+diff --git a/entry/src/main/ets/pages/chat/ChecklistComposeSheet.ets b/entry/src/main/ets/pages/chat/ChecklistComposeSheet.ets
+index 2d1150df..a7f56c06 100644
+--- a/entry/src/main/ets/pages/chat/ChecklistComposeSheet.ets
++++ b/entry/src/main/ets/pages/chat/ChecklistComposeSheet.ets
+@@ -53,7 +53,7 @@ export struct ChecklistComposeSheet {
+             .onChange((value: boolean): void => { this.allowMark = value; });
+         }.width('100%');
+         Text(str('checklist_premium_hint')).fontSize(12).fontColor(COLOR_TEXT_SECONDARY).width('100%');
+-        if (this.error !== '') { Text(this.error).fontColor('#D9514E').fontSize(13).width('100%'); }
++        if (this.error !== '') { Text(this.error).fontColor($r('sys.color.warning')).fontSize(13).width('100%'); }
+         Button(str('send')).width('100%').backgroundColor(COLOR_PRIMARY).enabled(!this.sending)
+           .onClick((): void => this.submit());
+       }.width('100%').padding(20).backgroundColor(COLOR_SURFACE)
+diff --git a/entry/src/main/ets/pages/chat/ContactBubble.ets b/entry/src/main/ets/pages/chat/ContactBubble.ets
+index a6b6f586..1af672e6 100644
+--- a/entry/src/main/ets/pages/chat/ContactBubble.ets
++++ b/entry/src/main/ets/pages/chat/ContactBubble.ets
+@@ -103,7 +103,7 @@ export struct ContactBubble {
+             .width('100%');
+           Text(this.subtitleText)
+             .fontSize(11.5)
+-            .fontColor(this.available() ? COLOR_TEXT_SECONDARY : '#D95B57')
++            .fontColor(this.available() ? COLOR_TEXT_SECONDARY : $r('sys.color.warning'))
+             .maxLines(this.showVcardSummary ? undefined : 1)
+             .textOverflow({ overflow: TextOverflow.Ellipsis })
+             .width('100%');
+diff --git a/entry/src/main/ets/pages/chat/DrawnBubbleMenu.ets b/entry/src/main/ets/pages/chat/DrawnBubbleMenu.ets
+index 9fcfc860..d6add56e 100644
+--- a/entry/src/main/ets/pages/chat/DrawnBubbleMenu.ets
++++ b/entry/src/main/ets/pages/chat/DrawnBubbleMenu.ets
+@@ -119,7 +119,7 @@ export struct DrawnBubbleMenu {
+       title: str('mb_copy_url'),
+       buttons: shown.map((u: string): promptAction.Button => ({
+         text: u.length > 40 ? u.substring(0, 37) + '…' : u,
+-        color: '#3390EC'
++        color: $r('sys.color.brand')
+       })) as [promptAction.Button]
+     }).then((result: promptAction.ActionMenuSuccessResponse): void => {
+       const picked: string = shown[result.index] ?? '';
+diff --git a/entry/src/main/ets/pages/chat/DrawnChecklistMessage.ets b/entry/src/main/ets/pages/chat/DrawnChecklistMessage.ets
+index a76dd6cb..aa0ab7a9 100644
+--- a/entry/src/main/ets/pages/chat/DrawnChecklistMessage.ets
++++ b/entry/src/main/ets/pages/chat/DrawnChecklistMessage.ets
+@@ -156,7 +156,7 @@ export struct DrawnChecklistMessage {
+         Row().width(this.layout.width).height(this.layout.footerHeight)
+           .drawModifier(this.footer.bind(this.getUIContext(), {
+             width: this.layout.width, height: this.layout.footerHeight, environment: this.environment,
+-            center: this.footerLabel(), centerFont: 11, centerColor: this.error !== '' || this.actionState.error !== '' ? '#D9514E' : COLOR_TEXT_SECONDARY,
++            center: this.footerLabel(), centerFont: 11, centerColor: this.error !== '' || this.actionState.error !== '' ? $r('sys.color.warning') : COLOR_TEXT_SECONDARY,
+             paddingBottom: 4
+           })).accessibilityText(this.footerLabel());
+       }.width(this.layout.width).height(this.layout.height).alignItems(HorizontalAlign.Start);
+diff --git a/entry/src/main/ets/pages/chat/DrawnContactLayout.ets b/entry/src/main/ets/pages/chat/DrawnContactLayout.ets
+index 8891ffeb..3f809a87 100644
+--- a/entry/src/main/ets/pages/chat/DrawnContactLayout.ets
++++ b/entry/src/main/ets/pages/chat/DrawnContactLayout.ets
+@@ -86,7 +86,7 @@ export class DrawnContactLayouts {
+     const title = this.titles.prepare(name, textWidth * density, units.fp2px(14.5),
+       drawnColor(COLOR_TEXT_PRIMARY), environment, true);
+     const builder = new text.ParagraphBuilder({
+-      textStyle: { fontSize: units.fp2px(11.5), color: drawnColor(available ? COLOR_TEXT_SECONDARY : '#D95B57'),
++      textStyle: { fontSize: units.fp2px(11.5), color: drawnColor(available ? COLOR_TEXT_SECONDARY : $r('sys.color.warning')),
+         fontWeight: drawnWeightNormal() },
+       wordBreak: text.WordBreak.BREAK_WORD,
+       textDirection: drawnFirstStrongRtl(subtitle) ? text.TextDirection.RTL : text.TextDirection.LTR,
+diff --git a/entry/src/main/ets/pages/chat/DrawnLocationDecorations.ets b/entry/src/main/ets/pages/chat/DrawnLocationDecorations.ets
+index 16e4a02a..fe1cc7d9 100644
+--- a/entry/src/main/ets/pages/chat/DrawnLocationDecorations.ets
++++ b/entry/src/main/ets/pages/chat/DrawnLocationDecorations.ets
+@@ -32,7 +32,7 @@ export class DrawnLocationPreview extends DrawModifier {
+     this.bounds = { left: 0, top: 0, right: width * d, bottom: 104 * d }; this.pen.setStrokeWidth(3 * d);
+     this.label = valid ? null : this.labels.prepare(content, Math.max(1, width - 24) * d,
+       this.units.fp2px(11), this.labelColor, environment);
+-    this.pin.bind(ui, environment, 30, '#00000000', valid ? '#3390EC' : '#8E969F', 'pin');
++    this.pin.bind(ui, environment, 30, '#00000000', valid ? $r('sys.color.brand') : '#8E969F', 'pin');
+     this.width = width; this.density = d; this.valid = valid; this.content = content; this.environment = environment;
+     this.invalidate(); return this;
+   }
+@@ -94,7 +94,7 @@ export class DrawnLocationStop extends DrawModifier {
+   private label: DrawnTextLine | null = null;
+   private control: DrawnMediaControl = new DrawnMediaControl();
+   private brush: drawing.Brush = new drawing.Brush();
+-  private foreground: common2D.Color = drawnColor('#D95B57');
++  private foreground: common2D.Color = drawnColor($r('sys.color.warning'));
+   private shape: drawing.RoundRect | null = null;
+   private width: number = 0;
+   private height: number = 34;
+@@ -104,7 +104,7 @@ export class DrawnLocationStop extends DrawModifier {
+   bind(ui: UIContext, environment: string, content: string, width: number, height: number = 34): DrawnLocationStop {
+     const d = this.units.prepare(ui, environment).density;
+     const label = this.labels.prepare(content, Math.max(1, width - 38) * d, this.units.fp2px(13), this.foreground, environment, true);
+-    this.control.bind(ui, environment, 16, '#00000000', '#D95B57', 'stop');
++    this.control.bind(ui, environment, 16, '#00000000', $r('sys.color.warning'), 'stop');
+     if (this.width === width && this.height === height && this.density === d && this.label === label) { return this; }
+     this.shape = new drawing.RoundRect({ left: 0, top: 0, right: width * d, bottom: height * d }, 8 * d, 8 * d);
+     this.glyphX = Math.max(0, (width * d - label.widthPx - 22 * d) / 2);
+diff --git a/entry/src/main/ets/pages/chat/DrawnPollLayout.ets b/entry/src/main/ets/pages/chat/DrawnPollLayout.ets
+index 9ab58bdb..e406dad5 100644
+--- a/entry/src/main/ets/pages/chat/DrawnPollLayout.ets
++++ b/entry/src/main/ets/pages/chat/DrawnPollLayout.ets
+@@ -106,7 +106,7 @@ export class DrawnPollLayouts {
+     const explanation = showExplanation ? this.explanation.prepare(ui, explanationText,
+       message.pollExplanationEntities ?? EMPTY_POLL_LAYOUT_ENTITIES, width - 40, 11.5, COLOR_TEXT_SECONDARY, environment) : null;
+     const error = !this.error.isBlank(errorText) ? this.error.prepare(ui, errorText,
+-      EMPTY_POLL_LAYOUT_ENTITIES, width - 82, 10.5, '#D9514E', environment, false, 3) : null;
++      EMPTY_POLL_LAYOUT_ENTITIES, width - 82, 10.5, $r('sys.color.warning'), environment, false, 3) : null;
+     const unavailable = optionPlans.length === 0 ? this.unavailable.prepare(ui, str('poll_no_options'),
+       EMPTY_POLL_LAYOUT_ENTITIES, width - 44, 12, '#B05D58', environment) : null;
+     const headerHeight = Math.max(16, this.header.prepare(message.pollIsQuiz ? '💡' : '📊', width * density,
+diff --git a/entry/src/main/ets/pages/chat/FileBubble.ets b/entry/src/main/ets/pages/chat/FileBubble.ets
+index 301ba637..2a347476 100644
+--- a/entry/src/main/ets/pages/chat/FileBubble.ets
++++ b/entry/src/main/ets/pages/chat/FileBubble.ets
+@@ -165,7 +165,7 @@ export struct FileBubble {
+     const labels = this.preparedCard?.labels ?? this.labelLayouts;
+     return labels.prepare(this.getUIContext(), this.preparedCard?.environment ?? this.paintEnvironment, textWidth,
+       this.displayName, 14.5, COLOR_TEXT_PRIMARY, this.status(), 11,
+-      this.downloadFailed ? '#D95B57' : COLOR_TEXT_SECONDARY, 2, true, 4, this.tileSize);
++      this.downloadFailed ? $r('sys.color.warning') : COLOR_TEXT_SECONDARY, 2, true, 4, this.tileSize);
+   }
+ 
+   build() {
+diff --git a/entry/src/main/ets/pages/chat/LiveStreamViewerPage.ets b/entry/src/main/ets/pages/chat/LiveStreamViewerPage.ets
+index e64e55b3..0444afd9 100644
+--- a/entry/src/main/ets/pages/chat/LiveStreamViewerPage.ets
++++ b/entry/src/main/ets/pages/chat/LiveStreamViewerPage.ets
+@@ -2493,7 +2493,7 @@ struct LiveStreamViewerPage {
+           }
+           .width(42).height(42).padding(0)
+           .backgroundColor(this.interactionDraft.trim() === '' || this.interactionSending
+-            ? '#40505C' : '#3390EC')
++            ? '#40505C' : $r('sys.color.brand'))
+           .enabled(this.interactionDraft.trim() !== '' && !this.interactionSending)
+           .stateStyles({ normal: this.topActionNormalStyle, pressed: this.topActionPressedStyle })
+           .onClick((): void => this.sendInteraction());
+diff --git a/entry/src/main/ets/pages/chat/LiveTopCardController.ets b/entry/src/main/ets/pages/chat/LiveTopCardController.ets
+index 14de82f3..d3895c00 100644
+--- a/entry/src/main/ets/pages/chat/LiveTopCardController.ets
++++ b/entry/src/main/ets/pages/chat/LiveTopCardController.ets
+@@ -711,7 +711,7 @@ export class LiveTopCardController {
+       title: $r('app.string.cp_live_join_title'),
+       message: `${onlineText}${privacyText}`,
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
+         { text: $r('app.string.cp_live_join'), color: '#FF405C' }
+       ]
+     }).then((result): void => {
+diff --git a/entry/src/main/ets/pages/chat/LocationBubble.ets b/entry/src/main/ets/pages/chat/LocationBubble.ets
+index b1bd7948..e302e0ad 100644
+--- a/entry/src/main/ets/pages/chat/LocationBubble.ets
++++ b/entry/src/main/ets/pages/chat/LocationBubble.ets
+@@ -37,7 +37,7 @@ export struct LocationBubble {
+   private textPlan(): DrawnMediaTextPlan {
+     return this.cardLayout.labels.prepare(this.getUIContext(), this.cardLayout.environment,
+       Math.max(1, this.cardWidth() - 32 - (this.available() ? 21 : 0)), this.title(), 14.5,
+-      COLOR_TEXT_PRIMARY, this.detail(), 11.5, this.available() ? COLOR_TEXT_SECONDARY : '#D95B57',
++      COLOR_TEXT_PRIMARY, this.detail(), 11.5, this.available() ? COLOR_TEXT_SECONDARY : $r('sys.color.warning'),
+       1, true, 3, 0, false, false, 1);
+   }
+   private badgeForPaint(): DrawnLocationBadge {
+diff --git a/entry/src/main/ets/pages/chat/MediaViewerOverlay.ets b/entry/src/main/ets/pages/chat/MediaViewerOverlay.ets
+index 2c50d262..5a1580dd 100644
+--- a/entry/src/main/ets/pages/chat/MediaViewerOverlay.ets
++++ b/entry/src/main/ets/pages/chat/MediaViewerOverlay.ets
+@@ -1504,8 +1504,8 @@ export struct MediaViewerOverlay {
+       choose: (): Promise<boolean | null> => this.getUIContext().getPromptAction().showActionMenu({
+         title: $r('app.string.mb_forward'),
+         buttons: [
+-          { text: this.isVideo() ? $r('app.string.mv_forward_video_caption') : $r('app.string.mv_forward_photo_caption'), color: '#3390EC' },
+-          { text: this.isVideo() ? $r('app.string.mv_forward_video_only') : $r('app.string.mv_forward_photo_only'), color: '#3390EC' }
++          { text: this.isVideo() ? $r('app.string.mv_forward_video_caption') : $r('app.string.mv_forward_photo_caption'), color: $r('sys.color.brand') },
++          { text: this.isVideo() ? $r('app.string.mv_forward_video_only') : $r('app.string.mv_forward_photo_only'), color: $r('sys.color.brand') }
+         ]
+       }).then((result: promptAction.ActionMenuSuccessResponse): boolean | null =>
+         result.index === 0 ? false : (result.index === 1 ? true : null))
+@@ -2389,8 +2389,8 @@ export struct MediaViewerOverlay {
+                 .margin({ left: 2 })
+                 .borderRadius(1)
+                 .backgroundColor(this.isBatteryCharging()
+-                  ? '#34C759'
+-                  : (this.currentBatterySoc() <= 20 ? '#FF453A' : '#E6FFFFFF'));
++                  ? $r('sys.color.confirm')
++                  : (this.currentBatterySoc() <= 20 ? $r('sys.color.warning') : '#E6FFFFFF'));
+             }
+             .width(18).height(10);
+             Column()
+diff --git a/entry/src/main/ets/pages/chat/MessageBubbleShell.ets b/entry/src/main/ets/pages/chat/MessageBubbleShell.ets
+index 3e780fc8..57d4f829 100644
+--- a/entry/src/main/ets/pages/chat/MessageBubbleShell.ets
++++ b/entry/src/main/ets/pages/chat/MessageBubbleShell.ets
+@@ -1116,7 +1116,7 @@ export struct MessageBubbleShell {
+       title: str('mb_copy_url'),
+       buttons: shown.map((u: string): promptAction.Button => ({
+         text: u.length > 40 ? u.substring(0, 37) + '…' : u,
+-        color: '#3390EC'
++        color: $r('sys.color.brand')
+       })) as [promptAction.Button]
+     }).then((result: promptAction.ActionMenuSuccessResponse): void => {
+       const picked: string = shown[result.index] ?? '';
+diff --git a/entry/src/main/ets/pages/chat/MessageListState.ets b/entry/src/main/ets/pages/chat/MessageListState.ets
+index df33401d..7a8e1747 100644
+--- a/entry/src/main/ets/pages/chat/MessageListState.ets
++++ b/entry/src/main/ets/pages/chat/MessageListState.ets
+@@ -10,7 +10,7 @@ import { str } from '../../util/strings';
+ // 从 ChatPage 搬出来。两者的判断都在 util（emptyHistory / timelineState，各有
+ // 单测），这里只负责画，重试回调给页面。
+ 
+-const DANGER: string = '#E64646';
++const DANGER: ResourceColor = $r('sys.color.warning');
+ 
+ @Component
+ export struct MessageListStateCard {
+diff --git a/entry/src/main/ets/pages/chat/MusicBubble.ets b/entry/src/main/ets/pages/chat/MusicBubble.ets
+index f8ea823e..c520a18f 100644
+--- a/entry/src/main/ets/pages/chat/MusicBubble.ets
++++ b/entry/src/main/ets/pages/chat/MusicBubble.ets
+@@ -398,7 +398,7 @@ export struct MusicBubble {
+     }
+     if (this.downloadFailed) {
+       return {
+-        painter: this.downloadPainter, icon: 'sys.symbol.exclamationmark_circle', color: '#D95B57',
++        painter: this.downloadPainter, icon: 'sys.symbol.exclamationmark_circle', color: $r('sys.color.warning'),
+         label: str('download_failed_tap'), enabled: true, action: (): void => { this.onToggle(); }
+       };
+     }
+diff --git a/entry/src/main/ets/pages/chat/PinnedListSheet.ets b/entry/src/main/ets/pages/chat/PinnedListSheet.ets
+index d260c620..46e326bc 100644
+--- a/entry/src/main/ets/pages/chat/PinnedListSheet.ets
++++ b/entry/src/main/ets/pages/chat/PinnedListSheet.ets
+@@ -263,8 +263,8 @@ export struct PinnedListSheet {
+       title: $r('app.string.cp_unpin_all'),
+       message: $r('app.string.cp_unpin_all_confirm'),
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: $r('app.string.cp_unpin_all'), color: '#E5484D' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: $r('app.string.cp_unpin_all'), color: $r('sys.color.warning') }
+       ]
+     }).then((result): void => {
+       if (result.index !== 1) {
+@@ -390,7 +390,7 @@ export struct PinnedListSheet {
+         }
+         if (this.canManage && this.entries.length > 0) {
+           Button($r('app.string.cp_unpin_all'))
+-            .fontSize(15).fontColor('#E5484D')
++            .fontSize(15).fontColor($r('sys.color.warning'))
+             .backgroundColor(Color.Transparent)
+             .width('100%').height(44)
+             .onClick((): void => { this.unpinAll(); });
+diff --git a/entry/src/main/ets/pages/chat/PollBubble.ets b/entry/src/main/ets/pages/chat/PollBubble.ets
+index d426be27..9faa6db1 100644
+--- a/entry/src/main/ets/pages/chat/PollBubble.ets
++++ b/entry/src/main/ets/pages/chat/PollBubble.ets
+@@ -499,12 +499,12 @@ export struct PollBubble {
+       if (this.msg.pollVoteError.trim() !== '') {
+         Row({ space: 6 }) {
+           Row().width(14).height(14).hitTestBehavior(HitTestMode.None).accessibilityLevel('no')
+-            .drawModifier(this.errorIcon.bind(this.getUIContext(), this.chromeEnvironment, 14, '#00000000', '#D9514E', 'warning'));
++            .drawModifier(this.errorIcon.bind(this.getUIContext(), this.chromeEnvironment, 14, '#00000000', $r('sys.color.warning'), 'warning'));
+           if (this.prepared?.error) {
+             DrawnPollText({ msg: this.msg, content: this.msg.pollVoteError, preparedLayout: this.prepared.error,
+-              boxWidth: this.richTextWidth(82), textSize: 10.5, textColor: '#D9514E' });
++              boxWidth: this.richTextWidth(82), textSize: 10.5, textColor: $r('sys.color.warning') });
+           } else {
+-            Text(this.msg.pollVoteError).layoutWeight(1).fontSize(10.5).lineHeight(15).fontColor('#D9514E')
++            Text(this.msg.pollVoteError).layoutWeight(1).fontSize(10.5).lineHeight(15).fontColor($r('sys.color.warning'))
+               .maxLines(3).textOverflow({ overflow: TextOverflow.Ellipsis });
+           }
+         }
+diff --git a/entry/src/main/ets/pages/chat/PollComposeSheet.ets b/entry/src/main/ets/pages/chat/PollComposeSheet.ets
+index 5dd5c0b0..9be43b99 100644
+--- a/entry/src/main/ets/pages/chat/PollComposeSheet.ets
++++ b/entry/src/main/ets/pages/chat/PollComposeSheet.ets
+@@ -60,7 +60,7 @@ export struct PollComposeSheet {
+             SymbolGlyph($r('sys.symbol.checkmark_circle')).fontSize(20).fontColor([COLOR_PRIMARY]);
+           } else {
+             Row().width(18).height(18).borderRadius(9)
+-              .border({ width: 1.5, color: '#8E8E93' });
++              .border({ width: 1.5, color: $r('sys.color.font_secondary') });
+           }
+         }
+         .width(28).justifyContent(FlexAlign.Center)
+@@ -142,7 +142,7 @@ export struct PollComposeSheet {
+             }
+           });
+         if (this.errorText !== '') {
+-          Text(this.errorText).fontSize(13).fontColor('#E5484D').width('100%');
++          Text(this.errorText).fontSize(13).fontColor($r('sys.color.warning')).width('100%');
+         }
+         Row({ space: 12 }) {
+           Button($r('app.string.cancel')).buttonStyle(ButtonStyleMode.NORMAL).layoutWeight(1)
+diff --git a/entry/src/main/ets/pages/chat/ScheduledSheet.ets b/entry/src/main/ets/pages/chat/ScheduledSheet.ets
+index 76f67603..885114dc 100644
+--- a/entry/src/main/ets/pages/chat/ScheduledSheet.ets
++++ b/entry/src/main/ets/pages/chat/ScheduledSheet.ets
+@@ -148,7 +148,7 @@ export struct ScheduledSheet {
+                     .onClick((): void => this.sendNow(id));
+                   Row() {
+                     SymbolGlyph($r('sys.symbol.trash')).fontSize(17)
+-                      .fontColor(['#E5484D']);
++                      .fontColor([$r('sys.color.warning')]);
+                   }
+                   .width(34).height(34).borderRadius(17)
+                   .justifyContent(FlexAlign.Center)
+diff --git a/entry/src/main/ets/pages/chat/SelectionHeader.ets b/entry/src/main/ets/pages/chat/SelectionHeader.ets
+index b952e609..553f8419 100644
+--- a/entry/src/main/ets/pages/chat/SelectionHeader.ets
++++ b/entry/src/main/ets/pages/chat/SelectionHeader.ets
+@@ -18,7 +18,7 @@ import { SelectionSession } from './SelectionSession';
+ // 圆形胶囊的样子和 ChatHeader 的返回键同款（尺寸/圆角/阴影/玻璃都取自那边
+ // 导出的常量），删除键只是把图标染成红色，所以没有单独抽第三份。
+ 
+-const DESTRUCTIVE: ResourceColor = '#FF3B30';
++const DESTRUCTIVE: ResourceColor = $r('sys.color.warning');
+ 
+ // 状态管理 V2（B2 批）。迁的理由不在本层的性能：V1 的 @Component 既不能声明
+ // @Param、也订阅不了 @ObservedV2 对象的 @Trace，而后续批次要把多选态收进一个
+diff --git a/entry/src/main/ets/pages/chat/TopicManageFlow.ets b/entry/src/main/ets/pages/chat/TopicManageFlow.ets
+index 3e1a7283..fb558b78 100644
+--- a/entry/src/main/ets/pages/chat/TopicManageFlow.ets
++++ b/entry/src/main/ets/pages/chat/TopicManageFlow.ets
+@@ -171,8 +171,8 @@ export function deleteTopicFlow(chatId: number, row: ForumTopicRow): Promise<boo
+     title: str('ft_delete_topic'),
+     message: str('ft_delete_confirm', row.name),
+     buttons: [
+-      { text: str('cancel'), color: '#8E8E93' },
+-      { text: str('delete'), color: '#E5484D' }
++      { text: str('cancel'), color: $r('sys.color.font_secondary') },
++      { text: str('delete'), color: $r('sys.color.warning') }
+     ]
+   }).then((result: promptAction.ShowDialogSuccessResponse): Promise<boolean> => {
+     if (result.index !== 1) {
+diff --git a/entry/src/main/ets/pages/chat/VideoNoteRecorderView.ets b/entry/src/main/ets/pages/chat/VideoNoteRecorderView.ets
+index 43284829..ba518854 100644
+--- a/entry/src/main/ets/pages/chat/VideoNoteRecorderView.ets
++++ b/entry/src/main/ets/pages/chat/VideoNoteRecorderView.ets
+@@ -305,7 +305,7 @@ export struct VideoNoteRecorderView {
+           type: ProgressType.Ring
+         })
+           .width(RING_SIDE).height(RING_SIDE)
+-          .color(this.willCancel ? '#FF3B30' : '#3390EC')
++          .color(this.willCancel ? $r('sys.color.warning') : $r('sys.color.brand'))
+           .backgroundColor('#33FFFFFF')
+           .style({ strokeWidth: 4 })
+           .visibility(this.phase === 'recording' || this.phase === 'sending'
+@@ -338,7 +338,7 @@ export struct VideoNoteRecorderView {
+ 
+       Text(this.hintText())
+         .fontSize(14)
+-        .fontColor(this.phase === 'error' ? '#FF3B30' : '#B0B3B8')
++        .fontColor(this.phase === 'error' ? $r('sys.color.warning') : '#B0B3B8')
+         .margin({ top: 8 })
+         .textAlign(TextAlign.Center)
+         .padding({ left: 32, right: 32 });
+@@ -347,7 +347,7 @@ export struct VideoNoteRecorderView {
+ 
+       Stack({ alignContent: Alignment.Center }) {
+         Circle({ width: 84, height: 84 })
+-          .fill(this.willCancel ? '#FF3B30' : '#3390EC')
++          .fill(this.willCancel ? $r('sys.color.warning') : $r('sys.color.brand'))
+           .opacity(this.phase === 'recording' ? 1 : 0.85);
+         if (this.phase === 'sending') {
+           LoadingProgress().width(28).height(28).color(Color.White);
+diff --git a/entry/src/main/ets/pages/chat/VoiceBubble.ets b/entry/src/main/ets/pages/chat/VoiceBubble.ets
+index 4e8e0f2a..0a1253d0 100644
+--- a/entry/src/main/ets/pages/chat/VoiceBubble.ets
++++ b/entry/src/main/ets/pages/chat/VoiceBubble.ets
+@@ -332,7 +332,7 @@ export struct VoiceBubble {
+     } else if (this.speechState === 'error') {
+       Column({ space: 2 }) {
+         Text(this.speechText !== '' ? this.speechText : $r('app.string.voice_transcribe_failed'))
+-          .fontSize(12.5).fontColor('#FF3B30').width(this.waveformWidth);
++          .fontSize(12.5).fontColor($r('sys.color.warning')).width(this.waveformWidth);
+         this.recognizeControl();
+       }
+       .alignItems(HorizontalAlign.Start);
+@@ -357,7 +357,7 @@ export struct VoiceBubble {
+             .drawModifier(this.infoPainter.bind(this.getUIContext(), {
+               width: Math.max(1, this.waveformWidth - (this.showUnlistenedDot() ? 11 : 0) - (this.voicePath !== '' ? 47 : 0)),
+               height: 20, environment: this.paintEnvironment, left: this.timeLabel(), leftFont: 11.5,
+-              leftColor: this.downloadFailed || this.playbackFailed ? '#D95B57' : COLOR_TEXT_SECONDARY
++              leftColor: this.downloadFailed || this.playbackFailed ? $r('sys.color.warning') : COLOR_TEXT_SECONDARY
+             }))
+             .accessibilityText(this.timeLabel());
+           if (this.showUnlistenedDot()) {
+diff --git a/entry/src/main/ets/pages/chatlist/AvatarView.ets b/entry/src/main/ets/pages/chatlist/AvatarView.ets
+index 92671202..d5fdcd73 100644
+--- a/entry/src/main/ets/pages/chatlist/AvatarView.ets
++++ b/entry/src/main/ets/pages/chatlist/AvatarView.ets
+@@ -273,10 +273,10 @@ export struct AvatarView {
+               y: this.livePulseExpanded ? 1.03 : 0.98
+             });
+           Row({ space: 1.5 }) {
+-            Circle({ width: 2.5, height: 2.5 }).fill('#249FE8');
+-            Rect({ width: 2.5, height: 8, radius: 1.25 }).fill('#249FE8');
+-            Rect({ width: 2.5, height: 8, radius: 1.25 }).fill('#249FE8');
+-            Circle({ width: 2.5, height: 2.5 }).fill('#249FE8');
++            Circle({ width: 2.5, height: 2.5 }).fill($r('sys.color.brand'));
++            Rect({ width: 2.5, height: 8, radius: 1.25 }).fill($r('sys.color.brand'));
++            Rect({ width: 2.5, height: 8, radius: 1.25 }).fill($r('sys.color.brand'));
++            Circle({ width: 2.5, height: 2.5 }).fill($r('sys.color.brand'));
+           }.alignItems(VerticalAlign.Center);
+         }
+         .width(22).height(22)
+diff --git a/entry/src/main/ets/pages/chatlist/ChatListPage.ets b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
+index a95629b1..66b7b6ad 100644
+--- a/entry/src/main/ets/pages/chatlist/ChatListPage.ets
++++ b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
+@@ -1356,7 +1356,7 @@ export struct ChatListPage {
+           .height(14)
+           .fontSize(11)
+           .lineHeight(14)
+-          .fontColor(this.authKeyDuplicated ? '#FF9500' : COLOR_TEXT_SECONDARY)
++          .fontColor(this.authKeyDuplicated ? $r('sys.color.alert') : COLOR_TEXT_SECONDARY)
+           .maxLines(1)
+           .textOverflow({ overflow: TextOverflow.Ellipsis })
+           .opacity(this.syncState === '' && !this.authKeyDuplicated ? 0 : 1)
+diff --git a/entry/src/main/ets/pages/chatlist/ChatRow.ets b/entry/src/main/ets/pages/chatlist/ChatRow.ets
+index 55409331..8e14777c 100644
+--- a/entry/src/main/ets/pages/chatlist/ChatRow.ets
++++ b/entry/src/main/ets/pages/chatlist/ChatRow.ets
+@@ -487,7 +487,7 @@ export struct ChatRow {
+     const buttons: promptAction.Button[] = [{ text: $r('app.string.cancel'), color: COLOR_TEXT_SECONDARY as string }];
+     for (const opt of options) {
+       // 用 str() 而不是 $r()：$r 的 key 必须是编译期字面量，这里是按能力位选出来的。
+-      buttons.push({ text: str(opt.labelKey), color: '#E64646' });
++      buttons.push({ text: str(opt.labelKey), color: $r('sys.color.warning') });
+     }
+     const chatId: number = this.row.snapshot.chat.id;
+     this.showConfirm({
+@@ -539,12 +539,12 @@ export struct ChatRow {
+     const buttons: promptAction.Button[] = canBlock
+       ? [
+         { text: $r('app.string.cancel'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: $r('app.string.ca_delete_chat'), color: '#E64646' },
+-        { text: $r('app.string.cl_delete_and_block'), color: '#E64646' }
++        { text: $r('app.string.ca_delete_chat'), color: $r('sys.color.warning') },
++        { text: $r('app.string.cl_delete_and_block'), color: $r('sys.color.warning') }
+       ]
+       : [
+         { text: $r('app.string.cancel'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: label, color: '#E64646' }
++        { text: label, color: $r('sys.color.warning') }
+       ];
+     this.showConfirm({
+       title: label,
+@@ -865,7 +865,7 @@ export struct ChatRow {
+                   // 有草稿就顶掉"谁说了什么"（Telegram 各端都是这样）。
+                   if (this.draftPreview() !== '') {
+                     Text($r('app.string.cl_draft_prefix'))
+-                      .fontSize(14).fontColor('#E5484D')
++                      .fontSize(14).fontColor($r('sys.color.warning'))
+                       .maxLines(1).flexShrink(0);
+                   } else if (this.senderLabel() !== '') {
+                     Text(`${this.senderLabel()}: `)
+diff --git a/entry/src/main/ets/pages/chatlist/MainTabBody.ets b/entry/src/main/ets/pages/chatlist/MainTabBody.ets
+index 984b8062..a8737aa2 100644
+--- a/entry/src/main/ets/pages/chatlist/MainTabBody.ets
++++ b/entry/src/main/ets/pages/chatlist/MainTabBody.ets
+@@ -797,7 +797,7 @@ export struct MainTabBody {
+       .width(this.spec().avatar).height(this.spec().avatar)
+       .borderRadius(this.spec().avatar / 2)
+       .justifyContent(FlexAlign.Center).alignItems(VerticalAlign.Center)
+-      .backgroundColor(this.archiveLoadFailed ? '#E64646' : this.archiveReady ? this.accent() : COLOR_MUTED_BADGE)
++      .backgroundColor(this.archiveLoadFailed ? $r('sys.color.warning') : this.archiveReady ? this.accent() : COLOR_MUTED_BADGE)
+       .animation({ duration: powerAnimationDuration(KEY_POWER_SMOOTH_TRANSITIONS, 230), curve: Curve.EaseOut });
+       // 标题 + 最新消息预览，字号/颜色与普通会话行逐项相同（17 中粗 / 14 次级，
+       // 发送者用强调色）。取不到最新一条时只有标题，行高不变。
+diff --git a/entry/src/main/ets/pages/chatlist/SessionExpiredBanner.ets b/entry/src/main/ets/pages/chatlist/SessionExpiredBanner.ets
+index 9eba6eb3..415d64ab 100644
+--- a/entry/src/main/ets/pages/chatlist/SessionExpiredBanner.ets
++++ b/entry/src/main/ets/pages/chatlist/SessionExpiredBanner.ets
+@@ -81,7 +81,7 @@ export struct SessionExpiredBanner {
+         Row({ space: 10 }) {
+           SymbolGlyph($r('sys.symbol.exclamationmark_triangle_fill'))
+             .fontSize(22)
+-            .fontColor(['#FF9500']);
++            .fontColor([$r('sys.color.alert')]);
+           Column({ space: 2 }) {
+             Text(this.languageEpoch >= 0 ? $r('app.string.session_expired_title') : '')
+               .fontSize(14)
+diff --git a/entry/src/main/ets/pages/chatlist/TopGlassAction.ets b/entry/src/main/ets/pages/chatlist/TopGlassAction.ets
+index 4def76d9..cc356d3d 100644
+--- a/entry/src/main/ets/pages/chatlist/TopGlassAction.ets
++++ b/entry/src/main/ets/pages/chatlist/TopGlassAction.ets
+@@ -22,7 +22,7 @@ export struct TopGlassAction {
+   @Prop dark: boolean = false;
+   @Prop interactive: boolean = true;
+   @Prop iconColor: ResourceColor = '#7F000000';
+-  @Prop accentColor: ResourceColor = '#0A59F7';
++  @Prop accentColor: ResourceColor = $r('sys.color.brand');
+   label: Resource = $r('app.string.cl_more_actions');
+   onTap: () => void = (): void => {};
+ 
+diff --git a/entry/src/main/ets/pages/common/ChecklistDialog.ets b/entry/src/main/ets/pages/common/ChecklistDialog.ets
+index 3ff0d8ad..3948ff75 100644
+--- a/entry/src/main/ets/pages/common/ChecklistDialog.ets
++++ b/entry/src/main/ets/pages/common/ChecklistDialog.ets
+@@ -75,7 +75,7 @@ export struct ChecklistDialog {
+           .onClick((): void => { this.onClose(); });
+         Button(this.confirmLabel)
+           .fontSize(16).fontWeight(FontWeight.Medium).fontColor(COLOR_ON_PRIMARY)
+-          .backgroundColor(this.destructive ? '#E5484D' : COLOR_PRIMARY)
++          .backgroundColor(this.destructive ? $r('sys.color.warning') : COLOR_PRIMARY)
+           .borderRadius(22).layoutWeight(1).height(44)
+           .onClick((): void => {
+             const ids: string[] = this.checked.slice();
+diff --git a/entry/src/main/ets/pages/common/ColorPickerSheet.ets b/entry/src/main/ets/pages/common/ColorPickerSheet.ets
+index c3ebcadc..01e8bc56 100644
+--- a/entry/src/main/ets/pages/common/ColorPickerSheet.ets
++++ b/entry/src/main/ets/pages/common/ColorPickerSheet.ets
+@@ -107,7 +107,7 @@ export struct ColorPickerSheet {
+           .border({ width: 1, color: '#22000000' });
+         TextInput({ text: this.hexText, placeholder: $r('app.string.color_picker_hex_hint') })
+           .layoutWeight(1).height(40).fontSize(15)
+-          .border({ width: this.hexInvalid ? 1.5 : 0, color: '#E53935' })
++          .border({ width: this.hexInvalid ? 1.5 : 0, color: $r('sys.color.warning') })
+           .onChange((v: string): void => this.onHexInput(v));
+       }.width('100%');
+ 
+diff --git a/entry/src/main/ets/pages/common/SteppedCapsuleSlider.ets b/entry/src/main/ets/pages/common/SteppedCapsuleSlider.ets
+index 5481d920..832e3150 100644
+--- a/entry/src/main/ets/pages/common/SteppedCapsuleSlider.ets
++++ b/entry/src/main/ets/pages/common/SteppedCapsuleSlider.ets
+@@ -13,7 +13,7 @@ const DOT_GAP: number = 4;
+ export struct SteppedCapsuleSlider {
+   @Prop values: number[] = [];
+   @Prop currentValue: number = 0;
+-  @Prop accentColor: ResourceColor = '#0A59F7';
++  @Prop accentColor: ResourceColor = $r('sys.color.brand');
+   // 'text'：两侧显示文字（如小 A / 大 A，或 薄 / 厚）；'corner'：两侧显示方角/圆角示意图标。
+   @Prop endKind: string = 'text';
+   @Prop leftText: string = 'A';
+diff --git a/entry/src/main/ets/pages/login/CodePage.ets b/entry/src/main/ets/pages/login/CodePage.ets
+index 0f595cfd..57a1e12f 100644
+--- a/entry/src/main/ets/pages/login/CodePage.ets
++++ b/entry/src/main/ets/pages/login/CodePage.ets
+@@ -265,12 +265,12 @@ export struct CodePage {
+         }
+         if (this.errorText !== '') {
+           Text(this.errorText)
+-            .width('100%').fontSize(13).fontColor('#FF3B30')
++            .width('100%').fontSize(13).fontColor($r('sys.color.warning'))
+             .textAlign(TextAlign.Center);
+         }
+         if (this.resendText !== '') {
+           Text(this.resendText)
+-            .width('100%').fontSize(13).fontColor('#34C759')
++            .width('100%').fontSize(13).fontColor($r('sys.color.confirm'))
+             .textAlign(TextAlign.Center);
+         }
+ 
+diff --git a/entry/src/main/ets/pages/login/PasswordPage.ets b/entry/src/main/ets/pages/login/PasswordPage.ets
+index 8dd3971d..a4cd6b4c 100644
+--- a/entry/src/main/ets/pages/login/PasswordPage.ets
++++ b/entry/src/main/ets/pages/login/PasswordPage.ets
+@@ -47,7 +47,7 @@ export struct PasswordPage {
+           .caretColor(COLOR_PRIMARY)
+           .backgroundColor($r('app.color.surface'))
+           .borderRadius(13)
+-          .border({ width: 1, color: this.errorText !== '' ? '#FF3B30' : '#263390EC' })
++          .border({ width: 1, color: this.errorText !== '' ? $r('sys.color.warning') : '#263390EC' })
+           .width('100%').height(54)
+           .padding({ left: 14, right: 12 })
+           .enterKeyType(EnterKeyType.Go)
+@@ -59,7 +59,7 @@ export struct PasswordPage {
+ 
+         if (this.errorText !== '') {
+           Text(this.errorText)
+-            .width('100%').fontSize(13).fontColor('#FF3B30')
++            .width('100%').fontSize(13).fontColor($r('sys.color.warning'))
+             .padding({ left: 4, right: 4 });
+         }
+ 
+diff --git a/entry/src/main/ets/pages/login/PhoneNumberPage.ets b/entry/src/main/ets/pages/login/PhoneNumberPage.ets
+index 4d835de1..22fd638a 100644
+--- a/entry/src/main/ets/pages/login/PhoneNumberPage.ets
++++ b/entry/src/main/ets/pages/login/PhoneNumberPage.ets
+@@ -276,7 +276,7 @@ export struct PhoneNumberPage {
+             .caretColor(COLOR_PRIMARY)
+             .backgroundColor($r('app.color.surface'))
+             .borderRadius(13)
+-            .border({ width: 1, color: this.errorText !== '' ? '#FF3B30' : '#263390EC' })
++            .border({ width: 1, color: this.errorText !== '' ? $r('sys.color.warning') : '#263390EC' })
+             .height(54).padding({ left: 14, right: 14 })
+             .layoutWeight(1)
+             .enterKeyType(EnterKeyType.Go)
+@@ -288,7 +288,7 @@ export struct PhoneNumberPage {
+         if (this.errorText !== '') {
+           Text(this.errorText)
+             .width('100%')
+-            .fontSize(13).fontColor('#FF3B30')
++            .fontSize(13).fontColor($r('sys.color.warning'))
+             .padding({ left: 4, right: 4 });
+         }
+ 
+diff --git a/entry/src/main/ets/pages/login/QrLoginPage.ets b/entry/src/main/ets/pages/login/QrLoginPage.ets
+index 61028b18..47d3bed5 100644
+--- a/entry/src/main/ets/pages/login/QrLoginPage.ets
++++ b/entry/src/main/ets/pages/login/QrLoginPage.ets
+@@ -120,7 +120,7 @@ export struct QrLoginPage {
+         Image(this.code).draggable(false).width(212).height(212).interpolation(ImageInterpolation.None);
+       } else if (this.failed) {
+         Text($r('app.string.lg_qr_failed'))
+-          .fontSize(14).fontColor('#FF3B30')
++          .fontSize(14).fontColor($r('sys.color.warning'))
+           .width(212).height(212).textAlign(TextAlign.Center);
+       } else {
+         Column() {
+@@ -170,7 +170,7 @@ export struct QrLoginPage {
+ 
+         if (this.errorText !== '') {
+           Text(this.errorText)
+-            .width('100%').fontSize(13).fontColor('#FF3B30')
++            .width('100%').fontSize(13).fontColor($r('sys.color.warning'))
+             .padding({ left: 4, right: 4 });
+         }
+ 
+diff --git a/entry/src/main/ets/pages/login/RegisterPage.ets b/entry/src/main/ets/pages/login/RegisterPage.ets
+index 8920ce41..f1eb1ed1 100644
+--- a/entry/src/main/ets/pages/login/RegisterPage.ets
++++ b/entry/src/main/ets/pages/login/RegisterPage.ets
+@@ -76,7 +76,7 @@ export struct RegisterPage {
+       .borderRadius(13)
+       .border({
+         width: 1,
+-        color: required && this.errorText !== '' ? '#FF3B30' : '#263390EC'
++        color: required && this.errorText !== '' ? $r('sys.color.warning') : '#263390EC'
+       })
+       .width('100%').height(54)
+       .padding({ left: 14, right: 12 })
+@@ -132,7 +132,7 @@ export struct RegisterPage {
+ 
+         if (this.errorText !== '') {
+           Text(this.errorText)
+-            .width('100%').fontSize(13).fontColor('#FF3B30')
++            .width('100%').fontSize(13).fontColor($r('sys.color.warning'))
+             .padding({ left: 4, right: 4 });
+         }
+ 
+diff --git a/entry/src/main/ets/pages/main/AccountEditPage.ets b/entry/src/main/ets/pages/main/AccountEditPage.ets
+index 6f752f68..e80f36e2 100644
+--- a/entry/src/main/ets/pages/main/AccountEditPage.ets
++++ b/entry/src/main/ets/pages/main/AccountEditPage.ets
+@@ -266,7 +266,7 @@ export struct AccountEditPage {
+       message: $r('app.string.ae_discard_body'),
+       buttons: [
+         { text: $r('app.string.ae_keep_editing'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: $r('app.string.ae_discard'), color: '#E64646' }
++        { text: $r('app.string.ae_discard'), color: $r('sys.color.warning') }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+       this.discardDialogOpen = false;
+@@ -358,7 +358,7 @@ export struct AccountEditPage {
+       message: $r('app.string.ae_log_out_confirm'),
+       buttons: [
+         { text: $r('app.string.cancel'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: $r('app.string.ae_log_out_button'), color: '#E64646' }
++        { text: $r('app.string.ae_log_out_button'), color: $r('sys.color.warning') }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+       if (result.index !== 1) { return; }
+@@ -385,15 +385,15 @@ export struct AccountEditPage {
+     Row({ space: 14 }) {
+       Stack({ alignContent: Alignment.Center }) {
+         if (this.loggingOut) {
+-          LoadingProgress().width(20).height(20).color('#E64646');
++          LoadingProgress().width(20).height(20).color($r('sys.color.warning'));
+         } else {
+-          SymbolGlyph($r('sys.symbol.xmark_circle')).fontSize(20).fontColor(['#E64646']);
++          SymbolGlyph($r('sys.symbol.xmark_circle')).fontSize(20).fontColor([$r('sys.color.warning')]);
+         }
+       }
+       .width(38).height(38).borderRadius(19).backgroundColor('#18E64646');
+       Column({ space: 2 }) {
+         Text(this.loggingOut ? $r('app.string.ae_logging_out') : $r('app.string.ae_log_out'))
+-          .fontSize(16).fontWeight(FontWeight.Medium).fontColor('#E64646');
++          .fontSize(16).fontWeight(FontWeight.Medium).fontColor($r('sys.color.warning'));
+         Text($r('app.string.ae_log_out_sub'))
+           .fontSize(12).fontColor(COLOR_TEXT_SECONDARY);
+       }
+@@ -471,7 +471,7 @@ export struct AccountEditPage {
+         Circle({ width: 62, height: 62 }).fill('#18E64646');
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(30)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+       }
+       Text(this.loadError)
+         .fontSize(18)
+@@ -521,7 +521,7 @@ export struct AccountEditPage {
+     Row({ space: 10 }) {
+       SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+         .fontSize(20)
+-        .fontColor(['#E64646']);
++        .fontColor([$r('sys.color.warning')]);
+       Column({ space: 2 }) {
+         Text($r('app.string.save_failed'))
+           .fontSize(14)
+@@ -583,7 +583,7 @@ export struct AccountEditPage {
+       Stack() {
+         SymbolGlyph($r('sys.symbol.phone_fill')).fontSize(18).fontColor([Color.White]);
+       }
+-      .width(34).height(34).borderRadius(9).backgroundColor('#34C759');
++      .width(34).height(34).borderRadius(9).backgroundColor($r('sys.color.confirm'));
+       Column({ space: 2 }) {
+         Text(this.phone !== '' ? `+${this.phone}` : $r('app.string.not_set')).fontSize(16).fontColor(COLOR_TEXT_PRIMARY);
+         Text($r('app.string.ct_phone')).fontSize(13).fontColor(COLOR_TEXT_SECONDARY);
+@@ -603,7 +603,7 @@ export struct AccountEditPage {
+       Stack() {
+         SymbolGlyph($r('sys.symbol.at')).fontSize(18).fontColor([Color.White]);
+       }
+-      .width(34).height(34).borderRadius(9).backgroundColor('#FF9500');
++      .width(34).height(34).borderRadius(9).backgroundColor($r('sys.color.alert'));
+       Column({ space: 2 }) {
+         Text(this.username !== '' ? `@${this.username}` : $r('app.string.not_set')).fontSize(16).fontColor(COLOR_TEXT_PRIMARY);
+         Text($r('app.string.ae_username_tap')).fontSize(13).fontColor(COLOR_TEXT_SECONDARY);
+@@ -624,7 +624,7 @@ export struct AccountEditPage {
+       Stack() {
+         SymbolGlyph($r('sys.symbol.cake')).fontSize(18).fontColor([Color.White]);
+       }
+-      .width(34).height(34).borderRadius(9).backgroundColor('#3478F6');
++      .width(34).height(34).borderRadius(9).backgroundColor($r('sys.color.brand'));
+       Column({ space: 2 }) {
+         Text(this.birthday !== '' ? this.birthday : $r('app.string.not_set')).fontSize(16).fontColor(COLOR_TEXT_PRIMARY);
+         Text($r('app.string.ae_birthday_tap')).fontSize(13).fontColor(COLOR_TEXT_SECONDARY);
+diff --git a/entry/src/main/ets/pages/main/ActiveSessionsPage.ets b/entry/src/main/ets/pages/main/ActiveSessionsPage.ets
+index 778d287f..c298d268 100644
+--- a/entry/src/main/ets/pages/main/ActiveSessionsPage.ets
++++ b/entry/src/main/ets/pages/main/ActiveSessionsPage.ets
+@@ -29,7 +29,7 @@ import {
+ 
+ const CARD_RADIUS: number = 16;
+ const DANGER: string = '#EF5B5B';
+-const ONLINE: string = '#34C759';
++const ONLINE: ResourceColor = $r('sys.color.confirm');
+ const WARNING: string = '#F29A2E';
+ const TTL_DAYS: number[] = [7, 30, 90, 180, 365];
+ type SessionsLoadState = 'loading' | 'ready' | 'error';
+@@ -860,7 +860,7 @@ export struct ActiveSessionsPage {
+             .fontSize(20).fontColor([Color.White]);
+         }
+         .width(36).height(36).borderRadius(10)
+-        .backgroundColor('#8E8E93');
++        .backgroundColor($r('sys.color.font_secondary'));
+         Column({ space: 2 }) {
+           Text($r('app.string.as_inactive_ttl'))
+             .fontSize(16).fontColor(COLOR_TEXT_PRIMARY);
+@@ -1049,7 +1049,7 @@ export struct ActiveSessionsPage {
+ 
+           if (this.selected.isPasswordPending) {
+             Text($r('app.string.as_needs_2fa'))
+-              .width('100%').fontSize(13).fontColor('#FF9500')
++              .width('100%').fontSize(13).fontColor($r('sys.color.alert'))
+               .padding({ left: 18, right: 18, top: 10 });
+           }
+ 
+diff --git a/entry/src/main/ets/pages/main/BlockedUsersPage.ets b/entry/src/main/ets/pages/main/BlockedUsersPage.ets
+index 611a6843..62759d50 100644
+--- a/entry/src/main/ets/pages/main/BlockedUsersPage.ets
++++ b/entry/src/main/ets/pages/main/BlockedUsersPage.ets
+@@ -24,7 +24,7 @@ import { contentSideGutter } from '../../util/contentWidth';
+ 
+ const PAGE_LIMIT: number = 40;
+ const CARD_RADIUS: number = 16;
+-const COLOR_DANGER: string = '#E5484D';
++const COLOR_DANGER: ResourceColor = $r('sys.color.warning');
+ 
+ interface BlockedRow {
+   key: string;
+diff --git a/entry/src/main/ets/pages/main/ContactRowView.ets b/entry/src/main/ets/pages/main/ContactRowView.ets
+index 1c730226..f714caec 100644
+--- a/entry/src/main/ets/pages/main/ContactRowView.ets
++++ b/entry/src/main/ets/pages/main/ContactRowView.ets
+@@ -49,7 +49,7 @@ export struct ContactRowView {
+         });
+         if (this.contact.online) {
+           Circle({ width: 12, height: 12 })
+-            .fill('#34C759')
++            .fill($r('sys.color.confirm'))
+             .border({ width: 2, color: CARD_BG })
+             .translate({ x: 1, y: 1 })
+             // 不带自身动画参数：复用行按需创建时（滑动、换数据）绿点直接出现，不在滚动中一个个弹出来。
+diff --git a/entry/src/main/ets/pages/main/ContactsPage.ets b/entry/src/main/ets/pages/main/ContactsPage.ets
+index 269d99dc..87852c49 100644
+--- a/entry/src/main/ets/pages/main/ContactsPage.ets
++++ b/entry/src/main/ets/pages/main/ContactsPage.ets
+@@ -877,7 +877,7 @@ export struct ContactsPage {
+       message: str('ct_delete_confirm', name),
+       buttons: [
+         { text: $r('app.string.cancel'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: $r('app.string.delete'), color: '#E64646' }
++        { text: $r('app.string.delete'), color: $r('sys.color.warning') }
+       ]
+     }, 'ContactsPage.deleteContact', (index: number): void => {
+       if (index === 1) {
+@@ -1154,7 +1154,7 @@ export struct ContactsPage {
+         Circle({ width: 58, height: 58 }).fill('#18E64646');
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(28)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+       }
+       Text(this.loadError !== '' ? this.loadError : $r('app.string.contacts_load_failed'))
+         .fontSize(17)
+@@ -1517,7 +1517,7 @@ export struct ContactsPage {
+         .borderRadius(12)
+         .border({
+           width: this.addContactError !== '' ? 1 : 0,
+-          color: this.addContactError !== '' ? '#E64646' : Color.Transparent
++          color: this.addContactError !== '' ? $r('sys.color.warning') : Color.Transparent
+         });
+       }
+       .width('100%')
+@@ -1527,10 +1527,10 @@ export struct ContactsPage {
+         Row({ space: 6 }) {
+           SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+             .fontSize(13)
+-            .fontColor(['#E64646']);
++            .fontColor([$r('sys.color.warning')]);
+           Text(this.addContactError)
+             .fontSize(12)
+-            .fontColor('#E64646')
++            .fontColor($r('sys.color.warning'))
+             .layoutWeight(1);
+         }
+         .width('100%')
+diff --git a/entry/src/main/ets/pages/main/DataStoragePage.ets b/entry/src/main/ets/pages/main/DataStoragePage.ets
+index fcc2bb85..26635352 100644
+--- a/entry/src/main/ets/pages/main/DataStoragePage.ets
++++ b/entry/src/main/ets/pages/main/DataStoragePage.ets
+@@ -357,7 +357,7 @@ export struct DataStoragePage {
+           Row().height(6).layoutWeight(Math.max(1, this.storage.filesSize))
+             .borderRadius(3).backgroundColor(COLOR_PRIMARY);
+           Row().height(6).layoutWeight(Math.max(1, this.storage.databaseSize))
+-            .borderRadius(3).backgroundColor('#8E8E93');
++            .borderRadius(3).backgroundColor($r('sys.color.font_secondary'));
+           Row().height(6).layoutWeight(Math.max(1,
+             this.storage.languagePackDatabaseSize + this.storage.logSize))
+             .borderRadius(3).backgroundColor('#C7C7CC');
+@@ -493,7 +493,7 @@ export struct DataStoragePage {
+   autosaveWarningCard() {
+     if (this.autosaveWarning !== '') {
+       Row({ space: 8 }) {
+-        SymbolGlyph($r('sys.symbol.exclamationmark_circle')).fontSize(17).fontColor(['#FF9500']);
++        SymbolGlyph($r('sys.symbol.exclamationmark_circle')).fontSize(17).fontColor([$r('sys.color.alert')]);
+         Text(this.autosaveWarning).fontSize(12).fontColor(COLOR_TEXT_SECONDARY).layoutWeight(1);
+         if (this.autosaveSyncing) { LoadingProgress().width(16).height(16).color(COLOR_PRIMARY); }
+       }.width('100%').padding(11).backgroundColor('#12FF9500').borderRadius(11);
+@@ -546,7 +546,7 @@ export struct DataStoragePage {
+   warningCard() {
+     if (this.syncWarning !== '') {
+       Row({ space: 8 }) {
+-        SymbolGlyph($r('sys.symbol.exclamationmark_circle')).fontSize(17).fontColor(['#FF9500']);
++        SymbolGlyph($r('sys.symbol.exclamationmark_circle')).fontSize(17).fontColor([$r('sys.color.alert')]);
+         Text(this.syncWarning).fontSize(12).fontColor(COLOR_TEXT_SECONDARY).layoutWeight(1);
+         Text($r('app.string.settings_retry')).fontSize(12).fontColor(COLOR_PRIMARY).onClick((): void => this.load(false));
+       }.width('100%').padding(11).backgroundColor('#12FF9500').borderRadius(11);
+diff --git a/entry/src/main/ets/pages/main/FolderEditPage.ets b/entry/src/main/ets/pages/main/FolderEditPage.ets
+index 5a6ef7ec..b4966dd8 100644
+--- a/entry/src/main/ets/pages/main/FolderEditPage.ets
++++ b/entry/src/main/ets/pages/main/FolderEditPage.ets
+@@ -347,7 +347,7 @@ struct FolderEditPage {
+       title: $r('app.string.ae_discard_title'), message: $r('app.string.fe_discard_body'),
+       buttons: [
+         { text: $r('app.string.ae_keep_editing'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: $r('app.string.discard'), color: '#E64646' }
++        { text: $r('app.string.discard'), color: $r('sys.color.warning') }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+       if (result.index === 1) { this.originalSignature = this.signature(); this.getUIContext().getRouter().back(); }
+@@ -588,7 +588,7 @@ struct FolderEditPage {
+             .backgroundColor(Color.Transparent).padding(0).maxLength(NAME_MAX)
+             .onChange((value: string): void => { this.name = value.replace(/\n/g, ''); this.warning = ''; });
+           Text(`${this.name.length}/${NAME_MAX}`).fontSize(11)
+-            .fontColor(this.name.length >= NAME_MAX ? '#E64646' : COLOR_TEXT_SECONDARY).width('100%');
++            .fontColor(this.name.length >= NAME_MAX ? $r('sys.color.warning') : COLOR_TEXT_SECONDARY).width('100%');
+         }.layoutWeight(1).alignItems(HorizontalAlign.Start);
+       }.width('100%');
+       Divider().strokeWidth(0.5).color(COLOR_DIVIDER);
+diff --git a/entry/src/main/ets/pages/main/GroupAdminPage.ets b/entry/src/main/ets/pages/main/GroupAdminPage.ets
+index bec4c83d..a3492570 100644
+--- a/entry/src/main/ets/pages/main/GroupAdminPage.ets
++++ b/entry/src/main/ets/pages/main/GroupAdminPage.ets
+@@ -246,7 +246,7 @@ struct GroupAdminPage {
+     this.getUIContext().getPromptAction().showActionMenu({
+       title: $r('app.string.ga_slow_mode'),
+       buttons: slowModeLabels().slice(0, 6).map((text: string): promptAction.Button =>
+-        ({ text, color: '#3390EC' } as promptAction.Button)) as
++        ({ text, color: $r('sys.color.brand') } as promptAction.Button)) as
+         [promptAction.Button, promptAction.Button?, promptAction.Button?,
+           promptAction.Button?, promptAction.Button?, promptAction.Button?]
+     }).then((chosen): void => {
+@@ -265,7 +265,7 @@ struct GroupAdminPage {
+       title: this.nameOf(userId),
+       buttons: labels.map((text: string): promptAction.Button =>
+         ({ text, color: text.indexOf(str('ga_ban_short')) >= 0 || text.indexOf(str('delete')) >= 0
+-          ? '#E5484D' : '#3390EC' } as promptAction.Button)) as
++          ? $r('sys.color.warning') : $r('sys.color.brand') } as promptAction.Button)) as
+         [promptAction.Button, promptAction.Button?, promptAction.Button?,
+           promptAction.Button?, promptAction.Button?, promptAction.Button?]
+     }).then((chosen): void => {
+@@ -313,8 +313,8 @@ struct GroupAdminPage {
+       title: $r('app.string.ga_delete_today'),
+       message: $r('app.string.ga_delete_today_confirm'),
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: $r('app.string.delete'), color: '#E5484D' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: $r('app.string.delete'), color: $r('sys.color.warning') }
+       ]
+     }).then((result): void => {
+       if (result.index !== 1) { return; }
+@@ -517,8 +517,8 @@ struct GroupAdminPage {
+ 
+           ListItem() {
+             Row({ space: 10 }) {
+-              SymbolGlyph($r('sys.symbol.trash')).fontSize(17).fontColor(['#E5484D']);
+-              Text($r('app.string.ga_delete_today_all')).fontSize(15).fontColor('#E5484D').layoutWeight(1);
++              SymbolGlyph($r('sys.symbol.trash')).fontSize(17).fontColor([$r('sys.color.warning')]);
++              Text($r('app.string.ga_delete_today_all')).fontSize(15).fontColor($r('sys.color.warning')).layoutWeight(1);
+             }
+             .width('100%').height(48).padding({ left: 14, right: 14 })
+             .backgroundColor(COLOR_SURFACE).borderRadius(CARD_RADIUS)
+@@ -578,7 +578,7 @@ struct JoinRequestRowView {
+       Button($r('app.string.ga_approve')).height(32).fontSize(13)
+         .onClick((): void => { this.onDecide(this.userId, true); });
+       Button($r('app.string.ga_decline')).height(32).fontSize(13)
+-        .backgroundColor(COLOR_PAGE_BG).fontColor('#E5484D')
++        .backgroundColor(COLOR_PAGE_BG).fontColor($r('sys.color.warning'))
+         .onClick((): void => { this.onDecide(this.userId, false); });
+     }.width('100%').height(52).padding({ left: 14, right: 12 });
+   }
+@@ -632,7 +632,7 @@ struct InviteLinkRowView {
+         .fontColor([COLOR_PRIMARY])
+         .onClick((): void => { this.onCopy(this.link); });
+       if (!this.isPrimary) {
+-        SymbolGlyph($r('sys.symbol.trash')).fontSize(16).fontColor(['#E5484D'])
++        SymbolGlyph($r('sys.symbol.trash')).fontSize(16).fontColor([$r('sys.color.warning')])
+           .onClick((): void => { this.onRevoke(this.link); });
+       }
+     }.width('100%').height(56).padding({ left: 14, right: 14 });
+diff --git a/entry/src/main/ets/pages/main/MainScreen.ets b/entry/src/main/ets/pages/main/MainScreen.ets
+index a821df50..0cc94b21 100644
+--- a/entry/src/main/ets/pages/main/MainScreen.ets
++++ b/entry/src/main/ets/pages/main/MainScreen.ets
+@@ -86,7 +86,7 @@ import { dispatchDesktopShortcut, registerMainShortcutHandlers } from '../../uti
+ const DOCK_BG: ResourceColor = $r('app.color.dock_glass');
+ // 「有新版本」那颗小圆点。它和未读数不是一回事，所以有自己的颜色：绿色表示
+ // "有更新可拿"，跟着强调色走反而会和未读混成一个信号。
+-const UPDATE_DOT_BG: string = '#4CD964';
++const UPDATE_DOT_BG: ResourceColor = $r('sys.color.confirm');
+ // 56：图标 24 + 间距 2 + 文字 10 = 36，加上 item 自己的 5 上下内缩正好 46，
+ // 余下 10 是胶囊的呼吸。原先 64 多出来的那 8 是空的。
+ const DOCK_H: number = 56;      // capsule height
+diff --git a/entry/src/main/ets/pages/main/MessageFilterPage.ets b/entry/src/main/ets/pages/main/MessageFilterPage.ets
+index a3a99f0d..9e20e663 100644
+--- a/entry/src/main/ets/pages/main/MessageFilterPage.ets
++++ b/entry/src/main/ets/pages/main/MessageFilterPage.ets
+@@ -367,7 +367,7 @@ export struct MessageFilterPage {
+ 
+       if (this.draftError !== '') {
+         Text(this.draftError)
+-          .fontSize(13).fontColor('#E53935')
++          .fontSize(13).fontColor($r('sys.color.warning'))
+           .width('100%');
+       }
+ 
+@@ -499,7 +499,7 @@ export struct MessageFilterPage {
+               if (!this.masterEnabled) {
+                 Divider().color($r('app.color.divider')).strokeWidth(0.7).margin({ left: 16 });
+                 Text(str('mf_global_off_hint'))
+-                  .fontSize(13).fontColor('#E53935')
++                  .fontSize(13).fontColor($r('sys.color.warning'))
+                   .width('100%').padding({ left: 16, right: 16, top: 10, bottom: 12 });
+               }
+             }
+diff --git a/entry/src/main/ets/pages/main/MyProfilePage.ets b/entry/src/main/ets/pages/main/MyProfilePage.ets
+index ba383404..c47d6a38 100644
+--- a/entry/src/main/ets/pages/main/MyProfilePage.ets
++++ b/entry/src/main/ets/pages/main/MyProfilePage.ets
+@@ -509,9 +509,9 @@ export struct MyProfilePage {
+     this.getUIContext().getPromptAction().showActionMenu({
+       title: $r('app.string.mp_set_photo_title'),
+       buttons: [
+-        { text: $r('app.string.mp_take_photo'), color: '#3390EC' },
+-        { text: $r('app.string.mp_from_gallery'), color: '#3390EC' },
+-        { text: $r('app.string.mp_emoji_sticker'), color: '#3390EC' }
++        { text: $r('app.string.mp_take_photo'), color: $r('sys.color.brand') },
++        { text: $r('app.string.mp_from_gallery'), color: $r('sys.color.brand') },
++        { text: $r('app.string.mp_emoji_sticker'), color: $r('sys.color.brand') }
+       ]
+     }).then((r) => {
+       this.photoMenuOpen = false;
+@@ -1002,8 +1002,8 @@ export struct MyProfilePage {
+         this.getUIContext().getPromptAction().showActionMenu({
+           title: $r('app.string.mp_add_story'),
+           buttons: [
+-            { text: $r('app.string.mp_capture_photo'), color: '#3390EC' },
+-            { text: $r('app.string.mp_from_gallery'), color: '#3390EC' }
++            { text: $r('app.string.mp_capture_photo'), color: $r('sys.color.brand') },
++            { text: $r('app.string.mp_from_gallery'), color: $r('sys.color.brand') }
+           ]
+         }).then((choice): void => {
+           this.storyPickerOpen = false;
+@@ -1087,9 +1087,9 @@ export struct MyProfilePage {
+     this.getUIContext().getPromptAction().showActionMenu({
+       title: $r('app.string.mp_story_privacy'),
+       buttons: [
+-        { text: $r('app.string.privacy_everybody'), color: '#3390EC' },
+-        { text: $r('app.string.privacy_contacts'), color: '#3390EC' },
+-        { text: $r('app.string.mp_close_friends'), color: '#3390EC' }
++        { text: $r('app.string.privacy_everybody'), color: $r('sys.color.brand') },
++        { text: $r('app.string.privacy_contacts'), color: $r('sys.color.brand') },
++        { text: $r('app.string.mp_close_friends'), color: $r('sys.color.brand') }
+       ]
+     }).then((choice): void => {
+       this.storyPickerOpen = false;
+@@ -1357,7 +1357,7 @@ export struct MyProfilePage {
+         } else if (this.copiedInfoKey === key) {
+           SymbolGlyph($r('sys.symbol.checkmark'))
+             .fontSize(17)
+-            .fontColor(['#34C759'])
++            .fontColor([$r('sys.color.confirm')])
+             .transition(TransitionEffect.OPACITY
+               .combine(TransitionEffect.scale({ x: 0.7, y: 0.7 }))
+               .animation({
+@@ -1631,7 +1631,7 @@ export struct MyProfilePage {
+             .width(31)
+             .height(31)
+             .borderRadius(15.5)
+-            .backgroundColor(this.profileError !== '' ? '#E64646' : this.accent())
++            .backgroundColor(this.profileError !== '' ? $r('sys.color.warning') : this.accent())
+             .border({ width: 2.5, color: PAGE_BG })
+             .justifyContent(FlexAlign.Center)
+             .hitTestBehavior(HitTestMode.None)
+@@ -1713,9 +1713,9 @@ export struct MyProfilePage {
+           } else {
+             Circle({ width: 7, height: 7 })
+               .fill(this.profileError !== ''
+-                ? '#E64646'
++                ? $r('sys.color.warning')
+                 : (this.isAvatarExpanded() ? '#EBFFFFFF'
+-                : (this.displayedStatusText() === str('status_online') ? '#34C759' : COLOR_TEXT_SECONDARY)));
++                : (this.displayedStatusText() === str('status_online') ? $r('sys.color.confirm') : COLOR_TEXT_SECONDARY)));
+           }
+           Text(this.profileLoading
+             ? $r('app.string.mp_syncing')
+@@ -1724,7 +1724,7 @@ export struct MyProfilePage {
+               : this.displayedStatusText()))
+             .fontSize(13)
+             .fontColor(this.isAvatarExpanded() ? '#E6FFFFFF'
+-              : (this.profileError !== '' ? '#E64646' : COLOR_TEXT_SECONDARY));
++              : (this.profileError !== '' ? $r('sys.color.warning') : COLOR_TEXT_SECONDARY));
+         }
+         .height(22)
+         .alignItems(VerticalAlign.Center);
+@@ -1794,7 +1794,7 @@ export struct MyProfilePage {
+           ? $r('app.string.syncing_short')
+           : (this.profileError !== '' ? $r('app.string.unavailable') : plural('mp_item_count', this.infoItemCount(), this.infoItemCount())))
+           .fontSize(12)
+-          .fontColor(this.profileError !== '' ? '#E64646' : COLOR_TEXT_SECONDARY);
++          .fontColor(this.profileError !== '' ? $r('sys.color.warning') : COLOR_TEXT_SECONDARY);
+       }
+       .width('100%')
+       .height(26)
+@@ -1824,7 +1824,7 @@ export struct MyProfilePage {
+               Circle({ width: 38, height: 38 }).fill('#18E64646');
+               SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+                 .fontSize(19)
+-                .fontColor(['#E64646']);
++                .fontColor([$r('sys.color.warning')]);
+             }
+             Column({ space: 3 }) {
+               Text($r('app.string.mp_account_info_unavailable'))
+@@ -2073,7 +2073,7 @@ export struct MyProfilePage {
+           .fill('#18E64646');
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(27)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+       }
+       Text(title)
+         .fontSize(17)
+diff --git a/entry/src/main/ets/pages/main/NetworkUsagePage.ets b/entry/src/main/ets/pages/main/NetworkUsagePage.ets
+index 330fef8d..20dd508c 100644
+--- a/entry/src/main/ets/pages/main/NetworkUsagePage.ets
++++ b/entry/src/main/ets/pages/main/NetworkUsagePage.ets
+@@ -247,7 +247,7 @@ struct NetworkUsagePage {
+         Column() {
+           Column({ space: 12 }) {
+             if (this.warning !== '') {
+-              Text(this.warning).fontSize(12).fontColor('#FF9500').width('100%')
++              Text(this.warning).fontSize(12).fontColor($r('sys.color.alert')).width('100%')
+                 .padding(10).backgroundColor('#12FF9500').borderRadius(10);
+             }
+             if (this.loading && this.usage === null) { this.loadingState(); }
+diff --git a/entry/src/main/ets/pages/main/NewGroupPage.ets b/entry/src/main/ets/pages/main/NewGroupPage.ets
+index 77d94466..473674dc 100644
+--- a/entry/src/main/ets/pages/main/NewGroupPage.ets
++++ b/entry/src/main/ets/pages/main/NewGroupPage.ets
+@@ -699,7 +699,7 @@ struct NewGroupPage {
+         Row() {
+           SymbolGlyph($r('sys.symbol.xmark')).fontSize(10).fontColor([Color.White]);
+         }
+-        .width(18).height(18).borderRadius(9).backgroundColor('#8E8E93')
++        .width(18).height(18).borderRadius(9).backgroundColor($r('sys.color.font_secondary'))
+         .justifyContent(FlexAlign.Center).offset({ x: 4, y: -4 });
+       }
+       Text(contact.name).fontSize(11).fontColor(COLOR_TEXT_PRIMARY).maxLines(1)
+@@ -1049,9 +1049,9 @@ struct NewGroupPage {
+                 if (this.createActionEnabled()) { this.createGroup(); }
+               });
+             Divider().strokeWidth(1)
+-              .color(this.titleError !== '' ? '#E64646' : COLOR_PRIMARY);
++              .color(this.titleError !== '' ? $r('sys.color.warning') : COLOR_PRIMARY);
+             Row() {
+-              Text(this.titleError).fontSize(11).fontColor('#E64646')
++              Text(this.titleError).fontSize(11).fontColor($r('sys.color.warning'))
+                 .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis }).layoutWeight(1);
+               Text(`${this.title.length}/128`).fontSize(10).fontColor(COLOR_TEXT_SECONDARY);
+             }.width('100%');
+@@ -1081,8 +1081,8 @@ struct NewGroupPage {
+         if (this.createError !== '') {
+           Row({ space: 8 }) {
+             SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+-              .fontSize(15).fontColor(['#E64646']);
+-            Text(this.createError).fontSize(12).fontColor('#E64646')
++              .fontSize(15).fontColor([$r('sys.color.warning')]);
++            Text(this.createError).fontSize(12).fontColor($r('sys.color.warning'))
+               .layoutWeight(1).maxLines(2).textOverflow({ overflow: TextOverflow.Ellipsis });
+           }
+           .width('100%').padding({ left: 13, right: 13, top: 10, bottom: 10 })
+diff --git a/entry/src/main/ets/pages/main/NotificationSettingsPage.ets b/entry/src/main/ets/pages/main/NotificationSettingsPage.ets
+index 1a7e6a3e..510e8a12 100644
+--- a/entry/src/main/ets/pages/main/NotificationSettingsPage.ets
++++ b/entry/src/main/ets/pages/main/NotificationSettingsPage.ets
+@@ -118,8 +118,8 @@ export struct NotificationSettingsPage {
+       title: $r('app.string.ns_reset'),
+       message: $r('app.string.ns_reset_confirm'),
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: $r('app.string.restore'), color: '#E5484D' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: $r('app.string.restore'), color: $r('sys.color.warning') }
+       ]
+     }).then((result): void => {
+       if (result.index !== 1) { return; }
+@@ -270,8 +270,8 @@ export struct NotificationSettingsPage {
+               });
+             });
+             Row({ space: 10 }) {
+-              SymbolGlyph($r('sys.symbol.arrow_clockwise')).fontSize(17).fontColor(['#E5484D']);
+-              Text($r('app.string.ns_reset')).fontSize(15).fontColor('#E5484D').layoutWeight(1);
++              SymbolGlyph($r('sys.symbol.arrow_clockwise')).fontSize(17).fontColor([$r('sys.color.warning')]);
++              Text($r('app.string.ns_reset')).fontSize(15).fontColor($r('sys.color.warning')).layoutWeight(1);
+             }
+             .width('100%').height(48).padding({ left: 14, right: 14 })
+             .backgroundColor(COLOR_SURFACE).borderRadius(CARD_RADIUS)
+diff --git a/entry/src/main/ets/pages/main/ProxyPage.ets b/entry/src/main/ets/pages/main/ProxyPage.ets
+index b3fd8d07..cbfa71c4 100644
+--- a/entry/src/main/ets/pages/main/ProxyPage.ets
++++ b/entry/src/main/ets/pages/main/ProxyPage.ets
+@@ -1202,7 +1202,7 @@ export struct ProxyPage {
+           Stack({ alignContent: Alignment.Center }) {
+             Circle({ width: 42, height: 42 }).fill('#1634C759');
+             SymbolGlyph($r('sys.symbol.arrow_up_left_and_arrow_down_right'))
+-              .fontSize(21).fontColor(['#34C759']);
++              .fontSize(21).fontColor([$r('sys.color.confirm')]);
+           }
+           Column({ space: 3 }) {
+             Text($r('app.string.px_auto_switch')).fontSize(16).fontColor(COLOR_TEXT_PRIMARY);
+diff --git a/entry/src/main/ets/pages/main/SettingsPage.ets b/entry/src/main/ets/pages/main/SettingsPage.ets
+index e40738ec..3720d5c0 100644
+--- a/entry/src/main/ets/pages/main/SettingsPage.ets
++++ b/entry/src/main/ets/pages/main/SettingsPage.ets
+@@ -971,7 +971,7 @@ export struct SettingsPage {
+         Circle({ width: 58, height: 58 }).fill('#18E64646');
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(28)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+       }
+       Column({ space: 3 }) {
+         Text($r('app.string.settings_profile_failed'))
+@@ -1076,7 +1076,7 @@ export struct SettingsPage {
+           ? this.profileError
+           : (this.subtitleLine() !== '' ? this.subtitleLine() : str('settings_telegram_account')))
+           .fontSize(13)
+-          .fontColor(this.profileError !== '' ? '#E64646' : COLOR_TEXT_SECONDARY)
++          .fontColor(this.profileError !== '' ? $r('sys.color.warning') : COLOR_TEXT_SECONDARY)
+           .maxLines(1)
+           .textOverflow({ overflow: TextOverflow.Ellipsis });
+         Text(this.profileError !== '' ? $r('app.string.settings_tap_reload') : $r('app.string.settings_edit_profile'))
+@@ -1166,8 +1166,8 @@ export struct SettingsPage {
+       title: str('ar_remove_account'),
+       message: `${name}\n\n${str('ar_remove_account_sub')}`,
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: $r('app.string.delete'), color: '#E64646' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: $r('app.string.delete'), color: $r('sys.color.warning') }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+       if (result.index !== 1) {
+@@ -1186,7 +1186,7 @@ export struct SettingsPage {
+     Row({ space: 10 }) {
+       SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+         .fontSize(21)
+-        .fontColor(['#E64646']);
++        .fontColor([$r('sys.color.warning')]);
+       Column({ space: 2 }) {
+         Text($r('app.string.settings_account_action_incomplete'))
+           .fontSize(14)
+@@ -1373,7 +1373,7 @@ export struct SettingsPage {
+       // 有新版本时在「关于」这一行打红点，作为唯一的更新引导 —— 不弹窗、
+       // 不打断，用户什么时候想看什么时候点。
+       if (item.page === 'pages/main/AboutPage' && this.updateAvailable) {
+-        Circle({ width: 8, height: 8 }).fill('#FF3B30').margin({ right: 6 });
++        Circle({ width: 8, height: 8 }).fill($r('sys.color.warning')).margin({ right: 6 });
+       }
+       if (this.openingSettingPage === item.title) {
+         LoadingProgress().width(19).height(19).color(this.accent());
+diff --git a/entry/src/main/ets/pages/main/StickerSetsPage.ets b/entry/src/main/ets/pages/main/StickerSetsPage.ets
+index 767f9e7d..14997ded 100644
+--- a/entry/src/main/ets/pages/main/StickerSetsPage.ets
++++ b/entry/src/main/ets/pages/main/StickerSetsPage.ets
+@@ -360,7 +360,7 @@ struct StickerSetRowView {
+       .onClick((): void => { this.onToggleArchive(this.setId, this.archived); });
+       if (!this.archived) {
+         Button() {
+-          SymbolGlyph($r('sys.symbol.trash')).fontSize(16).fontColor(['#E5484D']);
++          SymbolGlyph($r('sys.symbol.trash')).fontSize(16).fontColor([$r('sys.color.warning')]);
+         }.width(34).height(34).backgroundColor(Color.Transparent)
+         .onClick((): void => { this.onRemove(this.setId); });
+       }
+diff --git a/entry/src/main/ets/pages/main/StorageUsagePage.ets b/entry/src/main/ets/pages/main/StorageUsagePage.ets
+index 1790dda4..ce6614a4 100644
+--- a/entry/src/main/ets/pages/main/StorageUsagePage.ets
++++ b/entry/src/main/ets/pages/main/StorageUsagePage.ets
+@@ -344,7 +344,7 @@ struct StorageUsagePage {
+       List({ space: 12 }) {
+         if (this.syncWarning !== '') {
+           ListItem() {
+-            Text(this.syncWarning).fontSize(12).fontColor('#FF9500').width('100%')
++            Text(this.syncWarning).fontSize(12).fontColor($r('sys.color.alert')).width('100%')
+               .padding(10).backgroundColor('#12FF9500').borderRadius(10);
+           }
+           .width('100%').constraintSize({ maxWidth: this.cardMaxWidth() });
+diff --git a/entry/src/main/ets/pages/main/WebPushPage.ets b/entry/src/main/ets/pages/main/WebPushPage.ets
+index f2b1997b..8b43d72b 100644
+--- a/entry/src/main/ets/pages/main/WebPushPage.ets
++++ b/entry/src/main/ets/pages/main/WebPushPage.ets
+@@ -552,7 +552,7 @@ struct WebPushPage {
+                 if (this.meowRegistered()) {
+                   Button($r('app.string.wp_deregister'))
+                     .fontSize(15).width('100%').height(44)
+-                    .backgroundColor(COLOR_PAGE_BG).fontColor('#FF3B30')
++                    .backgroundColor(COLOR_PAGE_BG).fontColor($r('sys.color.warning'))
+                     .enabled(!this.meowBusy)
+                     .onClick((): void => this.meowDeregister());
+                 } else if (this.meowPendingId === '') {
+@@ -576,7 +576,7 @@ struct WebPushPage {
+                 if (this.meowStatusText !== '') {
+                   Text(this.meowStatusText)
+                     .fontSize(12).lineHeight(17)
+-                    .fontColor(this.meowStatusOk ? COLOR_PRIMARY : '#FF3B30')
++                    .fontColor(this.meowStatusOk ? COLOR_PRIMARY : $r('sys.color.warning'))
+                     .width('100%');
+                 }
+               }
+@@ -644,19 +644,19 @@ struct WebPushPage {
+               // "先退掉旧的"，没有这个按钮就只能去拨开关，很不直观。
+               Button($r('app.string.wp_deregister'))
+                 .fontSize(15).width('100%').height(44)
+-                .backgroundColor(COLOR_PAGE_BG).fontColor('#FF3B30')
++                .backgroundColor(COLOR_PAGE_BG).fontColor($r('sys.color.warning'))
+                 .enabled(!this.busy && this.customRegistered())
+                 .onClick((): void => this.deregister());
+               // 「注销」保留三项，「清除配置」才是"我不要了"（issue #198）。
+               Button($r('app.string.wp_clear_config'))
+                 .fontSize(15).width('100%').height(44)
+-                .backgroundColor(COLOR_PAGE_BG).fontColor('#FF3B30')
++                .backgroundColor(COLOR_PAGE_BG).fontColor($r('sys.color.warning'))
+                 .enabled(!this.busy)
+                 .onClick((): void => this.clearConfig());
+               if (this.statusText !== '') {
+                 Text(this.statusText)
+                   .fontSize(12).lineHeight(17)
+-                  .fontColor(this.statusOk ? COLOR_PRIMARY : '#FF3B30')
++                  .fontColor(this.statusOk ? COLOR_PRIMARY : $r('sys.color.warning'))
+                   .width('100%');
+               }
+             }
+@@ -694,7 +694,7 @@ struct WebPushPage {
+                 Text(this.hwResultLine).fontSize(12).lineHeight(17).fontColor(COLOR_TEXT_SECONDARY).width('100%');
+               }
+               if (this.hwErrorLine !== '') {
+-                Text(this.hwErrorLine).fontSize(12).lineHeight(17).fontColor('#FF3B30').width('100%');
++                Text(this.hwErrorLine).fontSize(12).lineHeight(17).fontColor($r('sys.color.warning')).width('100%');
+               }
+             }
+             .width('100%').padding(14)
+diff --git a/entry/src/main/ets/pages/profile/ChatProfilePage.ets b/entry/src/main/ets/pages/profile/ChatProfilePage.ets
+index 77c46669..c314da0b 100644
+--- a/entry/src/main/ets/pages/profile/ChatProfilePage.ets
++++ b/entry/src/main/ets/pages/profile/ChatProfilePage.ets
+@@ -643,8 +643,8 @@ export struct ChatProfilePage {
+       title: this.isChannel ? $r('app.string.cp_leave_channel') : $r('app.string.cp_leave_group'),
+       message: str('cp_leave_confirm', this.title),
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: $r('app.string.cp_leave'), color: '#E5484D' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: $r('app.string.cp_leave'), color: $r('sys.color.warning') }
+       ]
+     }).then((result): void => {
+       if (result.index !== 1) { return; }
+@@ -670,7 +670,7 @@ export struct ChatProfilePage {
+         message: str('cpp_boost_level', level, count) +
+           (next > 0 ? str('cpp_boost_needed', Math.max(0, next - count)) : ''),
+         buttons: [
+-          { text: $r('app.string.cancel'), color: '#8E8E93' },
++          { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
+           { text: $r('app.string.cpp_boost'), color: $r('app.color.primary') }
+         ]
+       }).then((result): void => {
+@@ -1249,8 +1249,8 @@ export struct ChatProfilePage {
+       this.getUIContext().getPromptAction().showActionMenu({
+         title: $r('app.string.cp_live_in_progress'),
+         buttons: [
+-          { text: $r('app.string.cp_live_join'), color: '#3390EC' },
+-          { text: $r('app.string.cpp_end_live_all'), color: '#E5484D' }
++          { text: $r('app.string.cp_live_join'), color: $r('sys.color.brand') },
++          { text: $r('app.string.cpp_end_live_all'), color: $r('sys.color.warning') }
+         ]
+       }).then((result): void => {
+         if (result.index === 0) {
+@@ -1264,8 +1264,8 @@ export struct ChatProfilePage {
+     this.getUIContext().getPromptAction().showActionMenu({
+       title: $r('app.string.cpp_start_live'),
+       buttons: [
+-        { text: $r('app.string.cpp_group_live'), color: '#3390EC' },
+-        { text: $r('app.string.cpp_rtmp_live'), color: '#3390EC' }
++        { text: $r('app.string.cpp_group_live'), color: $r('sys.color.brand') },
++        { text: $r('app.string.cpp_rtmp_live'), color: $r('sys.color.brand') }
+       ]
+     }).then((result): void => {
+       if (result.index === 0) {
+@@ -1283,8 +1283,8 @@ export struct ChatProfilePage {
+       title: $r('app.string.lv_end'),
+       message: $r('app.string.cpp_end_live_body'),
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: $r('app.string.cp_stop'), color: '#E5484D' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: $r('app.string.cp_stop'), color: $r('sys.color.warning') }
+       ]
+     }).then((result): void => {
+       if (result.index !== 1) { return; }
+@@ -2026,8 +2026,8 @@ export struct ChatProfilePage {
+       title,
+       message,
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
+-        { text: confirmLabel, color: '#E5484D' }
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++        { text: confirmLabel, color: $r('sys.color.warning') }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+       if (result.index !== 1) {
+diff --git a/entry/src/main/ets/pages/profile/MemberPromotePage.ets b/entry/src/main/ets/pages/profile/MemberPromotePage.ets
+index 907856b8..d24bd49b 100644
+--- a/entry/src/main/ets/pages/profile/MemberPromotePage.ets
++++ b/entry/src/main/ets/pages/profile/MemberPromotePage.ets
+@@ -185,7 +185,7 @@ struct MemberPromotePage {
+       title: str('ga_demote'),
+       message: this.memberName,
+       buttons: [
+-        { text: $r('app.string.cancel'), color: '#8E8E93' },
++        { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
+         { text: $r('app.string.ga_demote'), color: DANGER_COLOR }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+diff --git a/entry/src/main/ets/pages/profile/MemberRestrictPage.ets b/entry/src/main/ets/pages/profile/MemberRestrictPage.ets
+index 5071fbd3..c9439a17 100644
+--- a/entry/src/main/ets/pages/profile/MemberRestrictPage.ets
++++ b/entry/src/main/ets/pages/profile/MemberRestrictPage.ets
+@@ -183,7 +183,7 @@ struct MemberRestrictPage {
+     this.getUIContext().getPromptAction().showActionMenu({
+       title: str('mm_duration'),
+       buttons: labels.map((text: string): promptAction.Button =>
+-        ({ text, color: '#3390EC' } as promptAction.Button)) as
++        ({ text, color: $r('sys.color.brand') } as promptAction.Button)) as
+         [promptAction.Button, promptAction.Button?, promptAction.Button?,
+           promptAction.Button?, promptAction.Button?, promptAction.Button?]
+     }).then((chosen): void => {
+diff --git a/entry/src/main/ets/pages/profile/ProfileMoreMenu.ets b/entry/src/main/ets/pages/profile/ProfileMoreMenu.ets
+index c417c77f..e731ef34 100644
+--- a/entry/src/main/ets/pages/profile/ProfileMoreMenu.ets
++++ b/entry/src/main/ets/pages/profile/ProfileMoreMenu.ets
+@@ -147,7 +147,7 @@ export function showProfileMoreMenu(items: string[], ctx: ProfileMenuContext): v
+   }
+   const buttons: promptAction.Button[] = items.map((id: string): promptAction.Button => ({
+     text: profileMenuLabel(id),
+-    color: id === PM_BLOCK || id === PM_DELETE_CONTACT ? DESTRUCTIVE_RED : '#007AFF'
++    color: id === PM_BLOCK || id === PM_DELETE_CONTACT ? DESTRUCTIVE_RED : $r('sys.color.brand')
+   } as promptAction.Button));
+   // 菜单最多三项（profileMenuItems），在 showActionMenu 的 1–6 个上限之内。
+   showActionMenu({
+diff --git a/entry/src/main/ets/pages/profile/ProfilePage.ets b/entry/src/main/ets/pages/profile/ProfilePage.ets
+index 4a06b4cc..3b638bab 100644
+--- a/entry/src/main/ets/pages/profile/ProfilePage.ets
++++ b/entry/src/main/ets/pages/profile/ProfilePage.ets
+@@ -1442,7 +1442,7 @@ export struct ProfilePage {
+           Row() {
+             Column({ space: 2 }) {
+               Text(this.bizOpen ? $r('app.string.pp_open_now') : $r('app.string.pp_closed_now'))
+-                .fontSize(15).fontColor(this.bizOpen ? '#34C759' : '#FF3B30');
++                .fontSize(15).fontColor(this.bizOpen ? $r('sys.color.confirm') : $r('sys.color.warning'));
+               Text($r('app.string.pp_opening_hours')).fontSize(12).fontColor(COLOR_TEXT_SECONDARY);
+             }.alignItems(HorizontalAlign.Start).layoutWeight(1);
+             Text(this.bizHoursText).fontSize(14).fontColor(COLOR_TEXT_PRIMARY);
+diff --git a/entry/src/main/ets/pages/search/GlobalSearchPage.ets b/entry/src/main/ets/pages/search/GlobalSearchPage.ets
+index 13359614..dca3df34 100644
+--- a/entry/src/main/ets/pages/search/GlobalSearchPage.ets
++++ b/entry/src/main/ets/pages/search/GlobalSearchPage.ets
+@@ -1241,7 +1241,7 @@ export struct GlobalSearchPage {
+       message: $r('app.string.gs_clear_recent_confirm'),
+       buttons: [
+         { text: $r('app.string.cancel'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: $r('app.string.clear_all'), color: '#E64646' }
++        { text: $r('app.string.clear_all'), color: $r('sys.color.warning') }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+       this.clearRecentDialogOpen = false;
+@@ -1262,7 +1262,7 @@ export struct GlobalSearchPage {
+       message: $r('app.string.gs_clear_opened_confirm'),
+       buttons: [
+         { text: $r('app.string.cancel'), color: COLOR_TEXT_SECONDARY as string },
+-        { text: $r('app.string.clear_all'), color: '#E64646' }
++        { text: $r('app.string.clear_all'), color: $r('sys.color.warning') }
+       ]
+     }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+       if (this.store !== store) { return; }
+@@ -1876,7 +1876,7 @@ export struct GlobalSearchPage {
+         Circle({ width: 58, height: 58 }).fill('#18E64646');
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(28)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+       }
+       Text($r('app.string.gs_recent_failed'))
+         .fontSize(17)
+@@ -1999,7 +1999,7 @@ export struct GlobalSearchPage {
+         Circle({ width: 56, height: 56 }).fill('#18E64646');
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(27)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+       }
+       Text(title)
+         .fontSize(17)
+@@ -2346,7 +2346,7 @@ export struct GlobalSearchPage {
+         Circle({ width: compact ? 46 : 58, height: compact ? 46 : 58 }).fill('#18E64646');
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(compact ? 23 : 28)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+       }
+       Text(compact ? $r('app.string.gs_message_search_failed') : $r('app.string.search_failed'))
+         .fontSize(compact ? 15 : 17)
+@@ -2416,7 +2416,7 @@ export struct GlobalSearchPage {
+       Row({ space: 9 }) {
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(17)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+         Text($r('app.string.gs_load_more_failed'))
+           .fontSize(13)
+           .fontColor(COLOR_TEXT_SECONDARY);
+@@ -2478,7 +2478,7 @@ export struct GlobalSearchPage {
+       Row({ space: 8 }) {
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(17)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+         Text(this.tab === TAB_MESSAGES ? $r('app.string.gs_channel_search_failed') : $r('app.string.gs_chat_search_failed'))
+           .fontSize(13)
+           .fontColor(COLOR_TEXT_SECONDARY);
+@@ -2519,7 +2519,7 @@ export struct GlobalSearchPage {
+       Row({ space: 8 }) {
+         SymbolGlyph($r('sys.symbol.exclamationmark_circle'))
+           .fontSize(17)
+-          .fontColor(['#E64646']);
++          .fontColor([$r('sys.color.warning')]);
+         Text($r('app.string.gs_apps_failed'))
+           .fontSize(13)
+           .fontColor(COLOR_TEXT_SECONDARY);
+diff --git a/entry/src/main/ets/pages/web/MiniAppPage.ets b/entry/src/main/ets/pages/web/MiniAppPage.ets
+index b3d174a5..a0ea8952 100644
+--- a/entry/src/main/ets/pages/web/MiniAppPage.ets
++++ b/entry/src/main/ets/pages/web/MiniAppPage.ets
+@@ -262,7 +262,7 @@ struct MiniAppPage {
+       try {
+         const result = await this.getUIContext().getPromptAction().showDialog({ title: str('miniapp_close_title'),
+           message: str('miniapp_close_message'), buttons: [
+-            { text: str('cancel'), color: '#707579' }, { text: str('tglink_close'), color: '#3390ec' }
++            { text: str('cancel'), color: '#707579' }, { text: str('tglink_close'), color: $r('sys.color.brand') }
+           ] });
+         if (result.index !== 1) { this.closing = false; return; }
+       } catch (_) { this.closing = false; return; }
+@@ -392,7 +392,7 @@ struct MiniAppPage {
+         message: str('miniapp_write_access_message'),
+         buttons: [
+           { text: str('cancel'), color: '#707579' },
+-          { text: str('color_picker_confirm'), color: '#3390ec' }
++          { text: str('color_picker_confirm'), color: $r('sys.color.brand') }
+         ]
+       });
+       if (this.disposed) { this.dialogOpen = false; return; }
+@@ -455,10 +455,10 @@ struct MiniAppPage {
+       const label = type === 'cancel' ? str('cancel') : type === 'close' ? str('tglink_close')
+         : type === 'ok' ? str('color_picker_confirm') : miniAppString(button, 'text').substring(0, 64);
+       if (label === '') { continue; }
+-      labels.push({ text: label, color: type === 'destructive' ? '#e53935' : '#3390ec' });
++      labels.push({ text: label, color: type === 'destructive' ? $r('sys.color.warning') : $r('sys.color.brand') });
+       ids.push(miniAppString(button, 'id').substring(0, 64));
+     }
+-    if (labels.length === 0) { labels.push({ text: str('color_picker_confirm'), color: '#3390ec' }); ids.push(''); }
++    if (labels.length === 0) { labels.push({ text: str('color_picker_confirm'), color: $r('sys.color.brand') }); ids.push(''); }
+     this.dialogOpen = true;
+     try {
+       const result = await this.getUIContext().getPromptAction().showDialog({
+diff --git a/entry/src/main/ets/services/ProfileStoryActions.ets b/entry/src/main/ets/services/ProfileStoryActions.ets
+index b4c6b0fb..3ca2bc86 100644
+--- a/entry/src/main/ets/services/ProfileStoryActions.ets
++++ b/entry/src/main/ets/services/ProfileStoryActions.ets
+@@ -19,17 +19,17 @@ export async function showProfileStoryActions(context: common.UIAbilityContext,
+   if (!isCurrent()) { return; }
+   const actions: string[] = ['view', 'save'];
+   const buttons: promptAction.Button[] = [
+-    { text: str('view'), color: '#3390EC' },
+-    { text: str('ms_save_to_gallery'), color: '#3390EC' }
++    { text: str('view'), color: $r('sys.color.brand') },
++    { text: str('ms_save_to_gallery'), color: $r('sys.color.brand') }
+   ];
+   const posted = story['is_posted_to_chat_page'] === true;
+   if (story['can_toggle_is_posted_to_chat_page'] === true) {
+     actions.push('toggle');
+-    buttons.push({ text: str(posted ? 'mp_story_hide_profile' : 'mp_story_show_profile'), color: '#3390EC' });
++    buttons.push({ text: str(posted ? 'mp_story_hide_profile' : 'mp_story_show_profile'), color: $r('sys.color.brand') });
+   }
+   if (story['can_be_deleted'] === true) {
+     actions.push('delete');
+-    buttons.push({ text: str('mm_story_delete'), color: '#E64545' });
++    buttons.push({ text: str('mm_story_delete'), color: $r('sys.color.warning') });
+   }
+   let index: number;
+   try {
+@@ -76,7 +76,7 @@ export async function showProfileStoryActions(context: common.UIAbilityContext,
+     try {
+       const confirmation = await showDialog({
+         title: str('mm_story_delete'), message: str('mp_story_delete_confirm'),
+-        buttons: [{ text: str('cancel'), color: '#3390EC' }, { text: str('delete'), color: '#E64545' }]
++        buttons: [{ text: str('cancel'), color: $r('sys.color.brand') }, { text: str('delete'), color: $r('sys.color.warning') }]
+       });
+       confirmed = confirmation.index === 1;
+     } catch (_) { return; }
+diff --git a/entry/src/main/ets/util/locationActions.ets b/entry/src/main/ets/util/locationActions.ets
+index d9415236..fd914a73 100644
+--- a/entry/src/main/ets/util/locationActions.ets
++++ b/entry/src/main/ets/util/locationActions.ets
+@@ -34,8 +34,8 @@ export function confirmStopLiveLocation(): void {
+     title: $r('app.string.cp_stop_live_location'),
+     message: $r('app.string.cp_stop_live_location_body'),
+     buttons: [
+-      { text: $r('app.string.cancel'), color: '#8E8E93' },
+-      { text: $r('app.string.cp_stop_sharing'), color: '#D95B57' }
++      { text: $r('app.string.cancel'), color: $r('sys.color.font_secondary') },
++      { text: $r('app.string.cp_stop_sharing'), color: $r('sys.color.warning') }
+     ]
+   }).then((result: promptAction.ShowDialogSuccessResponse): void => {
+     if (result.index !== 1) {
+diff --git a/entry/src/main/ets/util/openTelegramLink.ets b/entry/src/main/ets/util/openTelegramLink.ets
+index e4a75f66..576204e3 100644
+--- a/entry/src/main/ets/util/openTelegramLink.ets
++++ b/entry/src/main/ets/util/openTelegramLink.ets
+@@ -658,7 +658,7 @@ export function openInviteLink(context: common.UIAbilityContext, invite: string,
+       title: str('tglink_join_title'),
+       message: count > 0 ? str('tglink_quoted_title_members', title, count) : str('tglink_quoted_title', title),
+       buttons: [
+-        { text: str('tglink_cancel'), color: '#8E8E93' },
++        { text: str('tglink_cancel'), color: $r('sys.color.font_secondary') },
+         { text: str('tglink_join'), color: $r('app.color.primary') }
+       ]
+     }).then((r) => {
+@@ -723,7 +723,7 @@ export function openChatFolderInviteLink(invite: string): void {
+       title: str('folder_link_add_title'),
+       message,
+       buttons: [
+-        { text: str('tglink_cancel'), color: '#8E8E93' },
++        { text: str('tglink_cancel'), color: $r('sys.color.font_secondary') },
+         { text: str('folder_link_add'), color: $r('app.color.primary') }
+       ]
+     }).then((result): void => {
+@@ -771,7 +771,7 @@ export function openStickerSetLink(link: StickerSetLink, finish?: FinishLinkNav)
+         ? str('sticker_link_message_with_count', title, stickers.length)
+         : str('sticker_link_message', title),
+       buttons: [
+-        { text: str('tglink_close'), color: '#8E8E93' },
++        { text: str('tglink_close'), color: $r('sys.color.font_secondary') },
+         { text: installed ? str('tglink_added') : str('folder_link_add'), color: $r('app.color.primary') }
+       ]
+     }).then((result): void => {
+diff --git a/entry/src/main/ets/util/theme.ets b/entry/src/main/ets/util/theme.ets
+index 98170751..ea84eab5 100644
+--- a/entry/src/main/ets/util/theme.ets
++++ b/entry/src/main/ets/util/theme.ets
+@@ -195,7 +195,7 @@ export let COLOR_BUBBLE_OUT: ResourceColor = $r('app.color.bubble_out');
+ export let COLOR_BUBBLE_IN: ResourceColor = $r('app.color.bubble_in');
+ // 收到气泡上的文字色。发出/收到底色可能一深一浅，气泡组件请用 bubbleTextFor()。
+ export let COLOR_BUBBLE_TEXT: ResourceColor = $r('app.color.bubble_text');
+-let bubbleTextOut: ResourceColor = $r('app.color.bubble_text');
++let bubbleTextOut: ResourceColor = $r('app.color.bubble_text_out');
+ let bubbleTextIn: ResourceColor = $r('app.color.bubble_text');
+ 
+ export interface BubbleColorSet {
+@@ -208,7 +208,7 @@ export interface BubbleColorSet {
+ export function applyBubbleColors(c: BubbleColorSet | null): void {
+   COLOR_BUBBLE_OUT = c !== null ? c.out : $r('app.color.bubble_out');
+   COLOR_BUBBLE_IN = c !== null ? c.inn : $r('app.color.bubble_in');
+-  bubbleTextOut = c !== null ? c.textOut : $r('app.color.bubble_text');
++  bubbleTextOut = c !== null ? c.textOut : $r('app.color.bubble_text_out');
+   bubbleTextIn = c !== null ? c.textIn : $r('app.color.bubble_text');
+   COLOR_BUBBLE_TEXT = bubbleTextIn;
+ }
+@@ -230,10 +230,10 @@ export function botButtonBg(style: string, fallback: ResourceColor): ResourceCol
+     return $r('app.color.primary');
+   }
+   if (style === 'success') {
+-    return '#34C759';
++    return $r('sys.color.confirm');
+   }
+   if (style === 'danger') {
+-    return '#FF3B30';
++    return $r('sys.color.warning');
+   }
+   if (style === 'link') {
+     return '#263390EC';
+diff --git a/entry/src/main/ets/util/webBrowserNav.ets b/entry/src/main/ets/util/webBrowserNav.ets
+index 7762a69b..31105210 100644
+--- a/entry/src/main/ets/util/webBrowserNav.ets
++++ b/entry/src/main/ets/util/webBrowserNav.ets
+@@ -35,8 +35,8 @@ function askBeforeOpen(context: common.UIAbilityContext, url: string,
+   showActionMenu({
+     title: url.length > 60 ? url.substring(0, 57) + '…' : url,
+     buttons: [
+-      { text: $r('app.string.lk_open'), color: '#3390EC' },
+-      { text: $r('app.string.mb_copy_url'), color: '#3390EC' }
++      { text: $r('app.string.lk_open'), color: $r('sys.color.brand') },
++      { text: $r('app.string.mb_copy_url'), color: $r('sys.color.brand') }
+     ]
+   }).then((result: promptAction.ActionMenuSuccessResponse): void => {
+     if (result.index === 0) {
 diff --git a/entry/src/main/resources/base/element/color.json b/entry/src/main/resources/base/element/color.json
-index 851522ca..8b11b714 100644
+index 851522ca..fd867739 100644
 --- a/entry/src/main/resources/base/element/color.json
 +++ b/entry/src/main/resources/base/element/color.json
-@@ -2,19 +2,19 @@
+@@ -2,27 +2,27 @@
    "color": [
      {
        "name": "start_window_background",
@@ -36,7 +1962,8 @@ index 851522ca..8b11b714 100644
      },
      {
        "name": "chat_bg",
-@@ -22,7 +22,7 @@
+-      "value": "#E3F2E6"
++      "value": "$ohos:color:background_primary"
      },
      {
        "name": "surface",
@@ -54,7 +1981,21 @@ index 851522ca..8b11b714 100644
      },
      {
        "name": "code_surface",
-@@ -70,19 +70,19 @@
+@@ -58,11 +58,11 @@
+     },
+     {
+       "name": "selected_pill",
+-      "value": "#E3F0FB"
++      "value": "$ohos:color:interactive_select"
+     },
+     {
+       "name": "tab_pill_bg",
+-      "value": "#E5F0FB"
++      "value": "$ohos:color:interactive_select"
+     },
+     {
+       "name": "tab_pill_glass",
+@@ -70,43 +70,47 @@
      },
      {
        "name": "text_primary",
@@ -78,7 +2019,41 @@ index 851522ca..8b11b714 100644
      },
      {
        "name": "bubble_in",
-@@ -114,7 +114,7 @@
+-      "value": "#FFFFFF"
++      "value": "$ohos:color:comp_background_secondary"
+     },
+     {
+       "name": "bubble_out",
+-      "value": "#E1FFC7"
++      "value": "$ohos:color:brand"
+     },
+     {
+       "name": "bubble_text",
+-      "value": "#000000"
++      "value": "$ohos:color:font_primary"
++    },
++    {
++      "name": "bubble_text_out",
++      "value": "$ohos:color:font_on_primary"
+     },
+     {
+       "name": "system_pill",
+-      "value": "#DCE3EA"
++      "value": "$ohos:color:comp_background_tertiary"
+     },
+     {
+       "name": "badge_bg",
+-      "value": "#9A9AA2"
++      "value": "$ohos:color:icon_secondary"
+     },
+     {
+       "name": "select_highlight",
+-      "value": "#453390EC"
++      "value": "$ohos:color:interactive_select"
+     },
+     {
+       "name": "reaction_chip",
+@@ -114,11 +118,11 @@
      },
      {
        "name": "press_overlay",
@@ -87,11 +2062,66 @@ index 851522ca..8b11b714 100644
      },
      {
        "name": "tag_text",
+-      "value": "#2478D0"
++      "value": "$ohos:color:font_emphasize"
+     },
+     {
+       "name": "bubble_glass_tail",
+@@ -134,7 +138,7 @@
+     },
+     {
+       "name": "dc_ok",
+-      "value": "#2FA96C"
++      "value": "$ohos:color:confirm"
+     },
+     {
+       "name": "dc_ok_soft",
+@@ -142,7 +146,7 @@
+     },
+     {
+       "name": "dc_warn",
+-      "value": "#C9821A"
++      "value": "$ohos:color:alert"
+     },
+     {
+       "name": "dc_warn_soft",
+@@ -150,7 +154,7 @@
+     },
+     {
+       "name": "dc_err",
+-      "value": "#D9534F"
++      "value": "$ohos:color:warning"
+     },
+     {
+       "name": "dc_err_soft",
+@@ -158,11 +162,11 @@
+     },
+     {
+       "name": "quote_text",
+-      "value": "#8E8E93"
++      "value": "$ohos:color:font_secondary"
+     },
+     {
+       "name": "list_preview_text",
+-      "value": "#8E8E93"
++      "value": "$ohos:color:font_secondary"
+     },
+     {
+       "name": "reaction_in",
+@@ -190,7 +194,7 @@
+     },
+     {
+       "name": "editor_error",
+-      "value": "#B3261E"
++      "value": "$ohos:color:warning"
+     }
+   ]
+ }
 diff --git a/entry/src/main/resources/dark/element/color.json b/entry/src/main/resources/dark/element/color.json
-index 33b2d6a6..3166a415 100644
+index 33b2d6a6..f5328c22 100644
 --- a/entry/src/main/resources/dark/element/color.json
 +++ b/entry/src/main/resources/dark/element/color.json
-@@ -2,19 +2,19 @@
+@@ -2,27 +2,27 @@
    "color": [
      {
        "name": "start_window_background",
@@ -115,7 +2145,8 @@ index 33b2d6a6..3166a415 100644
      },
      {
        "name": "chat_bg",
-@@ -22,7 +22,7 @@
+-      "value": "#0E1621"
++      "value": "$ohos:color:background_primary"
      },
      {
        "name": "surface",
@@ -133,7 +2164,21 @@ index 33b2d6a6..3166a415 100644
      },
      {
        "name": "code_surface",
-@@ -70,19 +70,19 @@
+@@ -58,11 +58,11 @@
+     },
+     {
+       "name": "selected_pill",
+-      "value": "#2B5278"
++      "value": "$ohos:color:interactive_select"
+     },
+     {
+       "name": "tab_pill_bg",
+-      "value": "#2B5278"
++      "value": "$ohos:color:interactive_select"
+     },
+     {
+       "name": "tab_pill_glass",
+@@ -70,43 +70,47 @@
      },
      {
        "name": "text_primary",
@@ -157,7 +2202,41 @@ index 33b2d6a6..3166a415 100644
      },
      {
        "name": "bubble_in",
-@@ -114,7 +114,7 @@
+-      "value": "#182533"
++      "value": "$ohos:color:comp_background_secondary"
+     },
+     {
+       "name": "bubble_out",
+-      "value": "#2B5278"
++      "value": "$ohos:color:brand"
+     },
+     {
+       "name": "bubble_text",
+-      "value": "#F0F2F5"
++      "value": "$ohos:color:font_primary"
++    },
++    {
++      "name": "bubble_text_out",
++      "value": "$ohos:color:font_on_primary"
+     },
+     {
+       "name": "system_pill",
+-      "value": "#1E2A36"
++      "value": "$ohos:color:comp_background_tertiary"
+     },
+     {
+       "name": "badge_bg",
+-      "value": "#55647A"
++      "value": "$ohos:color:icon_secondary"
+     },
+     {
+       "name": "select_highlight",
+-      "value": "#5E3390EC"
++      "value": "$ohos:color:interactive_select"
+     },
+     {
+       "name": "reaction_chip",
+@@ -114,11 +118,11 @@
      },
      {
        "name": "press_overlay",
@@ -166,6 +2245,61 @@ index 33b2d6a6..3166a415 100644
      },
      {
        "name": "tag_text",
+-      "value": "#A9CDF5"
++      "value": "$ohos:color:font_emphasize"
+     },
+     {
+       "name": "bubble_glass_tail",
+@@ -134,7 +138,7 @@
+     },
+     {
+       "name": "dc_ok",
+-      "value": "#43BD80"
++      "value": "$ohos:color:confirm"
+     },
+     {
+       "name": "dc_ok_soft",
+@@ -142,7 +146,7 @@
+     },
+     {
+       "name": "dc_warn",
+-      "value": "#E6A23C"
++      "value": "$ohos:color:alert"
+     },
+     {
+       "name": "dc_warn_soft",
+@@ -150,7 +154,7 @@
+     },
+     {
+       "name": "dc_err",
+-      "value": "#E26663"
++      "value": "$ohos:color:warning"
+     },
+     {
+       "name": "dc_err_soft",
+@@ -158,11 +162,11 @@
+     },
+     {
+       "name": "quote_text",
+-      "value": "#B8C4D0"
++      "value": "$ohos:color:font_secondary"
+     },
+     {
+       "name": "list_preview_text",
+-      "value": "#B8C4D0"
++      "value": "$ohos:color:font_secondary"
+     },
+     {
+       "name": "reaction_in",
+@@ -190,7 +194,7 @@
+     },
+     {
+       "name": "editor_error",
+-      "value": "#FFB4AB"
++      "value": "$ohos:color:warning"
+     }
+   ]
+ }
 -- 
 2.56.1
 

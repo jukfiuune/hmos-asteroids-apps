@@ -1,4 +1,4 @@
-From fbfc2659050e7b1e06158a5475a9c43ca6a1903f Mon Sep 17 00:00:00 2001
+From 2f24a4e153e899b213c38e44857c775b39ed90e1 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 18:47:17 +0200
 Subject: [PATCH] petrelgram-12-plain-lists
@@ -12,7 +12,7 @@ Subject: [PATCH] petrelgram-12-plain-lists
  5 files changed, 13 insertions(+), 5 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chatlist/ChatListPage.ets b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
-index 644798be..d633c916 100644
+index 66b7b6ad..fbf64612 100644
 --- a/entry/src/main/ets/pages/chatlist/ChatListPage.ets
 +++ b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
 @@ -1753,7 +1753,7 @@ export struct ChatListPage {
@@ -38,7 +38,7 @@ index e7d8b685..652b1ecc 100644
  
    private panelRadii(): BorderRadiuses {
 diff --git a/entry/src/main/ets/util/theme.ets b/entry/src/main/ets/util/theme.ets
-index 98170751..76ed9d6c 100644
+index ea84eab5..b108df5e 100644
 --- a/entry/src/main/ets/util/theme.ets
 +++ b/entry/src/main/ets/util/theme.ets
 @@ -161,7 +161,7 @@ export function mainPageFill(wallpaperOn: boolean): ResourceColor {
@@ -51,7 +51,7 @@ index 98170751..76ed9d6c 100644
  
  export const COLOR_ICON_ON_LIGHT: ResourceColor = '#333D49';
 diff --git a/entry/src/main/resources/base/element/color.json b/entry/src/main/resources/base/element/color.json
-index 8b11b714..8b34b078 100644
+index fd867739..cf3fe9a0 100644
 --- a/entry/src/main/resources/base/element/color.json
 +++ b/entry/src/main/resources/base/element/color.json
 @@ -14,7 +14,11 @@
@@ -68,7 +68,7 @@ index 8b11b714..8b34b078 100644
      {
        "name": "chat_bg",
 diff --git a/entry/src/main/resources/dark/element/color.json b/entry/src/main/resources/dark/element/color.json
-index 3166a415..8811a74b 100644
+index f5328c22..9c6b2491 100644
 --- a/entry/src/main/resources/dark/element/color.json
 +++ b/entry/src/main/resources/dark/element/color.json
 @@ -14,7 +14,11 @@

@@ -1,3 +1,18 @@
+From 218f7c3be9cb1317b65bb0257827686bb34f94ca Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 12:00:58 +0200
+Subject: [PATCH] petrelgram-02-list-perf
+
+---
+ .../ets/pages/chatlist/ChatListFreeze.ets     | 12 +++++
+ .../main/ets/pages/chatlist/ChatListView.ets  |  5 +-
+ entry/src/main/ets/pages/chatlist/ChatRow.ets | 13 +++--
+ .../ets/pages/chatlist/ForumSplitView.ets     |  6 +--
+ .../main/ets/pages/chatlist/MainTabBody.ets   |  5 +-
+ entry/src/main/ets/util/miniThumbCache.ets    | 51 +++++++++++++++++++
+ 6 files changed, 82 insertions(+), 10 deletions(-)
+ create mode 100644 entry/src/main/ets/util/miniThumbCache.ets
+
 diff --git a/entry/src/main/ets/pages/chatlist/ChatListFreeze.ets b/entry/src/main/ets/pages/chatlist/ChatListFreeze.ets
 index ee6c1605..1833519f 100644
 --- a/entry/src/main/ets/pages/chatlist/ChatListFreeze.ets
@@ -234,3 +249,6 @@ index 00000000..a52610db
 +    return dataUrl;
 +  }
 +}
+-- 
+2.56.1
+

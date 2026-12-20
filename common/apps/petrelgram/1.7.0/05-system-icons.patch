@@ -1,3 +1,53 @@
+From 494925adb82686b294008653b2972602fc845621 Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 12:00:59 +0200
+Subject: [PATCH] petrelgram-05-system-icons
+
+---
+ entry/src/main/ets/pages/Index.ets                   |  2 +-
+ entry/src/main/ets/pages/chat/ChatComposerInput.ets  |  4 ++--
+ entry/src/main/ets/pages/chat/ChatHeader.ets         | 12 +++++-------
+ entry/src/main/ets/pages/chat/ChatHeaderMenu.ets     |  2 +-
+ entry/src/main/ets/pages/chat/ChatSearchBars.ets     |  2 +-
+ .../main/ets/pages/chat/ComposerRichEditorSheet.ets  |  2 +-
+ entry/src/main/ets/pages/chat/ComposerSendButton.ets |  8 ++++++--
+ .../main/ets/pages/chat/DirectMessagesTopicsPage.ets |  2 +-
+ entry/src/main/ets/pages/chat/DropHoverOverlay.ets   |  2 +-
+ entry/src/main/ets/pages/chat/ForumTopicsPage.ets    |  2 +-
+ .../src/main/ets/pages/chat/LiveStreamViewerPage.ets |  6 +++---
+ entry/src/main/ets/pages/chat/MediaViewerOverlay.ets |  2 +-
+ .../main/ets/pages/chat/RtmpLiveStreamViewerPage.ets |  4 ++--
+ entry/src/main/ets/pages/chat/SuggestionPanel.ets    |  2 +-
+ .../src/main/ets/pages/chat/ViewerFilmstripCell.ets  |  2 +-
+ entry/src/main/ets/pages/chatlist/ArchivePage.ets    |  2 +-
+ entry/src/main/ets/pages/chatlist/ChatListPage.ets   |  4 ++--
+ .../main/ets/pages/common/AvatarFilmstripCell.ets    |  2 +-
+ entry/src/main/ets/pages/main/BlockedUsersPage.ets   |  2 +-
+ entry/src/main/ets/pages/main/CallsPage.ets          |  4 ++--
+ entry/src/main/ets/pages/main/ChatBackgroundPage.ets |  2 +-
+ entry/src/main/ets/pages/main/ChatSettingsPage.ets   |  6 +++---
+ entry/src/main/ets/pages/main/ChatThemePage.ets      |  2 +-
+ .../main/ets/pages/main/ConnectedWebsitesPage.ets    |  2 +-
+ entry/src/main/ets/pages/main/FolderEditPage.ets     |  2 +-
+ .../main/ets/pages/main/FolderInviteLinksPage.ets    |  2 +-
+ entry/src/main/ets/pages/main/GroupAdminPage.ets     |  2 +-
+ .../main/ets/pages/main/GroupNotificationsPage.ets   |  2 +-
+ entry/src/main/ets/pages/main/NetworkUsagePage.ets   |  2 +-
+ entry/src/main/ets/pages/main/NewGroupPage.ets       |  2 +-
+ .../main/ets/pages/main/PrivacyExceptionsPage.ets    |  2 +-
+ entry/src/main/ets/pages/main/PrivacyRulePage.ets    |  2 +-
+ entry/src/main/ets/pages/main/SettingsPage.ets       |  2 +-
+ entry/src/main/ets/pages/main/StorageUsagePage.ets   |  2 +-
+ .../main/ets/pages/main/TwoStepVerificationPage.ets  |  2 +-
+ entry/src/main/ets/pages/main/WebPushPage.ets        |  2 +-
+ entry/src/main/ets/pages/music/MusicCenterTopBar.ets |  2 +-
+ entry/src/main/ets/pages/profile/ChatProfilePage.ets |  2 +-
+ .../src/main/ets/pages/profile/MemberPromotePage.ets |  2 +-
+ .../main/ets/pages/profile/MemberRestrictPage.ets    |  2 +-
+ entry/src/main/ets/pages/profile/ProfilePage.ets     |  8 ++++----
+ entry/src/main/ets/pages/web/MiniAppPage.ets         |  2 +-
+ 42 files changed, 62 insertions(+), 60 deletions(-)
+
 diff --git a/entry/src/main/ets/pages/Index.ets b/entry/src/main/ets/pages/Index.ets
 index 6b02992e..0b0a62bb 100644
 --- a/entry/src/main/ets/pages/Index.ets
@@ -104,18 +154,24 @@ index 1d944c38..4da8d087 100644
            Text(this.editing ? $r('app.string.save') : $r('app.string.send'))
              .fontSize(14).fontWeight(FontWeight.Medium).fontColor(onPrimaryOf(this.accentColor));
 diff --git a/entry/src/main/ets/pages/chat/ComposerSendButton.ets b/entry/src/main/ets/pages/chat/ComposerSendButton.ets
-index 236d1942..49260d03 100644
+index 236d1942..e5b62db4 100644
 --- a/entry/src/main/ets/pages/chat/ComposerSendButton.ets
 +++ b/entry/src/main/ets/pages/chat/ComposerSendButton.ets
-@@ -79,7 +79,7 @@ export struct ComposerSendButton {
+@@ -79,8 +79,12 @@ export struct ComposerSendButton {
            } else {
              // 草稿从空变非空时这颗才挂载，isActive=true 让它出现即弹一下，
              // 和外层已有的 opacity+scale 转场叠在一起。
 -            SymbolGlyph($r('sys.symbol.paperplane')).fontSize(22).fontColor([this.accentColor])
-+            SymbolGlyph($r('sys.symbol.arrow_up')).fontSize(22).fontColor([this.accentColor])
-               .symbolEffect(new BounceSymbolEffect(EffectScope.WHOLE, EffectDirection.UP), true);
+-              .symbolEffect(new BounceSymbolEffect(EffectScope.WHOLE, EffectDirection.UP), true);
++            // As in the system Messages app: a white arrow on a filled accent circle (asteroids port).
++            Stack() {
++              Circle().width(36).height(36).fill(this.accentColor);
++              SymbolGlyph($r('sys.symbol.arrow_up')).fontSize(20).fontColor([Color.White])
++                .symbolEffect(new BounceSymbolEffect(EffectScope.WHOLE, EffectDirection.UP), true);
++            }.width(36).height(36);
            }
          }
+         .width(46).height(46).borderRadius(23)
 diff --git a/entry/src/main/ets/pages/chat/DirectMessagesTopicsPage.ets b/entry/src/main/ets/pages/chat/DirectMessagesTopicsPage.ets
 index 15cfd323..2cd32987 100644
 --- a/entry/src/main/ets/pages/chat/DirectMessagesTopicsPage.ets
@@ -656,3 +712,6 @@ index 0d00c3bb..b3d174a5 100644
            .fontSize(20).fontColor([this.headerInk()]);
        }
        .width(40).height(40).borderRadius(20).backgroundColor(Color.Transparent)
+-- 
+2.56.1
+

@@ -1,0 +1,213 @@
+From 8173fd736388b9b72b4ff352b3470e31b0cf6cdb Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 18:52:35 +0200
+Subject: [PATCH] petrelgram-13-home-menu
+
+---
+ .../main/ets/pages/chatlist/ChatListPage.ets  |  43 +++----
+ .../main/ets/pages/chatlist/HomeMoreMenu.ets  | 111 ++++++++++++++++++
+ 2 files changed, 125 insertions(+), 29 deletions(-)
+ create mode 100644 entry/src/main/ets/pages/chatlist/HomeMoreMenu.ets
+
+diff --git a/entry/src/main/ets/pages/chatlist/ChatListPage.ets b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
+index fbf64612..d4123363 100644
+--- a/entry/src/main/ets/pages/chatlist/ChatListPage.ets
++++ b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
+@@ -89,6 +89,7 @@ import {
+   requestChatListFlush, setChatListRenderActive
+ } from '../../util/chatListRenderGate';
+ import { rememberSplitNavWidth, resolveSplitNavWidth } from '../../util/splitNavWidth';
++import { HOME_MORE_ANCHOR_ID, HomeMoreMenuController } from './HomeMoreMenu';
+ 
+ interface TabSpec {
+   key: string;
+@@ -347,7 +348,7 @@ export struct ChatListPage {
+   private tabScrollers: Map<string, ListScroller> = new Map<string, ListScroller>();
+   // ⋮ 菜单。HDS 标题栏的菜单项只给 action 回调、挂不了 bindMenu，由它翻开关，
+   // 菜单本体绑在右上角一个零尺寸锚点上（见 build）。
+-  @State private moreMenuShown: boolean = false;
++  private moreMenu: HomeMoreMenuController = new HomeMoreMenuController();
+   private folderLayoutPending: boolean = false;
+   // Keep the SDK-provided position locally so a position-only update can be
+   // reconciled just like a folder reorder. Reading the store directly from
+@@ -1287,22 +1288,13 @@ export struct ChatListPage {
+     return FOLDER_TITLE_MAX_BY_BP.getValue(this.widthBp);
+   }
+ 
+-  @Builder
+-  moreMenu() {
+-    Menu() {
+-      MenuItem({ content: $r('app.string.qr_scan') })
+-        .onClick((): void => { this.qrScanner.start(this.getUIContext().getHostContext() as common.UIAbilityContext); });
+-      MenuItem({ content: $r('app.string.settings_proxy') })
+-        .onClick((): void => { navigateToSetting('ProxyPage'); });
+-      MenuItem({ content: $r('app.string.ct_new_group') })
+-        .onClick((): void => {
+-          this.getUIContext().getRouter().pushUrl({ url: 'pages/main/NewGroupPage' });
+-        });
+-      MenuItem({ content: $r('app.string.cl_saved_messages') })
+-        .onClick((): void => {
+-          this.openSavedMessages();
+-        });
+-    }
++  private openMoreMenu(): void {
++    this.moreMenu.open(this.getUIContext(), {
++      onScan: (): void => { this.qrScanner.start(this.getUIContext().getHostContext() as common.UIAbilityContext); },
++      onProxy: (): void => { navigateToSetting('ProxyPage'); },
++      onNewGroup: (): void => { this.getUIContext().getRouter().pushUrl({ url: 'pages/main/NewGroupPage' }); },
++      onSaved: (): void => { this.openSavedMessages(); }
++    });
+   }
+ 
+   @Builder
+@@ -1373,9 +1365,11 @@ export struct ChatListPage {
+ 
+       Row({ space: 8 }) {
+         this.searchAction();
+-        this.topAction('sys.symbol.dot_grid_2x2', $r('app.string.cl_more_actions'), (): void => {
+-          this.moreMenuShown = true;
+-        });
++        Stack() {
++          this.topAction('sys.symbol.dot_grid_2x2', $r('app.string.cl_more_actions'), (): void => {
++            this.openMoreMenu();
++          });
++        }.id(HOME_MORE_ANCHOR_ID);
+       }
+       .alignItems(VerticalAlign.Center);
+     }
+@@ -2068,15 +2062,6 @@ export struct ChatListPage {
+           onDone: (): void => { this.deleteFolderTarget = null; }
+         });
+       }
+-      // ⋮ 菜单的锚点：零尺寸，只为让菜单弹在右上角。HDS 的菜单项给不了
+-      // bindMenu，只能这样把两者接起来。
+-      Row()
+-        .width(1).height(1)
+-        .margin({ top: this.topSafe + 44, right: this.moreMenuRightInset() })
+-        .bindMenu(this.moreMenuShown, this.moreMenu, {
+-          systemMaterial: overlayMaterial('menu'),
+-          onDisappear: (): void => { this.moreMenuShown = false; }
+-        });
+     }
+     .width('100%').height('100%');
+   }
+diff --git a/entry/src/main/ets/pages/chatlist/HomeMoreMenu.ets b/entry/src/main/ets/pages/chatlist/HomeMoreMenu.ets
+new file mode 100644
+index 00000000..8e5ffecc
+--- /dev/null
++++ b/entry/src/main/ets/pages/chatlist/HomeMoreMenu.ets
+@@ -0,0 +1,111 @@
++// The chat list's ⋯ menu, drawn like the chat page's header menu (asteroids port): the same icon rows and dividers,
++// opened with promptAction.openMenu on the button itself (BottomRight, so it grows from the top right), with the
++// same blur base and system material. Replaces a plain Menu bound to an invisible 1x1 anchor.
++import { ComponentContent, UIContext } from '@kit.ArkUI';
++import { actionMenuRow } from '../chat/ActionMenuRow';
++import { containerBlur, overlayMaterial } from '../../util/overlayMaterial';
++import { menuWidthFor } from '../../util/menuWidth';
++import { str } from '../../util/strings';
++import { logE } from '../../util/log';
++
++export const HOME_MORE_ANCHOR_ID: string = 'homeMoreAction';
++
++export interface HomeMoreMenuParams {
++  onScan: () => void;
++  onProxy: () => void;
++  onNewGroup: () => void;
++  onSaved: () => void;
++}
++
++@Component
++struct HomeMoreMenu {
++  onScan: () => void = (): void => {};
++  onProxy: () => void = (): void => {};
++  onNewGroup: () => void = (): void => {};
++  onSaved: () => void = (): void => {};
++
++  build() {
++    Column() {
++      actionMenuRow('sys.symbol.qrcode', str('qr_scan'), false, this.onScan);
++      Divider().color($r('app.color.divider')).strokeWidth(0.7);
++      actionMenuRow('sys.symbol.link', str('settings_proxy'), false, this.onProxy);
++      Divider().color($r('app.color.divider')).strokeWidth(0.7);
++      actionMenuRow('sys.symbol.person_2', str('ct_new_group'), false, this.onNewGroup);
++      Divider().color($r('app.color.divider')).strokeWidth(0.7);
++      actionMenuRow('sys.symbol.bookmark', str('cl_saved_messages'), false, this.onSaved);
++    }
++    .width(menuWidthFor([str('qr_scan'), str('settings_proxy'), str('ct_new_group'), str('cl_saved_messages')]))
++    .padding({ top: 6, bottom: 6 })
++    .clip(true);
++  }
++}
++
++@Builder
++function homeMoreMenuLayer(params: HomeMoreMenuParams) {
++  HomeMoreMenu({
++    onScan: params.onScan,
++    onProxy: params.onProxy,
++    onNewGroup: params.onNewGroup,
++    onSaved: params.onSaved
++  })
++}
++
++export class HomeMoreMenuController {
++  private content: ComponentContent<HomeMoreMenuParams> | null = null;
++  private uiContext: UIContext | null = null;
++
++  open(uiContext: UIContext, params: HomeMoreMenuParams): void {
++    if (this.content !== null) {
++      return;
++    }
++    // Every item closes the menu first, then acts.
++    const wrapped: HomeMoreMenuParams = {
++      onScan: (): void => { this.close(params.onScan); },
++      onProxy: (): void => { this.close(params.onProxy); },
++      onNewGroup: (): void => { this.close(params.onNewGroup); },
++      onSaved: (): void => { this.close(params.onSaved); }
++    };
++    try {
++      const node: ComponentContent<HomeMoreMenuParams> =
++        new ComponentContent(uiContext, wrapBuilder(homeMoreMenuLayer), wrapped);
++      this.content = node;
++      this.uiContext = uiContext;
++      uiContext.getPromptAction().openMenu(node, { id: HOME_MORE_ANCHOR_ID }, {
++        mask: false,
++        placement: Placement.BottomRight,
++        backgroundBlurStyle: containerBlur('menu'),
++        systemMaterial: overlayMaterial('menu'),
++        onDidDisappear: (): void => { this.finish(node); }
++      }).catch((error: Object): void => {
++        this.finish(node);
++        logE(`HomeMoreMenu open failed: ${error}`);
++      });
++    } catch (error) {
++      this.content = null;
++      logE(`HomeMoreMenu create failed: ${error}`);
++    }
++  }
++
++  close(action?: () => void): void {
++    const node: ComponentContent<HomeMoreMenuParams> | null = this.content;
++    const uiContext: UIContext | null = this.uiContext;
++    if (node === null || uiContext === null) {
++      if (action !== undefined) { action(); }
++      return;
++    }
++    uiContext.getPromptAction().closeMenu(node)
++      .then((): void => { if (action !== undefined) { action(); } })
++      .catch((error: Object): void => {
++        logE(`HomeMoreMenu close failed: ${error}`);
++        if (action !== undefined) { action(); }
++      });
++  }
++
++  private finish(node: ComponentContent<HomeMoreMenuParams>): void {
++    if (this.content === node) {
++      this.content = null;
++      this.uiContext = null;
++    }
++    try { node.dispose(); } catch (_) {}
++  }
++}
+-- 
+2.56.1
+
