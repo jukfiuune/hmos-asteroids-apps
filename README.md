@@ -3,8 +3,8 @@
 Apps built for the hmos-asteroids port, signed with your own developer certificate:
 
 - `common/keyboard/`: the on-screen keyboard (ArkTS). Build: `common/keyboard/build.sh`.
-- `common/apps/build-petrelgram.sh`, `sign-petrelgram.sh`, `petrelgram/<version>/*.patch`: Petrelgram
-  (github.com/miramira8295/Petrelgram), a Telegram client, with our patches.
+- `common/apps/build-petrelgram.sh`, `sign-petrelgram.sh`: Petrelgram (github.com/miramira8295/Petrelgram), a
+  Telegram client, with our changes, which live as commits in the separate repo `hmos-asteroids-petrelgram`.
 - `common/apps/build-harlgram.sh`, `harlgram-api21.patch`: Harlgram, built for API 21.
 
 You need, on the build machine (`$HARMONY_BUILD`, default `~/harmony-build`):

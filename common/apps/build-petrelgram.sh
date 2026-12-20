@@ -1,12 +1,13 @@
 #!/bin/bash
-# Builds Petrelgram (github.com/miramira8295/Petrelgram, ArkUI + TDLib) from source on the build PC, with our patches
-# (petrelgram/<version>/*.patch here, in order), and signs it with our developer cert. Same bundle and signer as
-# every earlier build, so it installs over it and keeps the app's data.
+# Builds Petrelgram (github.com/miramira8295/Petrelgram, ArkUI + TDLib) from source on the build PC, with our changes,
+# and signs it with our developer cert. Same bundle and signer as every earlier build, so it installs over it and
+# keeps the app's data. Our changes are commits on branch asteroids/<version> of our Petrelgram repo
+# (hmos-asteroids-petrelgram, next to this repo; $PETRELGRAM_REPO names another), on top of upstream's tag v<version>.
 #
 #   build-petrelgram.sh [version]     (default 1.7.0, also 1.5.9; output $HARMONY_BUILD/apps/petrelgram-signed.hap)
-#   PETRELGRAM_PATCHES="08" build-petrelgram.sh
-#                                     applies only the listed patches (by number; "none" for none) and writes
-#                                     apps/petrelgram-<version>-clean<numbers>-signed.hap, leaving petrelgram-signed.hap
+#   PETRELGRAM_REF=v1.7.0 build-petrelgram.sh
+#                                     builds another ref of that repo instead (v1.7.0 = upstream as released) and
+#                                     writes apps/petrelgram-<version>-<ref>-signed.hap, leaving petrelgram-signed.hap
 #
 # Expects in $HARMONY_BUILD:
 #   apps/harlgram/config/telegram.local.json   the user's own api_id/api_hash (never in our repo; $PETRELGRAM_CREDS
@@ -28,7 +29,8 @@ case $V in
     1.7.0) REL_SHA=74a49dfe91c6730c759bd8212a2fd84b52452a7d022bfc2e365b05f116c97da0 IJK_VER=2.0.14-pg.14 ;;
     *) echo "unknown version $V (patches exist for: $(ls $HERE/petrelgram))"; exit 1 ;;
 esac
-PATCHES=$HERE/petrelgram/$V
+REPO=${PETRELGRAM_REPO:-$(cd "$HERE/../../.." && pwd)/hmos-asteroids-petrelgram}
+REF=${PETRELGRAM_REF:-asteroids/$V}
 B=$HB
 C=$B/tools/hmos-cli-26/command-line-tools
 A=$B/apps/petrelgram-src
@@ -37,23 +39,10 @@ REAL_HOME=$HOME
 export HOME=$B/tools/hmos-home DEVECO_SDK_HOME=$C/sdk NODE_HOME=$C/tool/node
 export PATH=$C/bin:$C/tool/node/bin:$PATH
 mkdir -p $HOME $B/apps/petrelgram
-[ -d $PATCHES ] || { echo "$PATCHES missing"; exit 1; }
-# Patch set: all of them by default, or the numbers in $PETRELGRAM_PATCHES (each must match exactly one file).
-SEL=()
+git -C $REPO rev-parse -q --verify "$REF^{commit}" >/dev/null || { echo "$REF not in $REPO"; exit 1; }
 OUT=$B/apps/petrelgram-signed.hap
-if [ -z "${PETRELGRAM_PATCHES:-}" ]; then
-    SEL=($PATCHES/*.patch)
-else
-    TAG=clean
-    for n in $PETRELGRAM_PATCHES; do
-        [ $n = none ] && continue
-        m=($PATCHES/$n-*.patch)
-        [ ${#m[@]} = 1 ] && [ -f "${m[0]}" ] || { echo "patch $n: no single match in $PATCHES"; exit 1; }
-        SEL+=("${m[0]}"); TAG=$TAG$n
-    done
-    OUT=$B/apps/petrelgram-$V-$TAG-signed.hap
-fi
-echo "patches: ${SEL[*]##*/}"
+[ -z "${PETRELGRAM_REF:-}" ] || OUT=$B/apps/petrelgram-$V-$(echo "$REF" | tr '/' '-')-signed.hap
+echo "source: $REPO $REF $(git -C $REPO rev-parse --short "$REF^{commit}")"
 if [ ! -f $REL ]; then
     curl -sSfLo $REL.part https://github.com/miramira8295/Petrelgram/releases/download/v$V/Petrelgram-$V-unsigned.app.hap
     mv $REL.part $REL
@@ -62,7 +51,9 @@ echo "$REL_SHA  $REL" | sha256sum -c --quiet
 [ -d $A ] || git clone -q https://github.com/miramira8295/Petrelgram $A
 cd $A
 git fetch -q origin tag v$V
-git checkout -q -f v$V
+# Our branch from our repo (it shares upstream's history up to v$V).
+git fetch -q "$REPO" "$REF"
+git checkout -q -f --detach FETCH_HEAD
 # Files our patches added last time (git-ignored build inputs such as entry/libs stay).
 git clean -q -fd
 TMP=$(mktemp -d)
@@ -151,9 +142,6 @@ s, n = re.subn(r'"externalNativeOptions": \{.*?\n    \},?', "", s, flags=re.S)
 assert n == 1
 open(p, "w", newline="").write(s)
 EOF
-for p in "${SEL[@]}"; do
-    git apply $p
-done
 ohpm install --all >/dev/null
 hvigorw --mode module -p product=default -p module=entry@default -p buildMode=release assembleHap --no-daemon
 HAP=$(ls entry/build/default/outputs/default/*-unsigned.hap 2>/dev/null | head -1)

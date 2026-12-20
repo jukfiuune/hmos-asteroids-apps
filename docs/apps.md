@@ -38,35 +38,25 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   checked against a pinned SHA-256), packs the user's api_id/api_hash (on the PC only; the script reads
   `$HARMONY_BUILD/apps/harlgram/config/telegram.local.json` unless `PETRELGRAM_CREDS` names the file, and on the build
   PC it lives only in the read-only `~/harmony-build-ref/apps/harlgram/config/`, so builds there set
-  `PETRELGRAM_CREDS` to that path) and applies
-  `common/apps/petrelgram/<version>/*.patch`. Default 1.7.0 (2026-12-10, versionCode 1003060); 1.5.9 (the 2026-11-14
-  build) still builds with `1.5.9`. Patches: 01 title hidden, 02 thumbnail LRU and paused pulse timers during flings,
-  03 an upstream diagnostic off (1.5.9 also a per-frame row probe, removed upstream in 1.7.0), 04 flat rows as in
-  Messages (1.7.0's home list is upstream's flat shared panel and its contacts list too; ours keeps the archive flat
-  and the system pressed highlight), 05 Messages' icons and a filled accent send button (`symbol-usage.py`; on 1.7.0 also its new back, send, attach
-  and play icons), 06 forum views in system style, 07 instant tab switches, 08 (1.7.0) English for the 15 edge-blur
-  settings upstream left untranslated, 09 Music Center off by default (no always-on player button in the dock;
-  the user's choice, 2026-12-20). 10 system colours (the app palette's page, card, text, divider,
-  accent and pressed colours point at the system's `$ohos:color:` tokens; chat bubbles and status colours stay), 11 no
-  bottom edge blur by default (system apps blur only under the title bar). 12 plain chat list and contacts (their
-  shared panel takes the page colour, as in Messages; cards stay on Settings and option pages). 13 the chat list's ⋯ menu drawn like the chat page's (icon rows, opened
-  from the button with promptAction.openMenu), 14 the message box no longer drifts with the finger while held (round glass buttons keep the
-  nudge, as the Messages app's title-bar buttons do). 15 the chat header is the HDS title bar (system back
-  button, title with status or typing, menu items for pinned, profile and the chat menu; no avatar, mute bell or emoji
-  status, which the bar has no slot for; search and multi-select keep their own bars; the bar's blur needs its
-  scroll effect bound to the message list, and the chat page's top edge fade now follows the global setting; the bar's material uses the SMOOTH level, since the
-  adaptive level draws a stray coloured glow on the back button here). 16 the system title bar on Archive, direct-message topics, both
-  profile pages (over the photo) and 17 settings-style router pages (through HdsSubPage, which now builds its one
-  action itself as HdsSubDestination does, with a MINI title and a back button); Calls, global search, Music Center and the viewers keep their own. 17 no
-  material settings: the Material tab is gone and the app always uses the system material at standard thickness with
-  adaptive light. 18 the message bar is one glass capsule holding the text, emoji, attach and send/mic, as in the
-  Messages app, and its glass takes no touches (no press/follow feedback); where the glass is off, chat surfaces fall back to the system component material with its tint. 19 the
-  system Slider for the stepped sliders and the system switch in Music Center. 15 also shows the avatar, name and
-  status as one tappable title (stackBuilder) instead of a Profile button. 10 also
-  maps the bubbles (outgoing in the system accent with white text) and ~200 hard-coded blues, reds, greens, orange and
-  grey in the code to system colours (spots that need a string, e.g. web pages and colour maths, keep their hex). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
-  `petrelgram-<version>-clean<numbers>-signed.hap` beside the full-patch `petrelgram-signed.hap`; the user's clean
-  trial (2026-12-20) is 1.7.0 with 08 only. 1.7.0 needs ijkplayer 2.0.14-pg.14, which isn't published: the script builds
+  `PETRELGRAM_CREDS` to that path) and builds our changes, which are commits in our own Petrelgram repo
+  `hmos-asteroids-petrelgram` (beside this repo; `PETRELGRAM_REPO` names another): branch `asteroids/<version>` on
+  top of upstream's tag `v<version>`, one commit per change (`git log v1.7.0..asteroids/1.7.0`; each commit message
+  says what and why). Default 1.7.0 (2026-12-10, versionCode 1003060); 1.5.9 (the 2026-11-14 build) still builds with
+  `1.5.9`. `PETRELGRAM_REF=<ref>` builds another ref instead (`v1.7.0` = upstream as released) and writes
+  `petrelgram-<version>-<ref>-signed.hap` beside `petrelgram-signed.hap`. The 1.7.0 branch, in the order the user
+  asked for them (2026-12-20): 05 Messages' icons and a blue send button with a white arrow, 06 forum views with
+  system-style glass buttons, 07 instant tab switches, 08 English for 15 untranslated settings, 09 Music Center off
+  by default, 10 system colours (the palette and ~200 hard-coded colours point at `$ohos:color:` tokens), 11 no bottom
+  edge blur, 12 plain chat list and contacts (cards stay on Settings), 13 the home ⋯ menu drawn like the chat page's,
+  14 the message box does not drift with the finger (round glass buttons keep the nudge, as Messages' do), 15 the
+  chat header is the HDS title bar with the system glass buttons and the avatar, name and status as one tappable
+  title, 16 the system title bar on Archive, topic lists, profiles and settings-style pages, 17 no material settings,
+  18 the message bar is one glass capsule with text, emoji, attach and send/mic inside (its glass takes no touches),
+  19 the system Slider and switch, 20 Music Center removed (its pages, collections, bot search, library, favourites
+  chip, settings row, dock entry and strings; chat audio playback and the now-playing bar stay), 21 the home title
+  is a normal title (system text colour) over a blurred, darkened header that the chat list scrolls under. Branch
+  `asteroids/1.7.0-unused` keeps the earlier 01 title hidden, 02 thumbnail LRU and paused timers during flings, 03
+  an upstream diagnostic off and 04 flat rows, which the user does not use; `asteroids/1.5.9` has 01-07 for 1.5.9. 1.7.0 needs ijkplayer 2.0.14-pg.14, which isn't published: the script builds
   its ArkTS side from the fork (fef466e0 plus upstream's pg.14 patch) and takes its native libraries (ijkplayer,
   FFmpeg, OpenSSL) from the release instead of building FFmpeg. The Cangjie runtime (from the
   `@cangjie-tpc/formula_hybrid` HAR) is the same file in 1.5.9 and 1.7.0 and still strips PAC with the 48-bit mask (P5).
