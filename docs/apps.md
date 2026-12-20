@@ -67,7 +67,14 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   bar (HdsSnackBar), 24 the bubble, accent and dark-mode colours are picked with the system colour picker
   (HdsColorPicker; it shows its own trigger button, so it sits in a zero-size clipped box and only its sheet shows),
   and the Appearance preview shows the real bubble colours and the current input bar, 25 the member-title dialog's
-  buttons are system-style text buttons. Also in 10: the chat list's swipe actions use the system accent, grey and
+  buttons are system-style text buttons, 26 Home, Contacts and Calls use the system title bar (HDS, with its glass
+  buttons, as the chat header): Home's title with the sync status as subtitle and search and ⋯ as its buttons (it
+  steps aside for the archive pane and an open forum, which draw their own headers), Contacts' title with add-contact
+  and recent-calls, Calls' title and count with Refresh and Clear in place of its ⋯ menu; the bar lays out over the
+  content, so the lists start at the top of the screen and run under it. Where no system component exists (the mic
+  button by the message box, scroll-to-bottom, the forum bar, the dock's music ball) upstream's Toggle-hosted glass
+  stays, now with the system defaults for round buttons (REGULAR thickness, default light colour and shadow) instead
+  of upstream's thinner style, white light and no shadow. Also in 10: the chat list's swipe actions use the system accent, grey and
   warning colours; in 17: the settings subtitles no longer mention material. Branch
   `asteroids/1.7.0-unused` keeps the earlier 01 title hidden, 02 thumbnail LRU and paused timers during flings, 03
   an upstream diagnostic off and 04 flat rows, which the user does not use; `asteroids/1.5.9` has 01-07 for 1.5.9. 1.7.0 needs ijkplayer 2.0.14-pg.14, which isn't published: the script builds
