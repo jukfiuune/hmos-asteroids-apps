@@ -1,14 +1,16 @@
-From de8e020686d5bc03bdd0b15d7f8bf16c7173242c Mon Sep 17 00:00:00 2001
+From 9a4817a7a8ac982db257cca93d2ac200f1960e8c Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 19:03:01 +0200
 Subject: [PATCH] petrelgram-15-system-chat-header
 
 ---
- entry/src/main/ets/pages/chat/ChatPage.ets | 86 ++++++++++++++--------
- 1 file changed, 55 insertions(+), 31 deletions(-)
+ entry/src/main/ets/pages/chat/ChatPage.ets  | 89 +++++++++++++--------
+ entry/src/main/ets/store/AppSettings.ets    |  4 +-
+ entry/src/main/ets/util/edgeBlurSetting.ets |  2 +-
+ 3 files changed, 61 insertions(+), 34 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/ChatPage.ets b/entry/src/main/ets/pages/chat/ChatPage.ets
-index 04ec0ed5..fd522f8d 100644
+index 04ec0ed5..fda47e5b 100644
 --- a/entry/src/main/ets/pages/chat/ChatPage.ets
 +++ b/entry/src/main/ets/pages/chat/ChatPage.ets
 @@ -128,7 +128,6 @@ import {
@@ -110,7 +112,7 @@ index 04ec0ed5..fd522f8d 100644
    // Keep navigation, the fullscreen viewer and root events at the page boundary.
    build() {
      HdsNavDestination() {
-@@ -8559,7 +8570,20 @@ export struct ChatPage {
+@@ -8559,11 +8570,25 @@ export struct ChatPage {
      }
      // 顶栏（三胶囊 + 话题条 + 置顶/直播横幅）全部自绘在根 Stack 顶部，关闭 HDS 框架标题栏，
      // 彻底消除横幅高度变化或页面刷新时 HDS Navigation-Measure 销毁重建 ChatHeader 的开销。
@@ -121,7 +123,8 @@ index 04ec0ed5..fd522f8d 100644
 +    .titleBar({
 +      avoidLayoutSafeArea: true,
 +      enableComponentSafeArea: false,
-+      style: titleBarStyle(Color.Transparent, $r('app.color.text_primary'), false, true),
++      // Scroll effect on, bound to the message list below: that is how the HDS bar draws its blur.
++      style: titleBarStyle(Color.Transparent, $r('app.color.text_primary'), true, true),
 +      content: {
 +        title: { mainTitle: this.header.titleTextOf(), subTitle: this.chatSubtitle() },
 +        backIcon: { action: (): void => { if (!this.handleBackPressed()) { this.goBack(); } } },
@@ -129,9 +132,42 @@ index 04ec0ed5..fd522f8d 100644
 +      }
 +    })
 +    .titleMode(HdsNavDestinationTitleMode.MINI)
++    .bindToScrollable([this.timeline.scroller])
      // 统一背景在 MainScreen 底下；框架默认的目的页底色也必须让位。
      .backgroundColor(Color.Transparent)
      .onTouchIntercept((event: TouchEvent): HitTestMode => { return this.interceptKeyboardDismiss(event); })
+-    .bindToScrollable([])
+     // 查看器**不走 bindContentCover**：全模态里视频画面显示不出来（#201，平板分栏黑屏）。
+     // 分栏下盖满窗口改由收左栏 + 侧边页签实现，见 util/viewerWindowCover。
+     // 入参：router 时代是 aboutToAppear 里 this.getUIContext().getRouter().getParams() 现取，现在从
+diff --git a/entry/src/main/ets/store/AppSettings.ets b/entry/src/main/ets/store/AppSettings.ets
+index 723dd65a..df3f5e2f 100644
+--- a/entry/src/main/ets/store/AppSettings.ets
++++ b/entry/src/main/ets/store/AppSettings.ets
+@@ -640,7 +640,9 @@ export async function initSettings(context: common.Context): Promise<void> {
+       await s.get(KEY_EDGE_BLUR_BOTTOM_ON, EDGE_BLUR_BOTTOM_ON_DEFAULT) as boolean);
+     // 页面级六项同理：聊天页、聊天列表页、其他页面各一份顶部/底部覆盖。
+     seedEdgeBlurPages(
+-      await s.get(KEY_EDGE_BLUR_CHAT_TOP, EDGE_BLUR_FORCE_OFF) as string,
++      // Chat top follows the global top blur (asteroids port): the system title bar has no capsules of its own,
++      // so the messages need the fade under it.
++      await s.get(KEY_EDGE_BLUR_CHAT_TOP, EDGE_BLUR_FOLLOW) as string,
+       await s.get(KEY_EDGE_BLUR_CHAT_BOTTOM, EDGE_BLUR_FORCE_OFF) as string,
+       await s.get(KEY_EDGE_BLUR_LIST_TOP, EDGE_BLUR_FORCE_OFF) as string,
+       await s.get(KEY_EDGE_BLUR_LIST_BOTTOM, EDGE_BLUR_FORCE_OFF) as string,
+diff --git a/entry/src/main/ets/util/edgeBlurSetting.ets b/entry/src/main/ets/util/edgeBlurSetting.ets
+index c7cfb489..7e91fd87 100644
+--- a/entry/src/main/ets/util/edgeBlurSetting.ets
++++ b/entry/src/main/ets/util/edgeBlurSetting.ets
+@@ -60,7 +60,7 @@ export class EdgeBlurSwitch {
+   @Trace master: boolean = EDGE_BLUR_ON_DEFAULT;
+   @Trace top: boolean = EDGE_BLUR_TOP_ON_DEFAULT;
+   @Trace bottom: boolean = EDGE_BLUR_BOTTOM_ON_DEFAULT;
+-  @Trace chatTop: string = EDGE_BLUR_FORCE_OFF;
++  @Trace chatTop: string = EDGE_BLUR_FOLLOW;
+   @Trace chatBottom: string = EDGE_BLUR_FORCE_OFF;
+   @Trace listTop: string = EDGE_BLUR_FORCE_OFF;
+   @Trace listBottom: string = EDGE_BLUR_FORCE_OFF;
 -- 
 2.56.1
 

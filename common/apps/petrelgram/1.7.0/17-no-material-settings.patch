@@ -1,4 +1,4 @@
-From e1c1b16ad46cc328fe699a1fbb3e1b5c13be4ff2 Mon Sep 17 00:00:00 2001
+From c52aeefec41d0ae8f5705d401f4240fa04560435 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 19:07:29 +0200
 Subject: [PATCH] petrelgram-17-no-material-settings
@@ -23,7 +23,7 @@ index 21726b07..2a7eddf6 100644
      }
      .width('100%')
 diff --git a/entry/src/main/ets/store/AppSettings.ets b/entry/src/main/ets/store/AppSettings.ets
-index 723dd65a..12899eb9 100644
+index df3f5e2f..d8564f4f 100644
 --- a/entry/src/main/ets/store/AppSettings.ets
 +++ b/entry/src/main/ets/store/AppSettings.ets
 @@ -19,7 +19,7 @@ import {
@@ -46,7 +46,7 @@ index 723dd65a..12899eb9 100644
      seedEdgeBlurOn(
        await s.get(KEY_EDGE_BLUR_ON, EDGE_BLUR_ON_DEFAULT) as boolean,
        await s.get(KEY_EDGE_BLUR_TOP_ON, EDGE_BLUR_TOP_ON_DEFAULT) as boolean,
-@@ -647,9 +649,9 @@ export async function initSettings(context: common.Context): Promise<void> {
+@@ -649,9 +651,9 @@ export async function initSettings(context: common.Context): Promise<void> {
        await s.get(KEY_EDGE_BLUR_OTHER_TOP, EDGE_BLUR_FOLLOW) as string,
        await s.get(KEY_EDGE_BLUR_OTHER_BOTTOM, EDGE_BLUR_FOLLOW) as string);
      AppStorage.setOrCreate(KEY_SURFACE_GLASS_ON,
@@ -58,7 +58,7 @@ index 723dd65a..12899eb9 100644
      mirrorChatEnvKey(KEY_BUBBLE_GLASS_ON,
        AppStorage.get<boolean>(KEY_BUBBLE_GLASS_ON) ?? BUBBLE_GLASS_ON_DEFAULT);
      // 气泡玻璃也读这个开关（见 util/chatEnvMirror 里 bubbleMaterialOn 那段）。
-@@ -660,11 +662,11 @@ export async function initSettings(context: common.Context): Promise<void> {
+@@ -662,11 +664,11 @@ export async function initSettings(context: common.Context): Promise<void> {
      AppStorage.setOrCreate(KEY_BUBBLE_GLASS_LEVEL,
        await s.get(KEY_BUBBLE_GLASS_LEVEL, SURFACE_GLASS_LEVEL_DEFAULT) as number);
      AppStorage.setOrCreate(KEY_MATERIAL_LIGHT,

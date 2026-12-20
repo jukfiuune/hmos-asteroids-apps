@@ -1,4 +1,4 @@
-From 9a4e948bb21219864420fe8a67b64d46af72343e Mon Sep 17 00:00:00 2001
+From d506f1bde6700f682416d3ada77e7a8a442cb7e2 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 19:11:53 +0200
 Subject: [PATCH] petrelgram-16-system-title-bars
@@ -6,7 +6,7 @@ Subject: [PATCH] petrelgram-16-system-title-bars
 ---
  .../pages/chat/DirectMessagesTopicsPage.ets   |  37 +-
  .../main/ets/pages/chatlist/ArchivePage.ets   |  41 +-
- .../src/main/ets/pages/common/HdsSubPage.ets  |  20 +-
+ .../src/main/ets/pages/common/HdsSubPage.ets  |  26 +-
  .../main/ets/pages/main/BlockedUsersPage.ets  | 216 ++++-----
  .../ets/pages/main/ChatBackgroundPage.ets     | 220 +++++-----
  .../src/main/ets/pages/main/ChatThemePage.ets | 121 +++---
@@ -26,7 +26,7 @@ Subject: [PATCH] petrelgram-16-system-title-bars
  .../ets/pages/profile/MemberPromotePage.ets   | 165 +++----
  .../ets/pages/profile/MemberRestrictPage.ets  | 142 +++---
  .../main/ets/pages/profile/ProfilePage.ets    |  48 +-
- 22 files changed, 1551 insertions(+), 1694 deletions(-)
+ 22 files changed, 1555 insertions(+), 1696 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/DirectMessagesTopicsPage.ets b/entry/src/main/ets/pages/chat/DirectMessagesTopicsPage.ets
 index 2cd32987..bc32b137 100644
@@ -156,7 +156,7 @@ index a3e54101..88ac761c 100644
      .onReady((ctx: NavDestinationContext): void => {
        this.navStack = ctx.pathStack;
 diff --git a/entry/src/main/ets/pages/common/HdsSubPage.ets b/entry/src/main/ets/pages/common/HdsSubPage.ets
-index bc4a8ba0..2e5d7533 100644
+index bc4a8ba0..5a998022 100644
 --- a/entry/src/main/ets/pages/common/HdsSubPage.ets
 +++ b/entry/src/main/ets/pages/common/HdsSubPage.ets
 @@ -55,11 +55,29 @@ export struct HdsSubPage {
@@ -198,6 +198,19 @@ index bc4a8ba0..2e5d7533 100644
        }
      })
      // 子页面都有返回键——这正是它们和设置/联系人那两个一级页面的区别。
+@@ -131,8 +149,10 @@ export struct HdsSubPage {
+     // 它当标题栏容器、不用 NavDestination——分栏的结果是整页内容挤进左列、
+     // 右边一片空白（平板用户报"没法用了"）。
+     .mode(NavigationMode.Stack)
+-    .titleMode(isSmallSquare(this.widthBp, this.heightBp)
+-      ? HdsNavigationTitleMode.MINI : HdsNavigationTitleMode.FREE)
++    // MINI with a back button, like HdsSubDestination (asteroids port): the navigation root hides its back
++    // button by default, and the tall FREE title overlapped the content.
++    .titleMode(HdsNavigationTitleMode.MINI)
++    .hideBackButton(false)
+     .bindToScrollable([this.scroller])
+     .width('100%').height('100%')
+     .backgroundColor(this.pageBackground);
 diff --git a/entry/src/main/ets/pages/main/BlockedUsersPage.ets b/entry/src/main/ets/pages/main/BlockedUsersPage.ets
 index 62759d50..80cc8318 100644
 --- a/entry/src/main/ets/pages/main/BlockedUsersPage.ets
