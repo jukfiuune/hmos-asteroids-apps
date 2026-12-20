@@ -51,10 +51,14 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   14 the message box does not drift with the finger (round glass buttons keep the nudge, as Messages' do), 15 the
   chat header is the HDS title bar with the system glass buttons and the avatar, name and status as one tappable
   title, 16 the system title bar on Archive, topic lists, profiles and settings-style pages, 17 no material settings,
-  18 the message bar is one glass capsule with text, emoji, attach and send/mic inside (its glass takes no touches),
+  18 the message bar is a glass capsule with text, emoji and attach inside (its glass takes no touches) and send/mic
+  as its own round button to the right, solid blue with a white arrow when sending (the user's choice),
   19 the system Slider and switch, 20 Music Center removed (its pages, collections, bot search, library, favourites
   chip, settings row, dock entry and strings; chat audio playback and the now-playing bar stay), 21 the home title
-  is a normal title (system text colour) over a blurred, darkened header that the chat list scrolls under. Branch
+  is a normal title (system text colour) in a transparent header that the chat list scrolls under through the same
+  top edge blur as Settings, with the new-device notice as a floating glass card, 22 the chat selection bar: the count,
+  Forward, Delete only when every selected message can be deleted, and a ⋯ menu with Copy, Save (only with media) and
+  background caching; no search. Branch
   `asteroids/1.7.0-unused` keeps the earlier 01 title hidden, 02 thumbnail LRU and paused timers during flings, 03
   an upstream diagnostic off and 04 flat rows, which the user does not use; `asteroids/1.5.9` has 01-07 for 1.5.9. 1.7.0 needs ijkplayer 2.0.14-pg.14, which isn't published: the script builds
   its ArkTS side from the fork (fef466e0 plus upstream's pg.14 patch) and takes its native libraries (ijkplayer,
