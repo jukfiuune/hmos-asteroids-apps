@@ -1,16 +1,16 @@
-From 0334a1a1973555b81e83eaec19cc0fa7548ef712 Mon Sep 17 00:00:00 2001
+From 296e9a7c0ea01d47d90854119b5b661c3fb877e7 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 19:03:01 +0200
 Subject: [PATCH] petrelgram-15-system-chat-header
 
 ---
- entry/src/main/ets/pages/chat/ChatPage.ets  | 130 +++++++++++++++-----
+ entry/src/main/ets/pages/chat/ChatPage.ets  | 136 +++++++++++++++-----
  entry/src/main/ets/store/AppSettings.ets    |   4 +-
  entry/src/main/ets/util/edgeBlurSetting.ets |   2 +-
- 3 files changed, 102 insertions(+), 34 deletions(-)
+ 3 files changed, 108 insertions(+), 34 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/ChatPage.ets b/entry/src/main/ets/pages/chat/ChatPage.ets
-index 04ec0ed5..b3e078e0 100644
+index 04ec0ed5..ddf5c3e9 100644
 --- a/entry/src/main/ets/pages/chat/ChatPage.ets
 +++ b/entry/src/main/ets/pages/chat/ChatPage.ets
 @@ -128,7 +128,6 @@ import {
@@ -21,19 +21,20 @@ index 04ec0ed5..b3e078e0 100644
  import { HeaderIdentitySession, ResolvedChatKind } from './HeaderIdentitySession';
  import {
    ChatHeaderMenuController, ChatHeaderMenuParams, PANEL_MAIN, createChatHeaderMenuId
-@@ -262,7 +261,10 @@ import { viewerHidesTitleBar } from '../../util/navFullScreen';
+@@ -262,7 +261,11 @@ import { viewerHidesTitleBar } from '../../util/navFullScreen';
  import { allocChatDestToken, markChatDestHidden, markChatDestShown } from '../../util/chatDestTracker';
  import { isSystemTopBarReady, restoreViewerSystemBars } from '../../util/systemBarsWindow';
  import { publishViewerCoversWindow } from '../../util/viewerWindowCover';
 -import { HdsNavDestination } from '@kit.UIDesignKit';
 +import { HdsNavDestination, HdsNavDestinationTitleMode, HdsNavigationMenuItemOptions, TitleBarStyleOptions } from '@kit.UIDesignKit';
 +import { titleBarStyle } from '../../util/hdsTitleBar';
++import { hdsMaterialEffect } from '../../util/hdsMaterialLevel';
 +import { CHAT_HEADER_BASE_HEIGHT } from '../../util/ChatChromeGeometry';
 +import { headerTypingTextOf } from '../../util/typingIndicator';
  import { navigateToChatProfile, navigateToProfile } from '../../util/profileNav';
  import { endLinkNav } from '../../util/linkTapGuard';
  import { copyPlainText } from '../../util/clipboard';
-@@ -8155,34 +8157,9 @@ export struct ChatPage {
+@@ -8155,34 +8158,9 @@ export struct ChatPage {
        } else if (this.selection.active || this.selection.previewActive()) {
          this.selectionBar(true);
        } else {
@@ -71,13 +72,18 @@ index 04ec0ed5..b3e078e0 100644
        }
      }
      .width('100%')
-@@ -8415,6 +8392,79 @@ export struct ChatPage {
+@@ -8415,6 +8393,84 @@ export struct ChatPage {
      });
    }
  
 +  // The bar's blur and the system material (liquid-glass buttons), as on upstream's other HDS bars.
 +  private chatTitleBarStyle(): TitleBarStyleOptions {
-+    return titleBarStyle(Color.Transparent, $r('app.color.text_primary'), true, true);
++    const style: TitleBarStyleOptions = titleBarStyle(Color.Transparent, $r('app.color.text_primary'), true, true);
++    // SMOOTH level: the adaptive one draws a coloured glow on the back button on this device.
++    if (style.systemMaterialEffect !== undefined) {
++      style.systemMaterialEffect = hdsMaterialEffect(2, false);
++    }
++    return style;
 +  }
 +
 +  private chatSubtitle(): string {
@@ -151,7 +157,7 @@ index 04ec0ed5..b3e078e0 100644
    // Keep navigation, the fullscreen viewer and root events at the page boundary.
    build() {
      HdsNavDestination() {
-@@ -8559,11 +8609,27 @@ export struct ChatPage {
+@@ -8559,11 +8615,27 @@ export struct ChatPage {
      }
      // 顶栏（三胶囊 + 话题条 + 置顶/直播横幅）全部自绘在根 Stack 顶部，关闭 HDS 框架标题栏，
      // 彻底消除横幅高度变化或页面刷新时 HDS Navigation-Measure 销毁重建 ChatHeader 的开销。

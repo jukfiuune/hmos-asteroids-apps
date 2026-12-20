@@ -1,18 +1,18 @@
-From 6a767ded6ccc1374dcbf3ed6a5fbd7e4f6702bf1 Mon Sep 17 00:00:00 2001
+From 3c54c955ab82b07b9fe6df0a53e5e9637ed2ab95 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 19:30:51 +0200
 Subject: [PATCH] petrelgram-18-system-chat-surfaces
 
 ---
- .../main/ets/pages/chat/ChatComposerInput.ets | 60 ++++++++++++++-----
+ .../main/ets/pages/chat/ChatComposerInput.ets | 63 ++++++++++++++-----
  .../ets/pages/chat/ComposerSendButton.ets     | 14 ++---
- .../main/ets/pages/chat/NativeGlassHost.ets   | 10 +++-
+ .../main/ets/pages/chat/NativeGlassHost.ets   | 14 +++--
  .../ets/pages/chat/SystemGlassSurface.ets     |  9 +--
  .../main/ets/util/systemMaterialSetting.ets   |  6 ++
- 5 files changed, 69 insertions(+), 30 deletions(-)
+ 5 files changed, 74 insertions(+), 32 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/ChatComposerInput.ets b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
-index 82e96136..879ee63e 100644
+index 82e96136..c279563c 100644
 --- a/entry/src/main/ets/pages/chat/ChatComposerInput.ets
 +++ b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
 @@ -46,6 +46,8 @@ export const COMPOSER_MAX_LINES: number = 7;
@@ -48,7 +48,17 @@ index 82e96136..879ee63e 100644
          .clip(true)
          // 附件钮：按住拖动时跟着手指走。
          .translate({ x: this.grabSlot === 0 ? this.grabDX : 0, y: this.grabSlot === 0 ? this.grabDY : 0 })
-@@ -1073,6 +1073,36 @@ export struct ChatComposerInput {
+@@ -739,7 +739,8 @@ export struct ChatComposerInput {
+       Stack({ alignContent: Alignment.TopStart }) {
+         if (this.glassHostOn()) {
+           NativeGlassHost({ surface: 'control',
+-            hostWidth: this.glassSurfaceW, hostHeight: this.glassSurfaceH, hostRadius: 24, dark: this.appDark
++            hostWidth: this.glassSurfaceW, hostHeight: this.glassSurfaceH, hostRadius: 24, dark: this.appDark,
++            interactive: false
+           })
+         }
+         Column() {
+@@ -1073,6 +1074,36 @@ export struct ChatComposerInput {
                .translate({ x: this.grabSlot === 2 ? this.grabDX : 0, y: this.grabSlot === 2 ? this.grabDY : 0 })
                .onTouch((event: TouchEvent): void => { this.trackGrab(event, 2); })
                .onClick((): void => { this.onEmojiButtonTap(); });
@@ -85,7 +95,7 @@ index 82e96136..879ee63e 100644
              }
            }
          }
-@@ -1147,19 +1177,17 @@ export struct ChatComposerInput {
+@@ -1147,19 +1178,17 @@ export struct ChatComposerInput {
          })
        }
        .layoutWeight(1)
@@ -110,7 +120,7 @@ index 82e96136..879ee63e 100644
          Stack() {
            // 与左侧附件键同一套玻璃：玻璃落在这层 Stack 上，图标由子组件出。
            if (this.glassHostOn()) {
-@@ -1181,9 +1209,9 @@ export struct ChatComposerInput {
+@@ -1181,9 +1210,9 @@ export struct ChatComposerInput {
          .borderRadius(23)
          .alignSelf(ItemAlign.End)
          .margin({ bottom: 1 })
@@ -167,7 +177,7 @@ index e5b62db4..fb03a226 100644
    }
  }
 diff --git a/entry/src/main/ets/pages/chat/NativeGlassHost.ets b/entry/src/main/ets/pages/chat/NativeGlassHost.ets
-index 8c9b987a..3e2844d6 100644
+index 8c9b987a..076b2240 100644
 --- a/entry/src/main/ets/pages/chat/NativeGlassHost.ets
 +++ b/entry/src/main/ets/pages/chat/NativeGlassHost.ets
 @@ -13,10 +13,13 @@
@@ -185,7 +195,25 @@ index 8c9b987a..3e2844d6 100644
  @ComponentV2
  export struct NativeGlassHost {
    // 只有「明确不该有玻璃」的场合才传 false（骨架屏占位这类）。默认 true = 走系统材质。
-@@ -67,10 +70,11 @@ export struct NativeGlassHost {
+@@ -39,6 +42,8 @@ export struct NativeGlassHost {
+   // ③ 点击交给 Toggle 调 onHostTap —— 调用方那一行图标必须 hitTestBehavior(None)，
+   //    否则图标行先吃到触摸，材质层收不到按下。
+   @Param tapHost: boolean = false;
++  // false: the glass takes no touches, so it shows no press/follow feedback (asteroids port; the message box).
++  @Param interactive: boolean = true;
+   // 材质纪元（V2 订阅方式）：build 链路里读一次，用户改厚度/光感后立即重绘。
+   // @StorageProp 在 @ComponentV2 里是编译错误，见 util/materialEpoch 的说明。
+   private epoch: MaterialEpochSource = materialEpochSource;
+@@ -58,7 +63,7 @@ export struct NativeGlassHost {
+   }
+ 
+   private materialFeedbackActive(): boolean {
+-    return this.epoch.epoch >= 0 && this.effectsEnabled && this.materialOn() && materialFeedbackOn(this.surface);
++    return this.interactive && this.epoch.epoch >= 0 && this.effectsEnabled && this.materialOn() && materialFeedbackOn(this.surface);
+   }
+ 
+   private fill(): ResourceColor {
+@@ -67,10 +72,11 @@ export struct NativeGlassHost {
  
    build() {
      Stack() {

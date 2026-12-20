@@ -54,13 +54,13 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   nudge, as the Messages app's title-bar buttons do). 15 the chat header is the HDS title bar (system back
   button, title with status or typing, menu items for pinned, profile and the chat menu; no avatar, mute bell or emoji
   status, which the bar has no slot for; search and multi-select keep their own bars; the bar's blur needs its
-  scroll effect bound to the message list, and the chat page's top edge fade now follows the global setting; the immersive-light material is left off the
-  bar because here it draws a stray cyan glow on the back button). 16 the system title bar on Archive, direct-message topics, both
+  scroll effect bound to the message list, and the chat page's top edge fade now follows the global setting; the bar's material uses the SMOOTH level, since the
+  adaptive level draws a stray coloured glow on the back button here). 16 the system title bar on Archive, direct-message topics, both
   profile pages (over the photo) and 17 settings-style router pages (through HdsSubPage, which now builds its one
   action itself as HdsSubDestination does, with a MINI title and a back button); Calls, global search, Music Center and the viewers keep their own. 17 no
   material settings: the Material tab is gone and the app always uses the system material at standard thickness with
   adaptive light. 18 the message bar is one glass capsule holding the text, emoji, attach and send/mic, as in the
-  Messages app; where the glass is off, chat surfaces fall back to the system component material with its tint. 19 the
+  Messages app, and its glass takes no touches (no press/follow feedback); where the glass is off, chat surfaces fall back to the system component material with its tint. 19 the
   system Slider for the stepped sliders and the system switch in Music Center. 15 also shows the avatar, name and
   status as one tappable title (stackBuilder) instead of a Profile button. 10 also
   maps the bubbles (outgoing in the system accent with white text) and ~200 hard-coded blues, reds, greens, orange and
