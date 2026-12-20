@@ -4,6 +4,9 @@
 # every earlier build, so it installs over it and keeps the app's data.
 #
 #   build-petrelgram.sh [version]     (default 1.7.0, also 1.5.9; output $HARMONY_BUILD/apps/petrelgram-signed.hap)
+#   PETRELGRAM_PATCHES="08" build-petrelgram.sh
+#                                     applies only the listed patches (by number; "none" for none) and writes
+#                                     apps/petrelgram-<version>-clean<numbers>-signed.hap, leaving petrelgram-signed.hap
 #
 # Expects in $HARMONY_BUILD:
 #   apps/harlgram/config/telegram.local.json   the user's own api_id/api_hash (never in our repo; $PETRELGRAM_CREDS
@@ -35,6 +38,22 @@ export HOME=$B/tools/hmos-home DEVECO_SDK_HOME=$C/sdk NODE_HOME=$C/tool/node
 export PATH=$C/bin:$C/tool/node/bin:$PATH
 mkdir -p $HOME $B/apps/petrelgram
 [ -d $PATCHES ] || { echo "$PATCHES missing"; exit 1; }
+# Patch set: all of them by default, or the numbers in $PETRELGRAM_PATCHES (each must match exactly one file).
+SEL=()
+OUT=$B/apps/petrelgram-signed.hap
+if [ -z "${PETRELGRAM_PATCHES:-}" ]; then
+    SEL=($PATCHES/*.patch)
+else
+    TAG=clean
+    for n in $PETRELGRAM_PATCHES; do
+        [ $n = none ] && continue
+        m=($PATCHES/$n-*.patch)
+        [ ${#m[@]} = 1 ] && [ -f "${m[0]}" ] || { echo "patch $n: no single match in $PATCHES"; exit 1; }
+        SEL+=("${m[0]}"); TAG=$TAG$n
+    done
+    OUT=$B/apps/petrelgram-$V-$TAG-signed.hap
+fi
+echo "patches: ${SEL[*]##*/}"
 if [ ! -f $REL ]; then
     curl -sSfLo $REL.part https://github.com/miramira8295/Petrelgram/releases/download/v$V/Petrelgram-$V-unsigned.app.hap
     mv $REL.part $REL
@@ -74,6 +93,7 @@ else
     # from source; the release's copies of those libraries are used instead, and only the HAR's ArkTS side is built.
     git -C $IJK fetch -q origin petrelgram
     git -C $IJK checkout -q -f --detach fef466e0a8224e700151bbbfc59261cbdb861142
+    git -C $IJK clean -q -fd   # files the pg.14 patch added on an earlier run
     rm -rf $IJK/ijkplayer/libs $IJK/ijkplayer/build
     git -C $IJK apply $A/scripts/ijkplayer-pg14-window-lifetime.patch
     grep -q "\"version\": \"$IJK_VER\"" $IJK/ijkplayer/oh-package.json5
@@ -131,12 +151,12 @@ s, n = re.subn(r'"externalNativeOptions": \{.*?\n    \},?', "", s, flags=re.S)
 assert n == 1
 open(p, "w", newline="").write(s)
 EOF
-for p in $PATCHES/*.patch; do
+for p in "${SEL[@]}"; do
     git apply $p
 done
 ohpm install --all >/dev/null
 hvigorw --mode module -p product=default -p module=entry@default -p buildMode=release assembleHap --no-daemon
 HAP=$(ls entry/build/default/outputs/default/*-unsigned.hap 2>/dev/null | head -1)
 [ -n "$HAP" ] || HAP=$(ls entry/build/default/outputs/default/*.hap | head -1)
-HOME=$REAL_HOME bash $SIGN "$HAP" $B/apps/petrelgram-signed.hap
-echo "PETRELGRAM-OK $B/apps/petrelgram-signed.hap"
+HOME=$REAL_HOME bash $SIGN "$HAP" $OUT
+echo "PETRELGRAM-OK $OUT"
