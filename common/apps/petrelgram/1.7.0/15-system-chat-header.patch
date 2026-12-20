@@ -1,0 +1,137 @@
+From de8e020686d5bc03bdd0b15d7f8bf16c7173242c Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 19:03:01 +0200
+Subject: [PATCH] petrelgram-15-system-chat-header
+
+---
+ entry/src/main/ets/pages/chat/ChatPage.ets | 86 ++++++++++++++--------
+ 1 file changed, 55 insertions(+), 31 deletions(-)
+
+diff --git a/entry/src/main/ets/pages/chat/ChatPage.ets b/entry/src/main/ets/pages/chat/ChatPage.ets
+index 04ec0ed5..fd522f8d 100644
+--- a/entry/src/main/ets/pages/chat/ChatPage.ets
++++ b/entry/src/main/ets/pages/chat/ChatPage.ets
+@@ -128,7 +128,6 @@ import {
+ } from './AlbumGroupDataSource';
+ import { IReusePool, LengthMetrics, UIUtils } from '@kit.ArkUI';
+ import { ChatPageSurface } from './ChatPageSurface';
+-import { ChatHeader } from './ChatHeader';
+ import { HeaderIdentitySession, ResolvedChatKind } from './HeaderIdentitySession';
+ import {
+   ChatHeaderMenuController, ChatHeaderMenuParams, PANEL_MAIN, createChatHeaderMenuId
+@@ -262,7 +261,10 @@ import { viewerHidesTitleBar } from '../../util/navFullScreen';
+ import { allocChatDestToken, markChatDestHidden, markChatDestShown } from '../../util/chatDestTracker';
+ import { isSystemTopBarReady, restoreViewerSystemBars } from '../../util/systemBarsWindow';
+ import { publishViewerCoversWindow } from '../../util/viewerWindowCover';
+-import { HdsNavDestination } from '@kit.UIDesignKit';
++import { HdsNavDestination, HdsNavDestinationTitleMode, HdsNavigationMenuItemOptions } from '@kit.UIDesignKit';
++import { titleBarStyle } from '../../util/hdsTitleBar';
++import { CHAT_HEADER_BASE_HEIGHT } from '../../util/ChatChromeGeometry';
++import { headerTypingTextOf } from '../../util/typingIndicator';
+ import { navigateToChatProfile, navigateToProfile } from '../../util/profileNav';
+ import { endLinkNav } from '../../util/linkTapGuard';
+ import { copyPlainText } from '../../util/clipboard';
+@@ -8155,34 +8157,9 @@ export struct ChatPage {
+       } else if (this.selection.active || this.selection.previewActive()) {
+         this.selectionBar(true);
+       } else {
+-        ChatHeader({
+-          animationsAllowed: this.contentAnimationsAllowed,
+-          appearanceEpoch: this.appearanceEpoch,
+-          materialEpoch: this.materialEpoch,
+-          onLightBg: this.chromeOnLightBg(),
+-          onDarkBg: this.chromeOnDarkBg(),
+-          appDark: this.appDark,
+-          chromeGlassReady: this.chromeGlassReady,
+-          // B8：上面那 12 个标量 @Param 换成一个控制器引用——ChatHeader 直接
+-          // 持有 header、在自己的 build()/@Builder 里读 @Trace，本页不再算
+-          // titleText/subtitleText 等经 @Param 转手。
+-          header: this.header,
+-          typing: this.typing,
+-          chatId: this.chatId,
+-          menuShow: this.headerMenuShow,
+-          menuAnchorId: this.headerMenuId,
+-          onBack: (): void => { if (!this.handleBackPressed()) { this.goBack(); } },
+-          onMenuTap: (): void => { this.openHeaderMenu(); },
+-          onOpenProfile: (): void => { this.header.openProfile(); },
+-          onResolveIdentity: (): void => { this.header.resolveIdentity(); },
+-          // 顶栏置顶显隐箭头（2026-11-18）：只在真的存在置顶消息时出现，
+-          // 方向跟置顶条当前是否显示走同一个真相源。
+-          pinnedAvailable: this.topCard.pinnedCount > 0,
+-          pinnedBarShown: this.topCard.pinnedVisible(),
+-          pinnedHasUnread: this.topCard.pinnedHasUnread,
+-          titleButtonAvoidRightVp: this.titleButtonAvoidRightVp,
+-          onTogglePinned: (): void => { this.togglePinnedSessionBar(); }
+-        });
++        // The header itself is the HDS title bar (asteroids port, see chatTitleBarOptions); this keeps its height
++        // so the banners and the message list stay where they were.
++        Column().width('100%').height(CHAT_HEADER_BASE_HEIGHT).hitTestBehavior(HitTestMode.None);
+       }
+     }
+     .width('100%')
+@@ -8415,6 +8392,40 @@ export struct ChatPage {
+     });
+   }
+ 
++  private chatSubtitle(): string {
++    if (!this.header.deletedPeer && this.typing.label !== '' && this.header.state !== 'error') {
++      return headerTypingTextOf(this.typing.label);
++    }
++    return this.header.subtitleTextOf();
++  }
++
++  private chatTitleMenu(): Array<HdsNavigationMenuItemOptions> {
++    const items: Array<HdsNavigationMenuItemOptions> = [];
++    if (this.topCard.pinnedCount > 0) {
++      const shown: boolean = this.topCard.pinnedVisible();
++      items.push({ content: {
++        icon: shown ? $r('sys.symbol.chevron_up') : $r('sys.symbol.chevron_down'),
++        label: shown ? $r('app.string.cp_hide_pinned') : $r('app.string.cp_show_pinned'),
++        isEnabled: true,
++        action: (): void => { this.togglePinnedSessionBar(); }
++      } });
++    }
++    items.push({ content: {
++      icon: $r('sys.symbol.person'),
++      label: $r('app.string.cp_profile'),
++      isEnabled: true,
++      action: (): void => { this.header.openProfile(); }
++    } });
++    items.push({ content: {
++      icon: $r('sys.symbol.dot_grid_2x2'),
++      label: $r('app.string.cl_more_actions'),
++      isEnabled: true,
++      componentId: this.headerMenuId,
++      action: (): void => { this.openHeaderMenu(); }
++    } });
++    return items;
++  }
++
+   // Keep navigation, the fullscreen viewer and root events at the page boundary.
+   build() {
+     HdsNavDestination() {
+@@ -8559,7 +8570,20 @@ export struct ChatPage {
+     }
+     // 顶栏（三胶囊 + 话题条 + 置顶/直播横幅）全部自绘在根 Stack 顶部，关闭 HDS 框架标题栏，
+     // 彻底消除横幅高度变化或页面刷新时 HDS Navigation-Measure 销毁重建 ChatHeader 的开销。
+-    .hideTitleBar(true)
++    // System title bar for the chat header (asteroids port): system back button, title and status, menu items
++    // and the system material and press behaviour. Search and multi-select keep their own bars.
++    .hideTitleBar(this.search.mode || this.selection.active || this.selection.previewActive())
++    .titleBar({
++      avoidLayoutSafeArea: true,
++      enableComponentSafeArea: false,
++      style: titleBarStyle(Color.Transparent, $r('app.color.text_primary'), false, true),
++      content: {
++        title: { mainTitle: this.header.titleTextOf(), subTitle: this.chatSubtitle() },
++        backIcon: { action: (): void => { if (!this.handleBackPressed()) { this.goBack(); } } },
++        menu: { value: this.chatTitleMenu() }
++      }
++    })
++    .titleMode(HdsNavDestinationTitleMode.MINI)
+     // 统一背景在 MainScreen 底下；框架默认的目的页底色也必须让位。
+     .backgroundColor(Color.Transparent)
+     .onTouchIntercept((event: TouchEvent): HitTestMode => { return this.interceptKeyboardDismiss(event); })
+-- 
+2.56.1
+

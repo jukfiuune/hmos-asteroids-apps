@@ -50,7 +50,9 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   accent and pressed colours point at the system's `$ohos:color:` tokens; chat bubbles and status colours stay), 11 no
   bottom edge blur by default (system apps blur only under the title bar). 12 plain chat list and contacts (their
   shared panel takes the page colour, as in Messages; cards stay on Settings and option pages). 13 the chat list's ⋯ menu drawn like the chat page's (icon rows, opened
-  from the button with promptAction.openMenu), 14 glass controls no longer drift with the finger while held. 10 also
+  from the button with promptAction.openMenu), 14 glass controls no longer drift with the finger while held. 15 the chat header is the HDS title bar (system back
+  button, title with status or typing, menu items for pinned, profile and the chat menu; no avatar, mute bell or emoji
+  status, which the bar has no slot for; search and multi-select keep their own bars). 10 also
   maps the bubbles (outgoing in the system accent with white text) and ~200 hard-coded blues, reds, greens, orange and
   grey in the code to system colours (spots that need a string, e.g. web pages and colour maths, keep their hex). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
   `petrelgram-<version>-clean<numbers>-signed.hap` beside the full-patch `petrelgram-signed.hap`; the user's clean
