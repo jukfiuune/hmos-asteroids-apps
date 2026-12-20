@@ -1,0 +1,23 @@
+diff --git a/entry/src/main/ets/pages/main/MainScreen.ets b/entry/src/main/ets/pages/main/MainScreen.ets
+index 22402d15..34d92c61 100644
+--- a/entry/src/main/ets/pages/main/MainScreen.ets
++++ b/entry/src/main/ets/pages/main/MainScreen.ets
+@@ -1263,7 +1263,9 @@ export struct MainScreen {
+       }))
+       .scrollable(false)
+       .onTabBarClick((_index: number): void => { navigationHaptics.play('dock'); })
+-      .animationDuration(powerAnimationDuration(KEY_POWER_SMOOTH_TRANSITIONS, DOCK_SWITCH_DURATION))
++      // Pages swap at once, as in the system apps; the 240 ms slide between tabs is gone (asteroids port). The dock's
++      // selection still glides (the animateTo around this.tab).
++      .animationDuration(0)
+       .onAnimationStart((_currentIndex: number, targetIndex: number) => {
+         const target: number = logicalTabIndex(targetIndex, this.showContactsTab);
+         if (this.tab !== target) {
+@@ -1332,6 +1334,7 @@ export struct MainScreen {
+           barVisible: this.dockVisible()
+         }))
+         .scrollable(false)
++        .animationDuration(0)
+         .onTabBarClick((index: number): void => {
+           navigationHaptics.play('dock');
+           this.select(logicalTabIndex(index, this.showContactsTab));

@@ -1,0 +1,13 @@
+diff --git a/entry/src/main/ets/pages/chatlist/ChatListPage.ets b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
+index 90efad94..8e08c662 100644
+--- a/entry/src/main/ets/pages/chatlist/ChatListPage.ets
++++ b/entry/src/main/ets/pages/chatlist/ChatListPage.ets
+@@ -1343,7 +1343,7 @@ export struct ChatListPage {
+       Column() {
+         Text($r('app.string.app_name'))
+           .id('homeMainTitle')
+-          .fontSize(25)
++          .fontSize(0) // the "Petrel" title is hidden (asteroids port)
+           .fontWeight(FontWeight.Bold)
+           .fontColor(this.accent())
+           .maxLines(1)
