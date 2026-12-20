@@ -1,16 +1,16 @@
-From d30a346567200949bf12caf08c1f1f3da7fc66c0 Mon Sep 17 00:00:00 2001
+From 0334a1a1973555b81e83eaec19cc0fa7548ef712 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 19:03:01 +0200
 Subject: [PATCH] petrelgram-15-system-chat-header
 
 ---
- entry/src/main/ets/pages/chat/ChatPage.ets  | 97 ++++++++++++++-------
- entry/src/main/ets/store/AppSettings.ets    |  4 +-
- entry/src/main/ets/util/edgeBlurSetting.ets |  2 +-
- 3 files changed, 69 insertions(+), 34 deletions(-)
+ entry/src/main/ets/pages/chat/ChatPage.ets  | 130 +++++++++++++++-----
+ entry/src/main/ets/store/AppSettings.ets    |   4 +-
+ entry/src/main/ets/util/edgeBlurSetting.ets |   2 +-
+ 3 files changed, 102 insertions(+), 34 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/ChatPage.ets b/entry/src/main/ets/pages/chat/ChatPage.ets
-index 04ec0ed5..ff297a46 100644
+index 04ec0ed5..b3e078e0 100644
 --- a/entry/src/main/ets/pages/chat/ChatPage.ets
 +++ b/entry/src/main/ets/pages/chat/ChatPage.ets
 @@ -128,7 +128,6 @@ import {
@@ -71,16 +71,13 @@ index 04ec0ed5..ff297a46 100644
        }
      }
      .width('100%')
-@@ -8415,6 +8392,48 @@ export struct ChatPage {
+@@ -8415,6 +8392,79 @@ export struct ChatPage {
      });
    }
  
-+  // The bar's blur without the immersive-light material: on this device that material draws a stray cyan glow
-+  // on the back button (asteroids port).
++  // The bar's blur and the system material (liquid-glass buttons), as on upstream's other HDS bars.
 +  private chatTitleBarStyle(): TitleBarStyleOptions {
-+    const style: TitleBarStyleOptions = titleBarStyle(Color.Transparent, $r('app.color.text_primary'), true, true);
-+    style.systemMaterialEffect = undefined;
-+    return style;
++    return titleBarStyle(Color.Transparent, $r('app.color.text_primary'), true, true);
 +  }
 +
 +  private chatSubtitle(): string {
@@ -88,6 +85,46 @@ index 04ec0ed5..ff297a46 100644
 +      return headerTypingTextOf(this.typing.label);
 +    }
 +    return this.header.subtitleTextOf();
++  }
++
++  @Builder
++  chatTitleStack() {
++    // Full-width, left-aligned row that passes touches through; only the avatar-and-title block is tappable,
++    // so the back button and menu items underneath still get their taps.
++    Row() {
++      Row({ space: 10 }) {
++        AvatarView({
++          avatarPath: this.header.avatarPath,
++          animPath: '',
++          initials: this.header.initials,
++          colorSeed: this.chatId,
++          avatarSize: 38,
++          savedMessages: this.header.isSavedMessages()
++        });
++        Column({ space: 1 }) {
++          Text(this.header.titleTextOf())
++            .fontSize(17).fontWeight(FontWeight.Bold).fontColor($r('app.color.text_primary'))
++            .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis });
++          if (this.chatSubtitle() !== '') {
++            Text(this.chatSubtitle())
++              .fontSize(12).fontColor($r('app.color.text_secondary'))
++              .maxLines(1).textOverflow({ overflow: TextOverflow.Ellipsis });
++          }
++        }
++        .layoutWeight(1)
++        .alignItems(HorizontalAlign.Start);
++      }
++      .layoutWeight(1)
++      .height(48)
++      .alignItems(VerticalAlign.Center)
++      .onClick((): void => { this.header.openProfile(); });
++    }
++    .width('100%')
++    .height(56)
++    .padding({ left: 64, right: 12 + 52 * (this.topCard.pinnedCount > 0 ? 2 : 1) })
++    .justifyContent(FlexAlign.Start)
++    .alignItems(VerticalAlign.Center)
++    .hitTestBehavior(HitTestMode.Transparent);
 +  }
 +
 +  private chatTitleMenu(): Array<HdsNavigationMenuItemOptions> {
@@ -102,12 +139,6 @@ index 04ec0ed5..ff297a46 100644
 +      } });
 +    }
 +    items.push({ content: {
-+      icon: $r('sys.symbol.person'),
-+      label: $r('app.string.cp_profile'),
-+      isEnabled: true,
-+      action: (): void => { this.header.openProfile(); }
-+    } });
-+    items.push({ content: {
 +      icon: $r('sys.symbol.dot_grid_2x2'),
 +      label: $r('app.string.cl_more_actions'),
 +      isEnabled: true,
@@ -120,7 +151,7 @@ index 04ec0ed5..ff297a46 100644
    // Keep navigation, the fullscreen viewer and root events at the page boundary.
    build() {
      HdsNavDestination() {
-@@ -8559,11 +8578,25 @@ export struct ChatPage {
+@@ -8559,11 +8609,27 @@ export struct ChatPage {
      }
      // 顶栏（三胶囊 + 话题条 + 置顶/直播横幅）全部自绘在根 Stack 顶部，关闭 HDS 框架标题栏，
      // 彻底消除横幅高度变化或页面刷新时 HDS Navigation-Measure 销毁重建 ChatHeader 的开销。
@@ -134,7 +165,9 @@ index 04ec0ed5..ff297a46 100644
 +      // Scroll effect on, bound to the message list below: that is how the HDS bar draws its blur.
 +      style: this.chatTitleBarStyle(),
 +      content: {
-+        title: { mainTitle: this.header.titleTextOf(), subTitle: this.chatSubtitle() },
++        // Avatar, name and status as one tappable title, as in the system Messages app.
++        title: { mainTitle: '' },
++        stackBuilder: (): void => { this.chatTitleStack(); },
 +        backIcon: { action: (): void => { if (!this.handleBackPressed()) { this.goBack(); } } },
 +        menu: { value: this.chatTitleMenu() }
 +      }

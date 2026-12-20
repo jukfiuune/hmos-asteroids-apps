@@ -1,12 +1,12 @@
-From 864854216d4a0b02b1c6147fcc94531771588188 Mon Sep 17 00:00:00 2001
+From b05a7c548ce9e593b53b91d64d20398bc253fa3a Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 12:00:59 +0200
 Subject: [PATCH] petrelgram-06-forum-views
 
 ---
  .../main/ets/pages/chat/ForumTopicsPage.ets   | 208 +++++++-------
- .../ets/pages/chatlist/ForumSplitView.ets     | 261 +++++++++++-------
- 2 files changed, 271 insertions(+), 198 deletions(-)
+ .../ets/pages/chatlist/ForumSplitView.ets     | 259 +++++++++++-------
+ 2 files changed, 269 insertions(+), 198 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/ForumTopicsPage.ets b/entry/src/main/ets/pages/chat/ForumTopicsPage.ets
 index 24434acf..2d5a98d9 100644
@@ -295,7 +295,7 @@ index 24434acf..2d5a98d9 100644
      .onReady((ctx: NavDestinationContext): void => {
        this.navStack = ctx.pathStack;
 diff --git a/entry/src/main/ets/pages/chatlist/ForumSplitView.ets b/entry/src/main/ets/pages/chatlist/ForumSplitView.ets
-index 8cc45d27..0d8cbf26 100644
+index 8cc45d27..959f30b4 100644
 --- a/entry/src/main/ets/pages/chatlist/ForumSplitView.ets
 +++ b/entry/src/main/ets/pages/chatlist/ForumSplitView.ets
 @@ -26,11 +26,13 @@ import { AvatarView } from './AvatarView';
@@ -314,7 +314,7 @@ index 8cc45d27..0d8cbf26 100644
  import { str } from '../../util/strings';
  import { logE } from '../../util/log';
  
-@@ -194,17 +196,32 @@ export struct ForumTopHeaderBar {
+@@ -194,17 +196,31 @@ export struct ForumTopHeaderBar {
      }
    }
  
@@ -324,12 +324,11 @@ index 8cc45d27..0d8cbf26 100644
 +  // in their own glass shape, as inside a group chat, instead of sitting bare on the bar (asteroids port).
 +  @Styles
 +  glassChrome() {
-+    .backgroundColor(plainGlassFill($r('app.color.surface')))
-+    .shadow({ radius: this.appDark ? 0 : 4, color: this.appDark ? '#00000000' : '#12000000', offsetX: 0, offsetY: this.appDark ? 0 : 1 })
-+    .backdropBlur(plainBackdropBlur('bar'))
-+    .visualEffect(hdsVisualEffect('bar', !this.appDark))
-+    .border(chromeOutline(this.appDark))
-+    .clip(this.appDark)
++    // Round buttons on the system component material with the system click effect, like the chat header's
++    // HDS title bar buttons.
++    .backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
++    .clickEffect({ level: ClickEffectLevel.LIGHT })
++    .clip(true)
 +  }
 +
    build() {
@@ -348,7 +347,7 @@ index 8cc45d27..0d8cbf26 100644
          .onClick((): void => {
            if (this.searching) {
              this.searching = false;
-@@ -226,9 +243,9 @@ export struct ForumTopHeaderBar {
+@@ -226,9 +242,9 @@ export struct ForumTopHeaderBar {
              });
          } else {
            // 群头像 + 群标题 + 静音图标 + 成员数副标题（点击进入群资料页）
@@ -360,7 +359,7 @@ index 8cc45d27..0d8cbf26 100644
                avatarPath: this.chatAvatarPath,
                initials: this.chatInitials,
                colorSeed: this.chatId,
-@@ -237,8 +254,8 @@ export struct ForumTopHeaderBar {
+@@ -237,8 +253,8 @@ export struct ForumTopHeaderBar {
              Column({ space: 2 }) {
                Row({ space: 4 }) {
                  Text(this.chatTitle)
@@ -371,18 +370,17 @@ index 8cc45d27..0d8cbf26 100644
                    .fontColor(COLOR_TEXT_PRIMARY)
                    .maxLines(1)
                    .textOverflow({ overflow: TextOverflow.Ellipsis })
-@@ -265,6 +282,10 @@ export struct ForumTopHeaderBar {
+@@ -265,6 +281,9 @@ export struct ForumTopHeaderBar {
              .layoutWeight(1);
            }
            .layoutWeight(1)
 +          .height(42)
 +          .padding({ left: 4, right: 12 })
-+          .borderRadius(21)
-+          .glassChrome()
++          // Plain avatar and title, as in the chat header (no capsule behind them).
            .alignItems(VerticalAlign.Center)
            .onClick((): void => {
              if (this.chatId !== 0) {
-@@ -279,8 +300,9 @@ export struct ForumTopHeaderBar {
+@@ -279,8 +298,9 @@ export struct ForumTopHeaderBar {
              .fontSize(21)
              .fontColor([COLOR_TEXT_PRIMARY]);
          }
@@ -393,7 +391,7 @@ index 8cc45d27..0d8cbf26 100644
          .onClick((): void => {
            if (this.searching) {
              this.searching = false;
-@@ -291,15 +313,16 @@ export struct ForumTopHeaderBar {
+@@ -291,15 +311,16 @@ export struct ForumTopHeaderBar {
            }
          });
  
@@ -416,7 +414,7 @@ index 8cc45d27..0d8cbf26 100644
          .bindMenu(this.headerMoreMenu(), { systemMaterial: overlayMaterial('menu') });
        }
      }
-@@ -542,8 +565,8 @@ export struct ForumSplitView {
+@@ -542,8 +563,8 @@ export struct ForumSplitView {
        title: $r('app.string.ft_delete_topic'),
        message: str('ft_delete_confirm', row.name),
        buttons: [
@@ -427,7 +425,7 @@ index 8cc45d27..0d8cbf26 100644
        ]
      }).then((result): void => {
        if (result.index !== 1) {
-@@ -557,40 +580,28 @@ export struct ForumSplitView {
+@@ -557,40 +578,28 @@ export struct ForumSplitView {
      }).catch((): void => {});
    }
  
@@ -488,7 +486,7 @@ index 8cc45d27..0d8cbf26 100644
    }
  
    private createTopic(name: string): void {
-@@ -619,6 +630,45 @@ export struct ForumSplitView {
+@@ -619,6 +628,45 @@ export struct ForumSplitView {
      });
    }
  
@@ -534,7 +532,7 @@ index 8cc45d27..0d8cbf26 100644
    build() {
      Column() {
        if (this.loadState === 'loading' && this.rows.length === 0) {
-@@ -639,6 +689,8 @@ export struct ForumSplitView {
+@@ -639,6 +687,8 @@ export struct ForumSplitView {
            LazyForEach(this.rowsData, (row: ForumTopicRow) => {
              ListItem() {
                ForumSplitTopicRow({
@@ -543,7 +541,7 @@ index 8cc45d27..0d8cbf26 100644
                  name: row.name,
                  iconColor: row.iconColor,
                  iconCustomEmojiPath: row.iconCustomEmojiPath ?? '',
-@@ -656,9 +708,7 @@ export struct ForumSplitView {
+@@ -656,9 +706,7 @@ export struct ForumSplitView {
                  nowSec: this.nowSec
                });
              }
@@ -554,7 +552,7 @@ index 8cc45d27..0d8cbf26 100644
            }, (row: ForumTopicRow, index: number): string =>
              guardKey(this.rowsData.keyTableId, index, `${this.topicsStore.getChatId()}_${forumTopicRowKey(row)}`));
          }
-@@ -672,52 +722,24 @@ export struct ForumSplitView {
+@@ -672,52 +720,24 @@ export struct ForumSplitView {
          .translate({ y: this.topicsSwitchOffsetY });
        }
  
@@ -620,7 +618,7 @@ index 8cc45d27..0d8cbf26 100644
      .shadow({ radius: 14, color: '#14000000', offsetX: -3, offsetY: 0 })
      .enabled(this.drawerOpen)
      .hitTestBehavior(this.drawerOpen ? HitTestMode.Default : HitTestMode.None)
-@@ -741,6 +763,10 @@ export struct ForumSplitView {
+@@ -741,6 +761,10 @@ export struct ForumSplitView {
  @Reusable
  @Component
  export struct ForumSplitTopicRow {
@@ -631,7 +629,7 @@ index 8cc45d27..0d8cbf26 100644
    @Prop name: string = '';
    @Prop iconColor: string = '#6FB9F0';
    @Prop iconCustomEmojiPath: string = '';
-@@ -757,6 +783,38 @@ export struct ForumSplitTopicRow {
+@@ -757,6 +781,38 @@ export struct ForumSplitTopicRow {
    @Prop topicMuted: boolean = false;
    @Prop nowSec: number = 0;
  
@@ -670,7 +668,7 @@ index 8cc45d27..0d8cbf26 100644
    @Builder
    topicIcon() {
      if (this.iconCustomEmojiPath !== '') {
-@@ -907,7 +965,22 @@ export struct ForumSplitTopicRow {
+@@ -907,7 +963,22 @@ export struct ForumSplitTopicRow {
      }
      .width('100%')
      .padding({ left: 14, right: 14, top: 11, bottom: 11 })

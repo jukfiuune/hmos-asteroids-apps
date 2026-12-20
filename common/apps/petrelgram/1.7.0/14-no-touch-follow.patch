@@ -1,4 +1,4 @@
-From 64d1b93bb7b13df0c749b48bf7620be499c7e07b Mon Sep 17 00:00:00 2001
+From 15234c9fda02734fc140c329fddcc3c94e18be3a Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 18:57:14 +0200
 Subject: [PATCH] petrelgram-14-no-touch-follow
@@ -10,11 +10,11 @@ Subject: [PATCH] petrelgram-14-no-touch-follow
  entry/src/main/ets/pages/chatlist/TopGlassAction.ets | 6 +++---
  entry/src/main/ets/pages/main/PressFollowBox.ets     | 4 +++-
  entry/src/main/ets/pages/music/MusicCenterTopBar.ets | 5 +++--
- entry/src/main/ets/util/mouseInteraction.ets         | 3 +++
- 7 files changed, 21 insertions(+), 14 deletions(-)
+ entry/src/main/ets/util/mouseInteraction.ets         | 5 +++++
+ 7 files changed, 23 insertions(+), 14 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/ChatComposerInput.ets b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
-index 8f7ae5ba..545409c6 100644
+index 8f7ae5ba..82e96136 100644
 --- a/entry/src/main/ets/pages/chat/ChatComposerInput.ets
 +++ b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
 @@ -22,7 +22,7 @@ import { NativeGlassHost } from './NativeGlassHost';
@@ -22,7 +22,7 @@ index 8f7ae5ba..545409c6 100644
  import { CommandSuggestionState } from './ComposerSuggestionState';
  import { VoiceRecordingState } from './VoiceRecordingState';
 -import { shouldSuppressTouchFollow } from '../../util/mouseInteraction';
-+import { shouldSuppressTouchFollow, TOUCH_FOLLOW_RATIO } from '../../util/mouseInteraction';
++import { shouldSuppressTouchFollow, COMPOSER_FOLLOW_RATIO } from '../../util/mouseInteraction';
  import {
    ComposerKeyIntent, KEY_V, resolveComposerKeyIntent
  } from '../../util/desktopShortcuts';
@@ -32,8 +32,8 @@ index 8f7ae5ba..545409c6 100644
        }
 -      const dx: number = rawDX * 0.18;
 -      const dy: number = rawDY * 0.18;
-+      const dx: number = rawDX * TOUCH_FOLLOW_RATIO;
-+      const dy: number = rawDY * TOUCH_FOLLOW_RATIO;
++      const dx: number = rawDX * COMPOSER_FOLLOW_RATIO;
++      const dy: number = rawDY * COMPOSER_FOLLOW_RATIO;
        this.grabDX = dx > 3 ? 3 : (dx < -3 ? -3 : dx);
        this.grabDY = dy > 3 ? 3 : (dy < -3 ? -3 : dy);
        return;
@@ -148,15 +148,17 @@ index 68565c57..fdd7ee3c 100644
        this.grabDY = dy > 3 ? 3 : (dy < -3 ? -3 : dy);
        return;
 diff --git a/entry/src/main/ets/util/mouseInteraction.ets b/entry/src/main/ets/util/mouseInteraction.ets
-index 1fef2d02..95842c05 100644
+index 1fef2d02..4d1f7e92 100644
 --- a/entry/src/main/ets/util/mouseInteraction.ets
 +++ b/entry/src/main/ets/util/mouseInteraction.ets
-@@ -9,6 +9,9 @@ export function isRightClickContextTrigger(
+@@ -9,6 +9,11 @@ export function isRightClickContextTrigger(
    return isRightButton && isReleaseAction;
  }
  
-+// Glass controls no longer drift with the finger while held (asteroids port): system components do not do this.
-+export const TOUCH_FOLLOW_RATIO: number = 0;
++// The message box no longer drifts with the finger while held (asteroids port); round glass buttons keep the
++// upstream nudge, as the system Messages app's title-bar buttons do.
++export const TOUCH_FOLLOW_RATIO: number = 0.18;
++export const COMPOSER_FOLLOW_RATIO: number = 0;
 +
  export function shouldSuppressTouchFollow(isMouseSource: boolean): boolean {
    return isMouseSource;

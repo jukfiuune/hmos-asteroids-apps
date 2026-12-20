@@ -1,4 +1,4 @@
-From 7ff400ed1cb23437d7d9fb4c4067ae7bfd2c57d6 Mon Sep 17 00:00:00 2001
+From ebd6d1fcf5ba114ae17008316f8b02f50f6bb879 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 18:36:39 +0200
 Subject: [PATCH] petrelgram-11-no-bottom-edge-blur
