@@ -71,7 +71,8 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   buttons, as the chat header): Home's title with the sync status as subtitle and search and ⋯ as its buttons (it
   steps aside for the archive pane and an open forum, which draw their own headers), Contacts' title with add-contact
   and recent-calls, Calls' title and count with Refresh and Clear in place of its ⋯ menu; the bar lays out over the
-  content, so the lists start at the top of the screen and run under it. Where no system component exists (the mic
+  content, so the lists start at the top of the screen and run under it; every system title bar (Settings, Profile,
+  settings sub-pages, profiles, forum topics) now uses the glass buttons too, so all title-bar buttons match. Where no system component exists (the mic
   button by the message box, scroll-to-bottom, the forum bar, the dock's music ball) upstream's Toggle-hosted glass
   stays, now with the system defaults for round buttons (REGULAR thickness, default light colour and shadow) instead
   of upstream's thinner style, white light and no shadow. Also in 10: the chat list's swipe actions use the system accent, grey and
