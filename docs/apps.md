@@ -53,11 +53,14 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   from the button with promptAction.openMenu), 14 glass controls no longer drift with the finger while held. 15 the chat header is the HDS title bar (system back
   button, title with status or typing, menu items for pinned, profile and the chat menu; no avatar, mute bell or emoji
   status, which the bar has no slot for; search and multi-select keep their own bars; the bar's blur needs its
-  scroll effect bound to the message list, and the chat page's top edge fade now follows the global setting). 16 the system title bar on Archive, direct-message topics, both
+  scroll effect bound to the message list, and the chat page's top edge fade now follows the global setting; the immersive-light material is left off the
+  bar because here it draws a stray cyan glow on the back button). 16 the system title bar on Archive, direct-message topics, both
   profile pages (over the photo) and 17 settings-style router pages (through HdsSubPage, which now builds its one
   action itself as HdsSubDestination does, with a MINI title and a back button); Calls, global search, Music Center and the viewers keep their own. 17 no
   material settings: the Material tab is gone and the app always uses the system material at standard thickness with
-  adaptive light. 10 also
+  adaptive light. 18 the chat page's floating controls and bars (input bar, attach/mic buttons, scroll-to-bottom,
+  pinned and topic bars, search and selection bars, suggestions) use the system component material
+  (`BlurStyle.COMPONENT_THICK`) and click effect instead of upstream's Toggle-as-canvas glass. 10 also
   maps the bubbles (outgoing in the system accent with white text) and ~200 hard-coded blues, reds, greens, orange and
   grey in the code to system colours (spots that need a string, e.g. web pages and colour maths, keep their hex). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
   `petrelgram-<version>-clean<numbers>-signed.hap` beside the full-patch `petrelgram-signed.hap`; the user's clean

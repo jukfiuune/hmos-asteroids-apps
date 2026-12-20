@@ -1,0 +1,171 @@
+From c23c6459ccb5eed7f9ac0e0d4b4a2854e542e389 Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 19:30:51 +0200
+Subject: [PATCH] petrelgram-18-system-chat-surfaces
+
+---
+ .../main/ets/pages/chat/ChatComposerInput.ets | 23 ++++++++-----------
+ .../ets/pages/chat/ComposerSendButton.ets     |  4 ++--
+ .../main/ets/pages/chat/NativeGlassHost.ets   |  9 +++++---
+ .../ets/pages/chat/SystemGlassSurface.ets     | 10 ++++----
+ .../main/ets/util/systemMaterialSetting.ets   |  6 +++++
+ 5 files changed, 28 insertions(+), 24 deletions(-)
+
+diff --git a/entry/src/main/ets/pages/chat/ChatComposerInput.ets b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
+index 545409c6..aa2f2ad2 100644
+--- a/entry/src/main/ets/pages/chat/ChatComposerInput.ets
++++ b/entry/src/main/ets/pages/chat/ChatComposerInput.ets
+@@ -456,8 +456,10 @@ export struct ChatComposerInput {
+   //
+   // 材质不可用（低于 API 26、设备自报不支持、用户把厚度调到「关闭」）时退回原来的
+   // 自绘玻璃：plainGlassFill + plainBackdropBlur，观感与上一版一致。
++  // No Toggle-as-canvas glass (asteroids port): the bar uses plain system-coloured surfaces and the system's own
++  // click effect instead of a hand-made glass layer.
+   private glassHostOn(): boolean {
+-    return this.chromeGlassReady !== false && systemMaterialState.chatEnabled && immersiveMaterialAvailable();
++    return false;
+   }
+ 
+   // 按下的那一刻记原点，之后每次 Move 只算与原点之差：手指来回拖时元素是黏在
+@@ -725,10 +727,8 @@ export struct ChatComposerInput {
+         .borderRadius(23)
+         .alignSelf(ItemAlign.End)
+         .margin({ bottom: 1 })
+-        .backgroundColor(this.glassHostOn() ? Color.Transparent : chatPlainFill(systemMaterialState.level))
+-        .visualEffect(hdsVisualEffect('control', !this.appDark))
+-        // 玻璃模式去掉自绘描边：画布比内容小几像素，这圈 1px 白线会露在玻璃下面变成一条横线。
+-        .border(this.glassHostOn() ? { width: 0 } : chromeOutline(this.appDark))
++        .backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
++        .clickEffect({ level: ClickEffectLevel.LIGHT })
+         .clip(true)
+         // 附件钮：按住拖动时跟着手指走。
+         .translate({ x: this.grabSlot === 0 ? this.grabDX : 0, y: this.grabSlot === 0 ? this.grabDY : 0 })
+@@ -1147,13 +1147,8 @@ export struct ChatComposerInput {
+         })
+       }
+       .layoutWeight(1)
+-      .backgroundColor(this.glassHostOn() ? Color.Transparent : chatPlainFill(systemMaterialState.level))
++      .backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+       .borderRadius(24)
+-      // 'card' 档：给点光源、不给按压阴影——整块面板跟着手指变形很怪，
+-      // 这条判据在 overlayMaterial.interactionBase 里，和材质那条路共用。
+-      .visualEffect(hdsVisualEffect('card', !this.appDark))
+-      // 同上：玻璃模式不要自绘描边，否则玻璃底边外会多一条 1px 白线。
+-      .border(this.glassHostOn() ? { width: 0 } : chromeOutline(this.appDark))
+       .clip(true)
+       // 输入胶囊：同样是按住拖动跟手。只位移、不缩放（见上方 trackGrab 注释）。
+       .translate({ x: this.grabSlot === 1 ? this.grabDX : 0, y: this.grabSlot === 1 ? this.grabDY : 0 })
+@@ -1181,9 +1176,9 @@ export struct ChatComposerInput {
+         .borderRadius(23)
+         .alignSelf(ItemAlign.End)
+         .margin({ bottom: 1 })
+-        .backgroundColor(this.glassHostOn() ? Color.Transparent : chatPlainFill(systemMaterialState.level))
+-        .visualEffect(hdsVisualEffect('control', !this.appDark))
+-        .border(this.glassHostOn() ? { width: 0 } : chromeOutline(this.appDark))
++        // The send state draws its own accent circle; the mic sits on the same grey as the attach button.
++        .backgroundBlurStyle(this.canSendText() ? BlurStyle.NONE : BlurStyle.COMPONENT_THICK)
++        .clickEffect({ level: ClickEffectLevel.LIGHT })
+         .clip(true)
+         .hoverEffect(HoverEffect.Highlight)
+         .translate({ x: this.grabSlot === 3 ? this.grabDX : 0, y: this.grabSlot === 3 ? this.grabDY : 0 })
+diff --git a/entry/src/main/ets/pages/chat/ComposerSendButton.ets b/entry/src/main/ets/pages/chat/ComposerSendButton.ets
+index e5b62db4..23d14a4f 100644
+--- a/entry/src/main/ets/pages/chat/ComposerSendButton.ets
++++ b/entry/src/main/ets/pages/chat/ComposerSendButton.ets
+@@ -81,10 +81,10 @@ export struct ComposerSendButton {
+             // 和外层已有的 opacity+scale 转场叠在一起。
+             // As in the system Messages app: a white arrow on a filled accent circle (asteroids port).
+             Stack() {
+-              Circle().width(36).height(36).fill(this.accentColor);
++              Circle().width(46).height(46).fill(this.accentColor);
+               SymbolGlyph($r('sys.symbol.arrow_up')).fontSize(20).fontColor([Color.White])
+                 .symbolEffect(new BounceSymbolEffect(EffectScope.WHOLE, EffectDirection.UP), true);
+-            }.width(36).height(36);
++            }.width(46).height(46);
+           }
+         }
+         .width(46).height(46).borderRadius(23)
+diff --git a/entry/src/main/ets/pages/chat/NativeGlassHost.ets b/entry/src/main/ets/pages/chat/NativeGlassHost.ets
+index 8c9b987a..c492d398 100644
+--- a/entry/src/main/ets/pages/chat/NativeGlassHost.ets
++++ b/entry/src/main/ets/pages/chat/NativeGlassHost.ets
+@@ -13,10 +13,13 @@
+ //
+ // 尺寸一律用调用方量出来的绝对 vp，不用 '100%'（百分比在这一层解析不可靠，实测会偏）。
+ import { immersiveMaterialAvailable, materialFeedbackOn, materialOff, OverlaySurface } from '../../util/overlayMaterial';
+-import { chatPlainFill, systemMaterialState } from '../../util/systemMaterialSetting';
++import { chatPlainFill, systemMaterialState, systemSurfaceFill } from '../../util/systemMaterialSetting';
+ import { materialModifierWhen } from '../../util/materialModifier';
+ import { MaterialEpochSource, materialEpochSource } from '../../util/materialEpoch';
+ 
++// Always the plain system surface (asteroids port); the Toggle-glass branches below are kept but unused.
++const PLAIN_SYSTEM_SURFACE: boolean = true;
++
+ @ComponentV2
+ export struct NativeGlassHost {
+   // 只有「明确不该有玻璃」的场合才传 false（骨架屏占位这类）。默认 true = 走系统材质。
+@@ -67,10 +70,10 @@ export struct NativeGlassHost {
+ 
+   build() {
+     Stack() {
+-      if (!this.effectsEnabled) {
++      if (PLAIN_SYSTEM_SURFACE || !this.effectsEnabled) {
+         Row()
+           .width(this.hostWidth).height(this.hostHeight).borderRadius(this.hostRadius)
+-          .backgroundColor(chatPlainFill(systemMaterialState.level))
++          .backgroundBlurStyle(BlurStyle.COMPONENT_THICK)
+           .focusable(false)
+           .hitTestBehavior(this.tapHost ? HitTestMode.Default : HitTestMode.None)
+           .onClick((): void => { if (this.tapHost) { this.onHostTap(); } })
+diff --git a/entry/src/main/ets/pages/chat/SystemGlassSurface.ets b/entry/src/main/ets/pages/chat/SystemGlassSurface.ets
+index 8a7cbb7c..13132256 100644
+--- a/entry/src/main/ets/pages/chat/SystemGlassSurface.ets
++++ b/entry/src/main/ets/pages/chat/SystemGlassSurface.ets
+@@ -23,7 +23,7 @@
+ // 内容外包一层 Stack，将内边距计入测量。旧材质画布仍在下一层，不能参与这次测量。
+ 
+ import { OverlaySurface } from '../../util/overlayMaterial';
+-import { chatPlainFill, systemMaterialState } from '../../util/systemMaterialSetting';
++import { chatPlainFill, systemMaterialState, systemSurfaceFill } from '../../util/systemMaterialSetting';
+ import { NativeGlassHost } from './NativeGlassHost';
+ 
+ @ComponentV2
+@@ -77,7 +77,8 @@ export struct SystemGlassSurface {
+ 
+   build() {
+     Stack({ alignContent: Alignment.TopStart }) {
+-      if (this.showBackdrop && this.effectsEnabled && this.glassOn()) {
++      // Plain system surface instead of the Toggle glass (asteroids port).
++      if (false && this.showBackdrop && this.effectsEnabled && this.glassOn()) {
+         NativeGlassHost({
+           effectsEnabled: this.effectsEnabled,
+           hostWidth: this.w(),
+@@ -110,9 +111,8 @@ export struct SystemGlassSurface {
+     }
+     .width(this.fill ? '100%' : (this.fixedWidth > 0 ? this.fixedWidth : 'auto'))
+     .height(this.fill ? '100%' : (this.fixedHeight > 0 ? this.fixedHeight : 'auto'))
+-    .backgroundColor(this.showBackdrop && !this.effectsEnabled
+-      ? chatPlainFill(systemMaterialState.level) : Color.Transparent)
++    .backgroundBlurStyle(this.showBackdrop ? BlurStyle.COMPONENT_THICK : BlurStyle.NONE)
+     .borderRadius(this.radius)
+-    .border({ width: this.showBackdrop && !this.effectsEnabled && this.plainOutline ? 0.5 : 0, color: $r('app.color.divider') });
++    .border({ width: 0 });
+   }
+ }
+diff --git a/entry/src/main/ets/util/systemMaterialSetting.ets b/entry/src/main/ets/util/systemMaterialSetting.ets
+index 2edd50dc..d9cb1327 100644
+--- a/entry/src/main/ets/util/systemMaterialSetting.ets
++++ b/entry/src/main/ets/util/systemMaterialSetting.ets
+@@ -55,3 +55,9 @@ export function systemMaterialThickness(): number {
+   const level: number = normalizeSystemMaterial(AppStorage.get<number>(KEY_SYSTEM_MATERIAL) ?? SYSTEM_MATERIAL_DEFAULT);
+   return level === SYSTEM_MATERIAL_APP_DEFAULT ? THICKNESS_DEFAULT : level;
+ }
++
++// Plain system-coloured surface for the chat page's floating controls and bars (asteroids port). Replaces the
++// Toggle-as-canvas glass: small controls on the system component grey, larger panels on the list-card colour.
++export function systemSurfaceFill(surface: string): ResourceColor {
++  return surface === 'control' ? $r('sys.color.comp_background_list_card') : $r('sys.color.comp_background_list_card');
++}
+-- 
+2.56.1
+

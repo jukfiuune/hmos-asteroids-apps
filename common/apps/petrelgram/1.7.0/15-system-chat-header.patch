@@ -1,16 +1,16 @@
-From 9a4817a7a8ac982db257cca93d2ac200f1960e8c Mon Sep 17 00:00:00 2001
+From d30a346567200949bf12caf08c1f1f3da7fc66c0 Mon Sep 17 00:00:00 2001
 From: asteroids <asteroids@localhost>
 Date: Sun, 20 Dec 2026 19:03:01 +0200
 Subject: [PATCH] petrelgram-15-system-chat-header
 
 ---
- entry/src/main/ets/pages/chat/ChatPage.ets  | 89 +++++++++++++--------
+ entry/src/main/ets/pages/chat/ChatPage.ets  | 97 ++++++++++++++-------
  entry/src/main/ets/store/AppSettings.ets    |  4 +-
  entry/src/main/ets/util/edgeBlurSetting.ets |  2 +-
- 3 files changed, 61 insertions(+), 34 deletions(-)
+ 3 files changed, 69 insertions(+), 34 deletions(-)
 
 diff --git a/entry/src/main/ets/pages/chat/ChatPage.ets b/entry/src/main/ets/pages/chat/ChatPage.ets
-index 04ec0ed5..fda47e5b 100644
+index 04ec0ed5..ff297a46 100644
 --- a/entry/src/main/ets/pages/chat/ChatPage.ets
 +++ b/entry/src/main/ets/pages/chat/ChatPage.ets
 @@ -128,7 +128,6 @@ import {
@@ -26,7 +26,7 @@ index 04ec0ed5..fda47e5b 100644
  import { isSystemTopBarReady, restoreViewerSystemBars } from '../../util/systemBarsWindow';
  import { publishViewerCoversWindow } from '../../util/viewerWindowCover';
 -import { HdsNavDestination } from '@kit.UIDesignKit';
-+import { HdsNavDestination, HdsNavDestinationTitleMode, HdsNavigationMenuItemOptions } from '@kit.UIDesignKit';
++import { HdsNavDestination, HdsNavDestinationTitleMode, HdsNavigationMenuItemOptions, TitleBarStyleOptions } from '@kit.UIDesignKit';
 +import { titleBarStyle } from '../../util/hdsTitleBar';
 +import { CHAT_HEADER_BASE_HEIGHT } from '../../util/ChatChromeGeometry';
 +import { headerTypingTextOf } from '../../util/typingIndicator';
@@ -71,10 +71,18 @@ index 04ec0ed5..fda47e5b 100644
        }
      }
      .width('100%')
-@@ -8415,6 +8392,40 @@ export struct ChatPage {
+@@ -8415,6 +8392,48 @@ export struct ChatPage {
      });
    }
  
++  // The bar's blur without the immersive-light material: on this device that material draws a stray cyan glow
++  // on the back button (asteroids port).
++  private chatTitleBarStyle(): TitleBarStyleOptions {
++    const style: TitleBarStyleOptions = titleBarStyle(Color.Transparent, $r('app.color.text_primary'), true, true);
++    style.systemMaterialEffect = undefined;
++    return style;
++  }
++
 +  private chatSubtitle(): string {
 +    if (!this.header.deletedPeer && this.typing.label !== '' && this.header.state !== 'error') {
 +      return headerTypingTextOf(this.typing.label);
@@ -112,7 +120,7 @@ index 04ec0ed5..fda47e5b 100644
    // Keep navigation, the fullscreen viewer and root events at the page boundary.
    build() {
      HdsNavDestination() {
-@@ -8559,11 +8570,25 @@ export struct ChatPage {
+@@ -8559,11 +8578,25 @@ export struct ChatPage {
      }
      // 顶栏（三胶囊 + 话题条 + 置顶/直播横幅）全部自绘在根 Stack 顶部，关闭 HDS 框架标题栏，
      // 彻底消除横幅高度变化或页面刷新时 HDS Navigation-Measure 销毁重建 ChatHeader 的开销。
@@ -124,7 +132,7 @@ index 04ec0ed5..fda47e5b 100644
 +      avoidLayoutSafeArea: true,
 +      enableComponentSafeArea: false,
 +      // Scroll effect on, bound to the message list below: that is how the HDS bar draws its blur.
-+      style: titleBarStyle(Color.Transparent, $r('app.color.text_primary'), true, true),
++      style: this.chatTitleBarStyle(),
 +      content: {
 +        title: { mainTitle: this.header.titleTextOf(), subTitle: this.chatSubtitle() },
 +        backIcon: { action: (): void => { if (!this.handleBackPressed()) { this.goBack(); } } },
