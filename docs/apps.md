@@ -52,7 +52,11 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   shared panel takes the page colour, as in Messages; cards stay on Settings and option pages). 13 the chat list's ⋯ menu drawn like the chat page's (icon rows, opened
   from the button with promptAction.openMenu), 14 glass controls no longer drift with the finger while held. 15 the chat header is the HDS title bar (system back
   button, title with status or typing, menu items for pinned, profile and the chat menu; no avatar, mute bell or emoji
-  status, which the bar has no slot for; search and multi-select keep their own bars). 10 also
+  status, which the bar has no slot for; search and multi-select keep their own bars). 16 the system title bar on Archive, direct-message topics, both
+  profile pages (over the photo) and 17 settings-style router pages (through HdsSubPage, which now builds its one
+  action itself as HdsSubDestination does); Calls, global search, Music Center and the viewers keep their own. 17 no
+  material settings: the Material tab is gone and the app always uses the system material at standard thickness with
+  adaptive light. 10 also
   maps the bubbles (outgoing in the system accent with white text) and ~200 hard-coded blues, reds, greens, orange and
   grey in the code to system colours (spots that need a string, e.g. web pages and colour maths, keep their hex). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
   `petrelgram-<version>-clean<numbers>-signed.hap` beside the full-patch `petrelgram-signed.hap`; the user's clean
