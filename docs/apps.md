@@ -63,7 +63,12 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   stacked header, and its search field is a filled system capsule without the accent outline); Calls' header is transparent too,
   with round glass back and ⋯ buttons instead of a solid glass slab with a hairline, 22 the chat selection bar: the count,
   Forward, Delete only when every selected message can be deleted, and a ⋯ menu with Copy, Save (only with media) and
-  background caching; no search. Branch
+  background caching; no search, 23 the undo prompts in Group notifications and Download center are the system snack
+  bar (HdsSnackBar), 24 the bubble, accent and dark-mode colours are picked with the system colour picker
+  (HdsColorPicker; it shows its own trigger button, so it sits in a zero-size clipped box and only its sheet shows),
+  and the Appearance preview shows the real bubble colours and the current input bar, 25 the member-title dialog's
+  buttons are system-style text buttons. Also in 10: the chat list's swipe actions use the system accent, grey and
+  warning colours; in 17: the settings subtitles no longer mention material. Branch
   `asteroids/1.7.0-unused` keeps the earlier 01 title hidden, 02 thumbnail LRU and paused timers during flings, 03
   an upstream diagnostic off and 04 flat rows, which the user does not use; `asteroids/1.5.9` has 01-07 for 1.5.9. 1.7.0 needs ijkplayer 2.0.14-pg.14, which isn't published: the script builds
   its ArkTS side from the fork (fef466e0 plus upstream's pg.14 patch) and takes its native libraries (ijkplayer,
