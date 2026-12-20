@@ -60,7 +60,8 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   status bar; the header now holds that space), through the same
   top edge blur as Settings, with the new-device notice as a floating glass card; Contacts the same way (white title, a glass search capsule,
   the list under both and the status bar; the shared panel's floating header is opt-in, so global search keeps its
-  stacked header, and its search field is a filled system capsule without the accent outline), 22 the chat selection bar: the count,
+  stacked header, and its search field is a filled system capsule without the accent outline); Calls' header is transparent too,
+  with round glass back and ⋯ buttons instead of a solid glass slab with a hairline, 22 the chat selection bar: the count,
   Forward, Delete only when every selected message can be deleted, and a ⋯ menu with Copy, Save (only with media) and
   background caching; no search. Branch
   `asteroids/1.7.0-unused` keeps the earlier 01 title hidden, 02 thumbnail LRU and paused timers during flings, 03
