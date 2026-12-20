@@ -46,7 +46,9 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   and the system pressed highlight), 05 Messages' icons (`symbol-usage.py`; on 1.7.0 also its new back, send, attach
   and play icons), 06 forum views in system style, 07 instant tab switches, 08 (1.7.0) English for the 15 edge-blur
   settings upstream left untranslated, 09 Music Center off by default (no always-on player button in the dock;
-  the user's choice, 2026-12-20). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
+  the user's choice, 2026-12-20). 10 system colours (the app palette's page, card, text, divider,
+  accent and pressed colours point at the system's `$ohos:color:` tokens; chat bubbles and status colours stay), 11 no
+  bottom edge blur by default (system apps blur only under the title bar). `PETRELGRAM_PATCHES="08"` (numbers, or `none`) applies only those and writes
   `petrelgram-<version>-clean<numbers>-signed.hap` beside the full-patch `petrelgram-signed.hap`; the user's clean
   trial (2026-12-20) is 1.7.0 with 08 only. 1.7.0 needs ijkplayer 2.0.14-pg.14, which isn't published: the script builds
   its ArkTS side from the fork (fef466e0 plus upstream's pg.14 patch) and takes its native libraries (ijkplayer,

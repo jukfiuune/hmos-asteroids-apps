@@ -1,0 +1,171 @@
+From 4c83cf495c87e142d39d54d017b0d6a4a9fce48a Mon Sep 17 00:00:00 2001
+From: asteroids <asteroids@localhost>
+Date: Sun, 20 Dec 2026 18:36:33 +0200
+Subject: [PATCH] petrelgram-10-system-colors
+
+---
+ .../main/resources/base/element/color.json    | 22 +++++++++----------
+ .../main/resources/dark/element/color.json    | 22 +++++++++----------
+ 2 files changed, 22 insertions(+), 22 deletions(-)
+
+diff --git a/entry/src/main/resources/base/element/color.json b/entry/src/main/resources/base/element/color.json
+index 851522ca..8b11b714 100644
+--- a/entry/src/main/resources/base/element/color.json
++++ b/entry/src/main/resources/base/element/color.json
+@@ -2,19 +2,19 @@
+   "color": [
+     {
+       "name": "start_window_background",
+-      "value": "#FFFFFF"
++      "value": "$ohos:color:background_primary"
+     },
+     {
+       "name": "primary",
+-      "value": "#1477D8"
++      "value": "$ohos:color:brand"
+     },
+     {
+       "name": "page_bg",
+-      "value": "#EFEFF4"
++      "value": "$ohos:color:background_secondary"
+     },
+     {
+       "name": "app_page_bg",
+-      "value": "#E3F2E6"
++      "value": "$ohos:color:background_secondary"
+     },
+     {
+       "name": "chat_bg",
+@@ -22,7 +22,7 @@
+     },
+     {
+       "name": "surface",
+-      "value": "#FFFFFF"
++      "value": "$ohos:color:comp_background_list_card"
+     },
+     {
+       "name": "chat_overlay",
+@@ -38,7 +38,7 @@
+     },
+     {
+       "name": "surface_alt",
+-      "value": "#F3F4F6"
++      "value": "$ohos:color:comp_background_secondary"
+     },
+     {
+       "name": "code_surface",
+@@ -70,19 +70,19 @@
+     },
+     {
+       "name": "text_primary",
+-      "value": "#000000"
++      "value": "$ohos:color:font_primary"
+     },
+     {
+       "name": "text_secondary",
+-      "value": "#8E8E93"
++      "value": "$ohos:color:font_secondary"
+     },
+     {
+       "name": "icon_secondary",
+-      "value": "#8E8E93"
++      "value": "$ohos:color:icon_secondary"
+     },
+     {
+       "name": "divider",
+-      "value": "#EDEDED"
++      "value": "$ohos:color:comp_divider"
+     },
+     {
+       "name": "bubble_in",
+@@ -114,7 +114,7 @@
+     },
+     {
+       "name": "press_overlay",
+-      "value": "#14000000"
++      "value": "$ohos:color:interactive_pressed"
+     },
+     {
+       "name": "tag_text",
+diff --git a/entry/src/main/resources/dark/element/color.json b/entry/src/main/resources/dark/element/color.json
+index 33b2d6a6..3166a415 100644
+--- a/entry/src/main/resources/dark/element/color.json
++++ b/entry/src/main/resources/dark/element/color.json
+@@ -2,19 +2,19 @@
+   "color": [
+     {
+       "name": "start_window_background",
+-      "value": "#000000"
++      "value": "$ohos:color:background_primary"
+     },
+     {
+       "name": "primary",
+-      "value": "#57A8F2"
++      "value": "$ohos:color:brand"
+     },
+     {
+       "name": "page_bg",
+-      "value": "#17212B"
++      "value": "$ohos:color:background_secondary"
+     },
+     {
+       "name": "app_page_bg",
+-      "value": "#232E3C"
++      "value": "$ohos:color:background_secondary"
+     },
+     {
+       "name": "chat_bg",
+@@ -22,7 +22,7 @@
+     },
+     {
+       "name": "surface",
+-      "value": "#232E3C"
++      "value": "$ohos:color:comp_background_list_card"
+     },
+     {
+       "name": "chat_overlay",
+@@ -38,7 +38,7 @@
+     },
+     {
+       "name": "surface_alt",
+-      "value": "#2B3A4C"
++      "value": "$ohos:color:comp_background_secondary"
+     },
+     {
+       "name": "code_surface",
+@@ -70,19 +70,19 @@
+     },
+     {
+       "name": "text_primary",
+-      "value": "#FFFFFF"
++      "value": "$ohos:color:font_primary"
+     },
+     {
+       "name": "text_secondary",
+-      "value": "#7D8B99"
++      "value": "$ohos:color:font_secondary"
+     },
+     {
+       "name": "icon_secondary",
+-      "value": "#AEBACA"
++      "value": "$ohos:color:icon_secondary"
+     },
+     {
+       "name": "divider",
+-      "value": "#101921"
++      "value": "$ohos:color:comp_divider"
+     },
+     {
+       "name": "bubble_in",
+@@ -114,7 +114,7 @@
+     },
+     {
+       "name": "press_overlay",
+-      "value": "#1FFFFFFF"
++      "value": "$ohos:color:interactive_pressed"
+     },
+     {
+       "name": "tag_text",
+-- 
+2.56.1
+
