@@ -56,7 +56,8 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   19 the system Slider and switch, 20 Music Center removed (its pages, collections, bot search, library, favourites
   chip, settings row, dock entry and strings; chat audio playback and the now-playing bar stay), 21 the home title
   is a normal title (system text colour) in a transparent header that the chat list scrolls under, edge to edge up
-  under the status bar, through the same
+  under the status bar (in the rounded-corner "envelope" layout too, whose panel used to pad and clip below the
+  status bar; the header now holds that space), through the same
   top edge blur as Settings, with the new-device notice as a floating glass card, 22 the chat selection bar: the count,
   Forward, Delete only when every selected message can be deleted, and a ⋯ menu with Copy, Save (only with media) and
   background caching; no search. Branch
