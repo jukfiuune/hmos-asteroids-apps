@@ -36,12 +36,9 @@ sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](k
   ArkTS side on the PC with Huawei's Command Line Tools 26.0.1.290 (PC `~/harmony-build/tools/hmos-cli-26`, API 26;
   the app targets API 26, runs from API 20), takes TDLib, tgcalls and libentry.so from the release (fetched and
   checked against a pinned SHA-256), packs the user's api_id/api_hash (on the PC only; the script reads
-  `$HARMONY_BUILD/apps/harlgram/config/telegram.local.json` unless `PETRELGRAM_CREDS` names the file, and on the build
-  PC it lives only in the read-only `~/harmony-build-ref/apps/harlgram/config/`, so builds there set
-  `PETRELGRAM_CREDS` to that path) and builds our changes, which are commits in our own Petrelgram repo
+  `$HARMONY_BUILD/apps/harlgram/config/telegram.local.json` unless `PETRELGRAM_CREDS` names the file) and builds our changes, which are commits in our own Petrelgram repo
   `hmos-asteroids-petrelgram` (beside this repo; `PETRELGRAM_REPO` names another): branch `asteroids/<version>` on
-  top of upstream's tag `v<version>`, one commit per change (`git log v1.7.0..asteroids/1.7.0`; each commit message
-  says what and why). Default 1.7.0 (2026-12-10, versionCode 1003060); 1.5.9 (the 2026-11-14 build) still builds with
+  top of upstream's tag `v<version>`, one commit per change (`git log v1.7.0..asteroids/1.7.0`). Default 1.7.0 (2026-12-10, versionCode 1003060); 1.5.9 (the 2026-11-14 build) still builds with
   `1.5.9`. `PETRELGRAM_REF=<ref>` builds another ref instead (`v1.7.0` = upstream as released) and writes
   `petrelgram-<version>-<ref>-signed.hap` beside `petrelgram-signed.hap`. The 1.7.0 branch, in the order the user
   asked for them (2026-12-20): 05 Messages' icons and a blue send button with a white arrow, 06 forum views with
