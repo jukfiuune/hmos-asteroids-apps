@@ -6,7 +6,7 @@ Every non-system app stayed on SceneBoard's starting window while the app itself
 commits (`IsCallingPidValid check failed: callingPid = 0`). Commits are one-way binder calls, Linux binder reports
 sender pid 0 for those, and render_service checks a non-system app's commands against the caller's pid (Huawei's
 HongMeng kernel gives the real pid). sheng hit the same. Fixed in the kernel: `common/kernel/binder-oneway-pid.py`
-sets `t->from_pid` for one-way calls and reports it as sender_pid ([kernel.md](kernel.md)). Commits stay async.
+sets `t->from_pid` for one-way calls and reports it as sender_pid (the port repository, docs/kernel.md). Commits stay async.
 
 ## Installing apps
 
