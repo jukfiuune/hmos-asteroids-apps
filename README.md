@@ -6,7 +6,8 @@ or the authors of Petrelgram and Harlgram.
 
 - `common/keyboard/`: the on-screen keyboard (ArkTS). Build: `common/keyboard/build.sh`.
 - `common/apps/build-petrelgram.sh`, `sign-petrelgram.sh`: Petrelgram (github.com/miramira8295/Petrelgram), a
-  Telegram client, with our changes, which live as commits in the separate repo `hmos-asteroids-petrelgram`: clone it
+  Telegram client, with our changes, which live as commits in the separate repo
+  [hmos-asteroids-petrelgram](https://github.com/jukfiuune/hmos-asteroids-petrelgram): clone it
   beside this one (branch `asteroids/1.7.0`), or set `PETRELGRAM_REPO`.
 - `common/apps/build-harlgram.sh`, `harlgram-api21.patch`: Harlgram, built for API 21.
 
